@@ -1,0 +1,137 @@
+import { FormEventHandler } from 'react';
+import { LoaderCircle } from 'lucide-react';
+import { Link, useForm, usePage } from '@inertiajs/react';
+
+import { Button } from '@/components/ui/button';
+import { InputAuth, InvalidFeedback } from '@/components/app/ui';
+
+import { H1, H2, Span } from '@/components/app/ui/Typography';
+
+import type { SharedData } from '@/types';
+
+export default function Register() {
+
+    const { name } = usePage<SharedData>().props;
+
+    const { data, setData, post, processing, errors, reset } = useForm({
+        username: '',
+        name: '',
+        lastname: '',
+        email: '',
+        password: '',
+        password_confirmation: '',
+        terms: false as boolean,
+    });
+
+    const submit: FormEventHandler = (e) => {
+        e.preventDefault();
+        post(route('register'), {
+            onFinish: () => reset('password', 'password_confirmation'),
+        });
+    }
+
+
+    return (
+        <div className="min-h-screen flex items-center justify-center bg-white">
+            <div className="card-register w-full max-w-md p-8 rounded-lg shadow-2xl mt-4 mb-4">
+                <div className="text-center mb-8">
+                    <div className="flex flex-col items-center justify-center gap-2">
+                        <img src="/images/favicon/favicon3.png" alt="Logo" className="w-10 h-10" />
+                        <H1>
+                            <Link href="/" className="text-2xl font-bold mb-2 text-black">{name}</Link>
+                        </H1>
+                    </div>
+                    <H2 className="text-xl text-gray-600">Crear una cuenta</H2>
+                </div>
+
+                <form className="space-y-4" onSubmit={submit}>
+                    <div>
+                        <InputAuth placeholder="Username" name="username" value={data.username} onChange={(e) => setData('username', e.target.value)} error={errors.username} />
+                        <InvalidFeedback error={errors.username} customMessage="El nombre de usuario ya está en uso" />
+                    </div>
+
+                    <div className="flex space-x-4">
+                        <div>
+                            <InputAuth placeholder="Nombre" name="name" value={data.name} onChange={(e) => setData('name', e.target.value)} error={errors.name} />
+                            <InvalidFeedback error={errors.name} customMessage="El nombre es requerido" />
+                        </div>
+                        <div>
+                            <InputAuth placeholder="Apellido" name="lastname" value={data.lastname} onChange={(e) => setData('lastname', e.target.value)} error={errors.lastname} />
+                            <InvalidFeedback error={errors.lastname} customMessage="El apellido es requerido" />
+                        </div>
+                    </div>
+
+                    <div>
+
+                        <InputAuth type="email" placeholder="Correo electrónico" name="email" value={data.email} onChange={(e) => setData('email', e.target.value)} error={errors.email} />
+                        <InvalidFeedback error={errors.email} customMessage="El correo electrónico ya está en uso" />
+                    </div>
+
+                    <div>
+                        <InputAuth type="password" placeholder="Contraseña" name="password" value={data.password} onChange={(e) => setData('password', e.target.value)} error={errors.password} />
+                        <InvalidFeedback error={errors.password} customMessage="La contraseña es requerida" />
+                    </div>
+
+                    <div>
+                        <InputAuth type="password" placeholder="Confirmar Contraseña" name="password_confirmation" value={data.password_confirmation} onChange={(e) => setData('password_confirmation', e.target.value)} error={errors.password_confirmation} />
+                        <InvalidFeedback error={errors.password_confirmation} customMessage="La contraseña no coincide" />
+                    </div>
+
+                    <div className="space-y-4">
+                        <div className="relative">
+                            <div className="absolute inset-0 flex items-center">
+                                <span className="w-full border-t border-gray-300"></span>
+                            </div>
+                            <div className="relative flex justify-center  text-sm">
+                                <Span className="px-2 text-gray-500 bg-white">
+                                    Registrarse con
+                                </Span>
+                            </div>
+                        </div>
+
+                        <div className="flex gap-4">
+                            <Button className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
+                                <img src="/images/icons/facebook.png" alt="Facebook" className="w-5 h-5" />
+                                Facebook
+                            </Button>
+                            <Button className="flex-1 flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 cursor-pointer">
+                                <img src="/images/icons/google.svg" alt="Google" className="w-5 h-5" />
+                                Google
+                            </Button>
+                        </div>
+                    </div>
+
+                    <div className="mb-4 pb-5">
+                        <div className="flex items-center">
+                            <input
+                                required
+                                type="checkbox"
+                                name="terms"
+                                className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                                checked={data.terms}
+                                onChange={(e) => setData('terms', e.target.checked)}
+                            />
+                            <label htmlFor="default-checkbox" className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">
+                                <Link href="/terms-conditions" target='_blank' className="text-blue-500 text-[13px]">Términos y condiciones</Link>
+                            </label>
+                        </div>
+
+                        <InvalidFeedback error={errors.terms} customMessage="Debes aceptar los términos y condiciones" />
+                    </div>
+
+                    <Button
+                        type="submit"
+                        disabled={processing}
+                        className="w-full h-11 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xl focus:outline-none focus:shadow-outline cursor-pointer font-primary"
+                    >
+                        {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
+                        Registrarte
+                    </Button>
+                    <div className="text-center mt-4">
+                        <Link href="/login" className="text-gray-600 hover:underline">¿Ya tienes una cuenta?</Link>
+                    </div>
+                </form>
+            </div>
+        </div>
+    )
+}

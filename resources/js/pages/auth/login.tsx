@@ -1,13 +1,14 @@
-import { Link, useForm } from '@inertiajs/react';
-import { FormEventHandler, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
+import { FormEventHandler, useState } from 'react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 
-import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import InputError from '@/components/input-error';
+import { InputAuth } from '@/components/app/ui';
 
 import { SliderLogin } from '@/pages/auth/SliderLogin';
 import { H1, H2, Span } from '@/components/app/ui/Typography';
+
+import type { SharedData } from '@/types';
 
 type LoginForm = {
     email: string;
@@ -21,6 +22,7 @@ interface LoginProps {
 
 export default function Login({ canResetPassword }: LoginProps) {
 
+    const { name } = usePage<SharedData>().props;
     const [showPassword, setShowPassword] = useState(false);
 
     const { data, setData, post, processing, errors, reset } = useForm<Required<LoginForm>>({
@@ -43,35 +45,34 @@ export default function Login({ canResetPassword }: LoginProps) {
                 <div className="w-full max-w-md space-y-8">
                     <div className="space-y-2">
                         <H1>
-                            <Link href="/" className="text-2xl font-bold text-black">Holocrón</Link>
+                            <Link href="/" className="text-2xl font-bold text-black">{name}</Link>
                         </H1>
                         <H2>Iniciar sesión</H2>
                     </div>
 
                     <form onSubmit={submit} className="space-y-4">
                         <div className="space-y-2">
-                            <Input
+                            <InputAuth
                                 type="email"
                                 autoComplete="email"
                                 placeholder="Usuario o correo electrónico"
-                                className="w-full h-11 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                                 name="email"
                                 value={data.email}
                                 onChange={(e) => setData('email', e.target.value)}
+                                error={errors.email}
                             />
-                            <InputError message={errors.email} />
                         </div>
 
                         <div className="relative space-y-2">
                             <div className="relative">
-                                <Input
+                                <InputAuth
                                     type={showPassword ? "text" : "password"}
                                     autoComplete="current-password"
                                     placeholder="Contraseña"
                                     name="password"
                                     value={data.password}
                                     onChange={(e) => setData('password', e.target.value)}
-                                    className="w-full h-11 px-3 py-2 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    error={errors.password}
                                 />
                                 <button
                                     type="button"
@@ -81,7 +82,6 @@ export default function Login({ canResetPassword }: LoginProps) {
                                     {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
                                 </button>
                             </div>
-                            <InputError message={errors.password} />
                         </div>
 
                         <div>
