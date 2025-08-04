@@ -39,8 +39,8 @@ const handleSystemThemeChange = () => {
 };
 
 export function initializeTheme() {
-    const savedAppearance = (localStorage.getItem('appearance') as Appearance) || 'system';
-
+    let savedAppearance = (localStorage.getItem('appearance') as Appearance) || 'system';
+    savedAppearance = 'light'; // TODO: Remove or ask for the user preference
     applyTheme(savedAppearance);
 
     // Add the event listener for system theme changes...

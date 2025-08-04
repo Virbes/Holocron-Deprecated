@@ -1,14 +1,13 @@
-import { Head, useForm } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
-import { FormEventHandler } from 'react';
+import { Link, useForm } from '@inertiajs/react';
+import { FormEventHandler, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 
-import InputError from '@/components/input-error';
-import TextLink from '@/components/text-link';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import AuthLayout from '@/layouts/auth-layout';
+import { Button } from '@/components/ui/button';
+import InputError from '@/components/input-error';
+
+import { SliderLogin } from '@/pages/auth/SliderLogin';
+import { H1, H2, Span } from '@/components/app/ui/Typography';
 
 type LoginForm = {
     email: string;
@@ -17,14 +16,16 @@ type LoginForm = {
 };
 
 interface LoginProps {
-    status?: string;
     canResetPassword: boolean;
 }
 
-export default function Login({ status, canResetPassword }: LoginProps) {
+export default function Login({ canResetPassword }: LoginProps) {
+
+    const [showPassword, setShowPassword] = useState(false);
+
     const { data, setData, post, processing, errors, reset } = useForm<Required<LoginForm>>({
-        email: '',
-        password: '',
+        email: 'virbes@virsato.com',
+        password: 'nopoliceplease',
         remember: false,
     });
 
@@ -36,75 +37,105 @@ export default function Login({ status, canResetPassword }: LoginProps) {
     };
 
     return (
-        <AuthLayout title="Log in to your account" description="Enter your email and password below to log in">
-            <Head title="Log in" />
-
-            <form className="flex flex-col gap-6" onSubmit={submit}>
-                <div className="grid gap-6">
-                    <div className="grid gap-2">
-                        <Label htmlFor="email">Email address</Label>
-                        <Input
-                            id="email"
-                            type="email"
-                            required
-                            autoFocus
-                            tabIndex={1}
-                            autoComplete="email"
-                            value={data.email}
-                            onChange={(e) => setData('email', e.target.value)}
-                            placeholder="email@example.com"
-                        />
-                        <InputError message={errors.email} />
+        <div className="h-screen md:flex bg-gray-50">
+            {/* Login Section */}
+            <div className="flex flex-col items-center justify-center px-6 py-8 md:px-8 lg:px-12 md:w-5/12">
+                <div className="w-full max-w-md space-y-8">
+                    <div className="space-y-2">
+                        <H1>
+                            <Link href="/" className="text-2xl font-bold text-black">Holocrón</Link>
+                        </H1>
+                        <H2>Iniciar sesión</H2>
                     </div>
 
-                    <div className="grid gap-2">
-                        <div className="flex items-center">
-                            <Label htmlFor="password">Password</Label>
+                    <form onSubmit={submit} className="space-y-4">
+                        <div className="space-y-2">
+                            <Input
+                                type="email"
+                                autoComplete="email"
+                                placeholder="Usuario o correo electrónico"
+                                className="w-full h-11 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                name="email"
+                                value={data.email}
+                                onChange={(e) => setData('email', e.target.value)}
+                            />
+                            <InputError message={errors.email} />
+                        </div>
+
+                        <div className="relative space-y-2">
+                            <div className="relative">
+                                <Input
+                                    type={showPassword ? "text" : "password"}
+                                    autoComplete="current-password"
+                                    placeholder="Contraseña"
+                                    name="password"
+                                    value={data.password}
+                                    onChange={(e) => setData('password', e.target.value)}
+                                    className="w-full h-11 px-3 py-2 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                />
+                                <button
+                                    type="button"
+                                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-500 hover:text-slate-700 cursor-pointer"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                >
+                                    {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
+                                </button>
+                            </div>
+                            <InputError message={errors.password} />
+                        </div>
+
+                        <div>
                             {canResetPassword && (
-                                <TextLink href={route('password.request')} className="ml-auto text-sm" tabIndex={5}>
-                                    Forgot password?
-                                </TextLink>
+                                <Link href="#" className="ml-auto text-sm text-gray-500 hover:text-gray-700 font-medium underline" tabIndex={5}>
+                                    Olvidé mi contraseña
+                                </Link>
                             )}
                         </div>
-                        <Input
-                            id="password"
-                            type="password"
-                            required
-                            tabIndex={2}
-                            autoComplete="current-password"
-                            value={data.password}
-                            onChange={(e) => setData('password', e.target.value)}
-                            placeholder="Password"
-                        />
-                        <InputError message={errors.password} />
+
+                        <Button
+                            type="submit"
+                            disabled={processing}
+                            className="w-full h-11 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xl focus:outline-none focus:shadow-outline cursor-pointer font-primary"
+                        >
+                            Iniciar sesión
+                        </Button>
+                    </form>
+
+                    <div className="space-y-4">
+                        <div className="relative">
+                            <div className="absolute inset-0 flex items-center">
+                                <span className="w-full border-t border-gray-300"></span>
+                            </div>
+                            <div className="relative flex justify-center text-xs uppercase">
+                                <Span className="bg-gray-50 px-2">O continúa con</Span>
+                            </div>
+                        </div>
+
+                        <div className="flex gap-4">
+                            <Button className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
+                                <img src="/images/icons/facebook.png" alt="Facebook" className="w-5 h-5" />
+                                Facebook
+                            </Button>
+                            <Button className="flex-1 flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 cursor-pointer">
+                                <img src="/images/icons/google.svg" alt="Google" className="w-5 h-5" />
+                                Google
+                            </Button>
+                        </div>
                     </div>
 
-                    <div className="flex items-center space-x-3">
-                        <Checkbox
-                            id="remember"
-                            name="remember"
-                            checked={data.remember}
-                            onClick={() => setData('remember', !data.remember)}
-                            tabIndex={3}
-                        />
-                        <Label htmlFor="remember">Remember me</Label>
+                    <div className="text-center">
+                        <Span className="text-sm">¿No tienes una cuenta? </Span>
+                        <Link href={route('register')} className="text-blue-600 hover:text-blue-500">
+                            Regístrate
+                        </Link>
                     </div>
-
-                    <Button type="submit" className="mt-4 w-full" tabIndex={4} disabled={processing}>
-                        {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                        Log in
-                    </Button>
                 </div>
+            </div>
 
-                <div className="text-center text-sm text-muted-foreground">
-                    Don't have an account?{' '}
-                    <TextLink href={route('register')} tabIndex={5}>
-                        Sign up
-                    </TextLink>
-                </div>
-            </form>
-
-            {status && <div className="mb-4 text-center text-sm font-medium text-green-600">{status}</div>}
-        </AuthLayout>
+            {/* Slider Section */}
+            <div className="hidden md:block md:w-7/12">
+                <SliderLogin />
+            </div>
+        </div>
     );
 }
