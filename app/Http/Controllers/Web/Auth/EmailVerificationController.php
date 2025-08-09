@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Illuminate\Http\RedirectResponse;
 
 class EmailVerificationController extends Controller
 {
@@ -43,10 +44,27 @@ class EmailVerificationController extends Controller
     }
 
     /**
+     * Resend email verification
+     */
+    public function resendEmailVerification(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'email' => 'required|email|exists:users,email',
+        ]);
+
+        $user = User::where('email', $validated['email'])->first();
+
+        User::sendEmailVerification($user);
+        return back();
+    }
+
+    /**
      * Show verification notice page
      */
-    public function notice(): Response
+    public function notice(Request $request): Response
     {
-        return Inertia::render('auth/VerificationNotice');
+        return Inertia::render('auth/VerificationNotice', [
+            'email' => $request->query('email'),
+        ]);
     }
 }

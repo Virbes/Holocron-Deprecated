@@ -14,20 +14,20 @@ export default function Register() {
     const { name } = usePage<SharedData>().props;
 
     const { data, setData, post, processing, errors, reset } = useForm({
-        username: '',
-        name: '',
-        lastname: '',
-        email: '',
+        username: 'Virbes VZT',
+        firstname: 'Francisco',
+        lastname: 'Virbes',
+        email: 'francisco.virbes.457@gmail.com',
         gender: 'male',
-        password: '',
-        password_confirmation: '',
+        password: 'Pa$$w0rd!',
+        password_confirmation: 'Pa$$w0rd!',
         terms: false as boolean,
     });
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
         post(route('register'), {
-            onFinish: () => reset('password', 'password_confirmation'),
+            onFinish: () => reset('password', 'password_confirmation')
         });
     }
 
@@ -53,8 +53,8 @@ export default function Register() {
 
                     <div className="flex space-x-4">
                         <div>
-                            <InputAuth placeholder="Nombres" name="name" value={data.name} onChange={(e) => setData('name', e.target.value)} error={errors.name} />
-                            <InvalidFeedback error={errors.name} customMessage="El nombre es requerido" />
+                            <InputAuth placeholder="Nombres" name="firstname" value={data.firstname} onChange={(e) => setData('firstname', e.target.value)} error={errors.firstname} />
+                            <InvalidFeedback error={errors.firstname} customMessage="El nombre es requerido" />
                         </div>
                         <div>
                             <InputAuth placeholder="Apellidos" name="lastname" value={data.lastname} onChange={(e) => setData('lastname', e.target.value)} error={errors.lastname} />

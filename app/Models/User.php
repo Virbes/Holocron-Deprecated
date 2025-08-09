@@ -2,16 +2,24 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Mail\VerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Mail;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
+
+    /**
+     * The attributes that should be appended to the model.
+     *
+     * @var array<int, string>
+     */
+    protected $appends = ['fullname', 'photo_url'];
 
     /**
      * The attributes that are mass assignable.
@@ -44,10 +52,20 @@ class User extends Authenticatable
         ];
     }
 
+    public function getFullnameAttribute(): string
+    {
+        return "{$this->firstname} {$this->lastname}";
+    }
+
+    public function getPhotoUrlAttribute(): string|null
+    {
+        return $this->photo ? asset("storage/{$this->photo}") : null;
+    }
+
     /**
      * Generate email verification token
      */
-    public function generateEmailVerificationToken(): string
+    public static function generateEmailVerificationToken(string $email): string
     {
         $token = Str::random(64);
 
@@ -55,7 +73,8 @@ class User extends Authenticatable
             $token = Str::random(64);
         }
 
-        $this->update(['email_verification_token' => $token]);
+        $user = self::where('email', $email)->first();
+        $user->update(['email_verification_token' => $token]);
         return $token;
     }
 
@@ -68,5 +87,14 @@ class User extends Authenticatable
             'email_verified_at' => $this->freshTimestamp(),
             'email_verification_token' => null,
         ])->save();
+    }
+
+    public static function sendEmailVerification(User $user): void
+    {
+        // Generate verification token
+        $token = self::generateEmailVerificationToken($user->email);
+
+        // Send verification email
+        Mail::to($user->email)->send(new VerifyEmail($user, $token));
     }
 }

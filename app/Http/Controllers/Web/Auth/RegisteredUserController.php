@@ -34,7 +34,7 @@ class RegisteredUserController extends Controller
     {
         $validated = $request->validate([
             'username' => 'required|string|max:255|unique:' . User::class,
-            'name' => 'required|string|max:255',
+            'firstname' => 'required|string|max:255',
             'lastname' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:' . User::class,
             'gender' => 'required|in:male,female',
@@ -45,15 +45,12 @@ class RegisteredUserController extends Controller
 
         $user = User::create($validated);
 
-        // Generate verification token
-        $token = $user->generateEmailVerificationToken();
-
         // Send verification email
-        Mail::to($user->email)->send(new VerifyEmail($user, $token));
+        User::sendEmailVerification($user);
 
         event(new Registered($user));
 
-        return Inertia::render('auth/RegistrationSuccess', [
+        return Inertia::render('auth/VerificationNotice', [
             'email' => $user->email
         ]);
     }

@@ -15,10 +15,20 @@ return new class extends Migration
             $table->id();
 
             $table->string('username')->unique();
-            $table->string('name');
+            $table->string('firstname');
             $table->string('lastname');
+            $table->string('photo')->nullable();
+            
+            $table->string('phone')->nullable();
+            $table->string('address')->nullable();
+            $table->string('city')->nullable();
+            $table->string('state')->nullable();
+            $table->string('zip')->nullable();
+            $table->string('country')->nullable();
+
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
+            $table->string('email_verification_token')->nullable();
             $table->string('password');
             $table->enum('gender', ['male', 'female'])->default('male');
 

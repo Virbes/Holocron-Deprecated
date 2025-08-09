@@ -1,14 +1,43 @@
-import { Link } from '@inertiajs/react';
-import { Mail, AlertTriangle } from 'lucide-react';
+import { useState } from 'react';
+import { Link, router, useForm } from '@inertiajs/react';
+import { Mail, AlertTriangle, CheckCircle2Icon, AlertCircleIcon } from 'lucide-react';
+
+import {
+    Alert,
+    AlertDescription,
+    AlertTitle,
+} from "@/components/ui/alert"
 
 import { Button } from '@/components/ui/button';
 import { H1, Paragraph, Span } from '@/components/app/ui/Typography';
 import AuthWrapper from './wrapper/AuthWrapper';
 
-export default function VerificationNotice() {
+interface VerificationNoticeProps {
+    email: string;
+}
+
+export default function VerificationNotice({ email }: VerificationNoticeProps) {
+
+    const [isResendEmailVerification, setIsResendEmailVerification] = useState(false);
+
+    const { post, processing, errors } = useForm({
+        email: email,
+    });
+
+    const handleResendEmailVerification = () => {
+        if (confirm('¿Estás seguro de querer reenviar el correo de verificación?')) {
+            post(route('verification.resend'), {
+                onSuccess: () => {
+                    setIsResendEmailVerification(true);
+                },
+            });
+        }
+    }
+
     return (
         <AuthWrapper>
             <div className="card-register w-full max-w-md p-8 rounded-lg mt-4 mb-4">
+
                 <div className="text-center mb-8">
                     <div className="flex flex-col items-center justify-center gap-4">
                         <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
@@ -20,6 +49,25 @@ export default function VerificationNotice() {
                 </div>
 
                 <div className="space-y-6">
+
+                    {isResendEmailVerification && (
+                        <Alert>
+                            <CheckCircle2Icon className="w-4 h-4" />
+                            <AlertTitle className="text-green-700 font-bold">¡Correo de verificación reenviado!</AlertTitle>
+                            <AlertDescription className="">
+                                Hemos reenviado un correo de verificación a tu dirección de email
+                            </AlertDescription>
+                        </Alert>
+                    )}
+
+                    {errors.email && (
+                        <Alert>
+                            <AlertCircleIcon className="w-4 h-4" />
+                            <AlertTitle className="text-red-700 font-bold">Error</AlertTitle>
+                            <AlertDescription className="text-red-700">Correo electrónico no encontrado</AlertDescription>
+                        </Alert>
+                    )}
+
                     <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
                         <div className="flex items-start space-x-3">
                             <Mail className="w-5 h-5 text-yellow-600 mt-0.5" />
@@ -34,21 +82,49 @@ export default function VerificationNotice() {
 
                     <div>
                         <Paragraph className="text-[13px] text-gray-500">
-                            Hemos enviado un correo de verificación a tu dirección de email. Revisa tu bandeja de entrada y haz clic en el enlace para confirmar tu cuenta.
+                            Hemos enviado un correo de verificación a tu dirección de email <Span className="font-bold">{email}</Span>. Revisa tu bandeja de entrada y haz clic en el enlace para confirmar tu cuenta.
                         </Paragraph>
+
+                        <Paragraph className="text-[13px] text-gray-500 mt-4">
+                            No me llegó el correo
+                        </Paragraph>
+
+                        <Button
+                            size="sm"
+                            type="button"
+                            variant="link"
+                            className="text-blue-600 font-bold text-xs p-0 m-0 cursor-pointer"
+
+                            onClick={handleResendEmailVerification}
+                            disabled={processing}
+                        >
+                            Reenviar correo de verificación
+                        </Button>
                     </div>
 
                     <div className="space-y-3">
-                        <Button asChild className="w-full h-11 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xl">
-                            <Link href="/login">
-                                Ir al inicio de sesión
-                            </Link>
+                        <Button
+                            type="button"
+                            className="w-full h-11 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xl cursor-pointer"
+
+                            disabled={processing}
+                            onClick={() => router.visit('/login')}
+                        >
+                            Ir al inicio de sesión
                         </Button>
 
                         <div className="text-center">
-                            <Link href="/" className="text-gray-600 hover:text-gray-800 text-sm underline">
+                            <Button
+                                size="sm"
+                                type="button"
+                                variant="link"
+                                className="text-gray-600 hover:text-gray-800 text-sm underline cursor-pointer"
+
+                                disabled={processing}
+                                onClick={() => router.visit('/')}
+                            >
                                 Volver al inicio
-                            </Link>
+                            </Button>
                         </div>
                     </div>
                 </div>

@@ -48,7 +48,7 @@ export default function Login({ canResetPassword }: LoginProps) {
                 message: 'El correo electrónico o la contraseña no son correctos. Verifica tus datos e intenta nuevamente.'
             };
         }
-        
+
         // Error de contraseña específico
         if (errors.password && !errors.email) {
             return {
@@ -57,7 +57,7 @@ export default function Login({ canResetPassword }: LoginProps) {
                 message: 'La contraseña ingresada no es válida. Verifica tu contraseña e intenta nuevamente.'
             };
         }
-        
+
         // Error de rate limiting (demasiados intentos)
         if (errors.email && errors.email.includes('demasiados intentos')) {
             return {
@@ -66,7 +66,7 @@ export default function Login({ canResetPassword }: LoginProps) {
                 message: 'Has intentado iniciar sesión demasiadas veces. Espera unos minutos antes de intentar nuevamente.'
             };
         }
-        
+
         // Error general de autenticación
         if (errors.email || errors.password) {
             return {
@@ -75,7 +75,7 @@ export default function Login({ canResetPassword }: LoginProps) {
                 message: 'No se pudo iniciar sesión. Verifica tus credenciales e intenta nuevamente.'
             };
         }
-        
+
         return null;
     };
 
@@ -94,11 +94,10 @@ export default function Login({ canResetPassword }: LoginProps) {
 
                 {/* Error Message */}
                 {errorMessage && (
-                    <div className={`rounded-lg border p-4 ${
-                        errorMessage.type === 'error' 
-                            ? 'bg-red-50 border-red-200' 
-                            : 'bg-yellow-50 border-yellow-200'
-                    }`}>
+                    <div className={`rounded-lg border p-4 ${errorMessage.type === 'error'
+                        ? 'bg-red-50 border-red-200'
+                        : 'bg-yellow-50 border-yellow-200'
+                        }`}>
                         <div className="flex items-start space-x-3">
                             {errorMessage.type === 'error' ? (
                                 <XCircle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
@@ -106,14 +105,12 @@ export default function Login({ canResetPassword }: LoginProps) {
                                 <AlertTriangle className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
                             )}
                             <div className="flex-1">
-                                <h3 className={`font-semibold text-sm ${
-                                    errorMessage.type === 'error' ? 'text-red-900' : 'text-yellow-900'
-                                }`}>
+                                <h3 className={`font-semibold text-sm ${errorMessage.type === 'error' ? 'text-red-900' : 'text-yellow-900'
+                                    }`}>
                                     {errorMessage.title}
                                 </h3>
-                                <p className={`text-sm mt-1 ${
-                                    errorMessage.type === 'error' ? 'text-red-800' : 'text-yellow-800'
-                                }`}>
+                                <p className={`text-sm mt-1 ${errorMessage.type === 'error' ? 'text-red-800' : 'text-yellow-800'
+                                    }`}>
                                     {errorMessage.message}
                                 </p>
                             </div>

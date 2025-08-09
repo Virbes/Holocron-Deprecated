@@ -33,11 +33,23 @@ export interface SharedData {
 
 export interface User {
     id: number;
-    name: string;
+    username: string;
+    firstname: string;
+    lastname: string;
+    fullname: string;
     email: string;
-    avatar?: string;
+    photo: string | null;
+    photo_url: string | null;
     email_verified_at: string | null;
     created_at: string;
     updated_at: string;
+    gender: string;
+    phone: string;
+    address: string;
+    city: string;
+    state: string;
+    zip: string;
+    country: string;
+    
     [key: string]: unknown; // This allows for additional properties...
 }

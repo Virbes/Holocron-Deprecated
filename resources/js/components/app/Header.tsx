@@ -1,19 +1,33 @@
-import { useState } from 'react';
-import { Link, usePage } from '@inertiajs/react';
-import type { SharedData } from '@/types';
+import { Link } from '@inertiajs/react';
+import { DropdownUser } from './auth/DropdownUser';
+import { useToggle } from '@/hooks/useToggle';
+
+
+const links = [
+    {
+        label: 'Eventos',
+        href: '#'
+    },
+
+    {
+        label: 'Resultados',
+        href: '#'
+    },
+    {
+        label: 'Servicios',
+        href: '#'
+    },
+    {
+        label: 'Contacto',
+        href: '#'
+    },
+]
 
 export const Header = () => {
-
-    const { auth } = usePage<SharedData>().props;
-
-
-    const [isOpen, setIsOpen] = useState(false);
-
-    const toggleMenu = () => setIsOpen(!isOpen);
-
+    const [isOpen, toggleMenu] = useToggle(false);
 
     return (
-        <header className="bg-gray-900 text-white p-4 flex justify-between items-center md:px-20">
+        <header className="bg-gray-900 text-white flex justify-between items-center md:px-20 md:py-3">
             <h1 className="text-xl font-bold m-0">
                 <Link href="/">
                     HOLOCRON
@@ -21,26 +35,16 @@ export const Header = () => {
             </h1>
 
             <nav className="hidden md:flex space-x-4">
-                <ul className="flex gap-4 m-0">
-                    <li className="m-0">
-                        <Link href="/events" className="text-green-400 hover:text-green-300 font-primary">EVENTOS</Link>
-                    </li>
-                    <li className="m-0">|</li>
-                    <li className="m-0">
-                        <Link href="/results" className="text-[#007bff] hover:text-gray-300 font-primary">RESULTADOS</Link>
-                    </li>
+                <ul className="flex m-0">
+                    {links.map((link, index) => (
+                        <li key={index} className="hover:bg-gray-800 rounded-md px-4 py-1">
+                            <Link href={link.href} className="text-gray-300 hover:text-gray-300 font-primary">{link.label}</Link>
+                        </li>
+                    ))}
                 </ul>
             </nav>
 
-            {
-                auth.user ?
-                    <span>welcome {auth.user.name}</span>
-                    :
-                    <Link href={route('login')} className="font-primary hidden md:block bg-gray-700 px-4 py-2 rounded hover:bg-gray-600 text-white">
-                        INICIAR SESIÓN
-                    </Link>
-            }
-
+            <DropdownUser />
 
             <button onClick={toggleMenu} className="md:hidden">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

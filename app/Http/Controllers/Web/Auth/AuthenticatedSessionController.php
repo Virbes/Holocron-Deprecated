@@ -35,7 +35,16 @@ class AuthenticatedSessionController extends Controller
 
         // Check if user email is verified
         if (! $request->user()->hasVerifiedEmail()) {
-            return redirect()->route('verification.notice');
+
+            $email = $request->user()->email;
+
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('verification.notice', [
+                'email' => $email,
+            ]);
         }
 
         return redirect()->intended(route('home', absolute: false));
@@ -51,6 +60,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return back();
+        // return redirect('/');
     }
 }

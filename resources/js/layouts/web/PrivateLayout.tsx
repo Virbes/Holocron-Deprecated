@@ -7,7 +7,7 @@ interface Props {
 
 export const PrivateLayout = ({ children }: Props) => {
     return (
-        <div className="flex flex-col min-h-screen bg-gray-900">
+        <div className="flex flex-col min-h-screen">
             <Header />
 
             <main className="flex-grow flex flex-col items-center justify-center space-y-4 relative overflow-hidden">

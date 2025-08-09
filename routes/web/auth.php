@@ -14,6 +14,7 @@ use App\Http\Controllers\Web\Auth\VerifyEmailController;
 
 
 Route::get('verify-email', [EmailVerificationController::class, 'verify'])->name('verification.verify');
+Route::post('resend-email-verification', [EmailVerificationController::class, 'resendEmailVerification'])->name('verification.resend');
 Route::get('verification-notice', [EmailVerificationController::class, 'notice'])->name('verification.notice');
 
 Route::middleware('guest')->group(function () {
@@ -49,7 +50,4 @@ Route::middleware('auth')->group(function () {
 
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
-
-    Route::get('logoutx', [AuthenticatedSessionController::class, 'destroy'])
-        ->name('logoutx');
 });

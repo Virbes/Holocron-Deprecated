@@ -14,17 +14,23 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'name' => 'Juve Virbes',
+            'username' => 'Juve',
+            'firstname' => 'Juve',
+            'lastname' => 'Virbes',
             'email' => 'juvevirbes@outlook.com',
             'password' => Hash::make('#R1FelicityJones'),
             'gender' => 'male',
         ]);
  
         User::create([
-            'name' => 'Virbes',
+            'username' => 'Virbes',
+            'firstname' => 'Francisco',
+            'lastname' => 'Virbes',
             'email' => 'virbes@virsato.com',
             'password' => Hash::make('nopoliceplease'),
             'gender' => 'male',
+
+            'email_verified_at' => now(),
         ]);
     }
 }
