@@ -13,4 +13,9 @@ class HomeController extends Controller
     {
         return Inertia::render('home/Home');
     }
+
+    public function terms(): Response
+    {
+        return Inertia::render('terms-and-conditions/Index');
+    }
 }

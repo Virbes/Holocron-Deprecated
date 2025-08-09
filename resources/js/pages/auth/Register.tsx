@@ -18,6 +18,7 @@ export default function Register() {
         name: '',
         lastname: '',
         email: '',
+        gender: 'male',
         password: '',
         password_confirmation: '',
         terms: false as boolean,
@@ -46,25 +47,61 @@ export default function Register() {
 
                 <form className="space-y-4" onSubmit={submit}>
                     <div>
-                        <InputAuth placeholder="Username" name="username" value={data.username} onChange={(e) => setData('username', e.target.value)} error={errors.username} />
+                        <InputAuth placeholder="Alias o Nombre de usuario" name="username" value={data.username} onChange={(e) => setData('username', e.target.value)} error={errors.username} />
                         <InvalidFeedback error={errors.username} customMessage="El nombre de usuario ya está en uso" />
                     </div>
 
                     <div className="flex space-x-4">
                         <div>
-                            <InputAuth placeholder="Nombre" name="name" value={data.name} onChange={(e) => setData('name', e.target.value)} error={errors.name} />
+                            <InputAuth placeholder="Nombres" name="name" value={data.name} onChange={(e) => setData('name', e.target.value)} error={errors.name} />
                             <InvalidFeedback error={errors.name} customMessage="El nombre es requerido" />
                         </div>
                         <div>
-                            <InputAuth placeholder="Apellido" name="lastname" value={data.lastname} onChange={(e) => setData('lastname', e.target.value)} error={errors.lastname} />
+                            <InputAuth placeholder="Apellidos" name="lastname" value={data.lastname} onChange={(e) => setData('lastname', e.target.value)} error={errors.lastname} />
                             <InvalidFeedback error={errors.lastname} customMessage="El apellido es requerido" />
                         </div>
                     </div>
 
                     <div>
-
                         <InputAuth type="email" placeholder="Correo electrónico" name="email" value={data.email} onChange={(e) => setData('email', e.target.value)} error={errors.email} />
                         <InvalidFeedback error={errors.email} customMessage="El correo electrónico ya está en uso" />
+                    </div>
+
+                    {/* Gender Selection */}
+                    <div className="space-y-2">
+                        <div className="flex space-x-6 justify-center items-center">
+                            <div className="flex items-center">
+                                <input
+                                    type="radio"
+                                    id="male"
+                                    name="gender"
+                                    value="male"
+                                    checked={data.gender === 'male'}
+                                    onChange={(e) => setData('gender', e.target.value)}
+                                    className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2"
+                                />
+                                <label htmlFor="male" className="ml-2 text-sm font-medium text-gray-900 cursor-pointer">
+                                    Masculino
+                                </label>
+                            </div>
+                            <div className="flex items-center">
+                                <input
+                                    type="radio"
+                                    id="female"
+                                    name="gender"
+                                    value="female"
+                                    checked={data.gender === 'female'}
+                                    onChange={(e) => setData('gender', e.target.value)}
+                                    className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2"
+                                />
+                                <label htmlFor="female" className="ml-2 text-sm font-medium text-gray-900 cursor-pointer">
+                                    Femenino
+                                </label>
+                            </div>
+                        </div>
+                        {errors.gender && (
+                            <InvalidFeedback error={errors.gender} customMessage="Debes seleccionar un género" />
+                        )}
                     </div>
 
                     <div>
@@ -112,7 +149,7 @@ export default function Register() {
                                 onChange={(e) => setData('terms', e.target.checked)}
                             />
                             <label htmlFor="default-checkbox" className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">
-                                <Link href="/terms-conditions" target='_blank' className="text-blue-500 text-[13px]">Términos y condiciones</Link>
+                                <Link href={route('terms')} target='_blank' className="text-blue-500 text-[13px]">Términos y condiciones</Link>
                             </label>
                         </div>
 

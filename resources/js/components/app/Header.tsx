@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import { Link } from '@inertiajs/react';
-
-import type { User } from '@/types';
+import { Link, usePage } from '@inertiajs/react';
+import type { SharedData } from '@/types';
 
 export const Header = () => {
 
-    const userJson = localStorage.getItem('user');
-    const user: User | null = userJson ? JSON.parse(userJson) as User : null;
+    const { auth } = usePage<SharedData>().props;
 
 
     const [isOpen, setIsOpen] = useState(false);
@@ -35,10 +33,10 @@ export const Header = () => {
             </nav>
 
             {
-                user ?
-                    <span>pending</span>
+                auth.user ?
+                    <span>welcome {auth.user.name}</span>
                     :
-                    <Link href="/login" className="font-primary hidden md:block bg-gray-700 px-4 py-2 rounded hover:bg-gray-600 text-white">
+                    <Link href={route('login')} className="font-primary hidden md:block bg-gray-700 px-4 py-2 rounded hover:bg-gray-600 text-white">
                         INICIAR SESIÓN
                     </Link>
             }
@@ -60,7 +58,7 @@ export const Header = () => {
                             <Link href="#" className="hover:text-gray-300" onClick={toggleMenu}>RESULTADOS</Link>
                         </li>
                         <li>
-                            <Link href="/login" onClick={toggleMenu} className="bg-gray-700 px-4 py-2 rounded hover:bg-gray-600">
+                            <Link href={route('login')} onClick={toggleMenu} className="bg-gray-700 px-4 py-2 rounded hover:bg-gray-600">
                                 INICIAR SESIÓN
                             </Link>
                         </li>

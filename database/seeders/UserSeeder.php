@@ -17,12 +17,14 @@ class UserSeeder extends Seeder
             'name' => 'Juve Virbes',
             'email' => 'juvevirbes@outlook.com',
             'password' => Hash::make('#R1FelicityJones'),
+            'gender' => 'male',
         ]);
  
         User::create([
             'name' => 'Virbes',
             'email' => 'virbes@virsato.com',
             'password' => Hash::make('nopoliceplease'),
+            'gender' => 'male',
         ]);
     }
 }

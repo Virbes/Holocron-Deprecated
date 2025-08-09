@@ -62,7 +62,7 @@ export default function Home() {
                                 <span className="text-white text-sm md:text-base">04/DICIEMBRE/2023</span>
                             </div>
                             <Link
-                                href="/login"
+                                href={route('register')}
                                 className="mt-3 md:mt-0 bg-blue-600 px-4 md:px-6 py-2 md:py-3 rounded-lg hover:bg-blue-500 text-white font-semibold text-sm md:text-base transition duration-300"
                             >
                                 REGÍSTRATE
