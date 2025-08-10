@@ -149,7 +149,7 @@ export default function Register() {
                                 onChange={(e) => setData('terms', e.target.checked)}
                             />
                             <label htmlFor="default-checkbox" className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">
-                                <Link href={route('terms')} target='_blank' className="text-blue-500 text-[13px]">Términos y condiciones</Link>
+                                <a href={route('terms')} target='_blank' className="text-blue-500 text-[13px]">Términos y condiciones</a>
                             </label>
                         </div>
 

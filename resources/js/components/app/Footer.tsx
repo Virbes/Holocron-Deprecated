@@ -125,7 +125,7 @@ export function Footer() {
                                 </a>
                             </li>
                             <li>
-                                <a href="/terms" className="text-slate-300 hover:text-blue-400 transition-colors duration-200">
+                                <a href={route('terms')} className="text-slate-300 hover:text-blue-400 transition-colors duration-200">
                                     Términos y Condiciones
                                 </a>
                             </li>
