@@ -1,28 +1,28 @@
-import { axios } from "@/api"
-import { AppLayout } from "@/layouts"
+// import { axios } from "@/api"
+// import { AppLayout } from "@/layouts"
 
-export const Results = () => {
+// export const Results = () => {
 
-    const getData = async () => {
-        try {
-
-
-            const response = await axios.get('/results');
-            console.log(response)
+//     const getData = async () => {
+//         try {
 
 
-
-        } catch (error) {
-            console.error(error)
-        }
-    }
-
-    getData();
+//             const response = await axios.get('/results');
+//             console.log(response)
 
 
-    return (
-        <AppLayout>
-            ga
-        </AppLayout>
-    )
-}
+
+//         } catch (error) {
+//             console.error(error)
+//         }
+//     }
+
+//     getData();
+
+
+//     return (
+//         <AppLayout>
+//             ga
+//         </AppLayout>
+//     )
+// }
