@@ -31,6 +31,8 @@ return new class extends Migration
             $table->string('email_verification_token')->nullable();
             $table->string('password');
             $table->enum('gender', ['male', 'female'])->default('male');
+            $table->boolean('is_active')->default(true);
+            $table->boolean('accept_terms')->default(false);
 
             $table->rememberToken();
             $table->customColumns();

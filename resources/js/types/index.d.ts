@@ -5,6 +5,16 @@ export interface Auth {
     user: User;
 }
 
+export interface BaseEntity {
+    created_by?: User | number | null;
+    updated_by?: User | number | null;
+    deleted_by?: User | number | null;
+
+    created_at: string | null;
+    updated_at: string | null;
+    deleted_at: string | null;
+}
+
 export interface BreadcrumbItem {
     title: string;
     href: string;
@@ -53,3 +63,6 @@ export interface User {
     
     [key: string]: unknown; // This allows for additional properties...
 }
+
+export * from './event';
+export * from './datatable';

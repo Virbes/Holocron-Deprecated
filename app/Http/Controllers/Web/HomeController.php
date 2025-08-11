@@ -5,13 +5,17 @@ namespace App\Http\Controllers\Web;
 use Inertia\Inertia;
 use Inertia\Response;
 use App\Http\Controllers\Controller;
-
+use App\Models\Event;
 
 class HomeController extends Controller
 {
     public function home(): Response
     {
-        return Inertia::render('home/Home');
+        $nextEvent = Event::with('eventType', 'eventCategories')->active()->orderBy('start_date')->first();
+
+        return Inertia::render('home/Home', [
+            'nextEvent' => $nextEvent,
+        ]);
     }
 
     public function terms(): Response

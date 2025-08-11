@@ -21,7 +21,7 @@ export default function Register() {
         gender: 'male',
         password: 'Pa$$w0rd!',
         password_confirmation: 'Pa$$w0rd!',
-        terms: false as boolean,
+        accept_terms: false as boolean,
     });
 
     const submit: FormEventHandler = (e) => {
@@ -139,21 +139,23 @@ export default function Register() {
                     </div>
 
                     <div className="mb-4 pb-5">
-                        <div className="flex items-center">
+                        <div className="flex items-start">
                             <input
                                 required
                                 type="checkbox"
                                 name="terms"
-                                className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
-                                checked={data.terms}
-                                onChange={(e) => setData('terms', e.target.checked)}
+                                className="w-4 h-4 mt-1 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                                checked={data.accept_terms}
+                                onChange={(e) => setData('accept_terms', e.target.checked)}
                             />
                             <label htmlFor="default-checkbox" className="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">
-                                <a href={route('terms')} target='_blank' className="text-blue-500 text-[13px]">Términos y condiciones</a>
+                                <a href={route('terms')} target='_blank' className="text-blue-500 text-[13px]">
+                                    He leído y acepto los Términos y Condiciones y la Política de Privacidad del sistema.
+                                </a>
                             </label>
                         </div>
 
-                        <InvalidFeedback error={errors.terms} customMessage="Debes aceptar los términos y condiciones" />
+                        <InvalidFeedback error={errors.accept_terms} customMessage="Debes aceptar los términos y condiciones" />
                     </div>
 
                     <Button

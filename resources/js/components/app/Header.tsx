@@ -1,12 +1,13 @@
 import { Link } from '@inertiajs/react';
 import { DropdownUser } from './auth/DropdownUser';
 import { useToggle } from '@/hooks/useToggle';
+import ShinyText from '@/components/reactbits/ShinyText';
 
 
 const links = [
     {
         label: 'Eventos',
-        href: '#'
+        href: route('events')
     },
 
     {
@@ -30,15 +31,16 @@ export const Header = () => {
         <header className="bg-gray-900 text-white flex justify-between items-center md:px-20 md:py-3">
             <h1 className="text-xl font-bold m-0">
                 <Link href="/">
-                    HOLOCRON
+                    <ShinyText text="HOLOCRON" disabled={false} speed={25} />
                 </Link>
             </h1>
+
 
             <nav className="hidden md:flex space-x-4">
                 <ul className="flex m-0">
                     {links.map((link, index) => (
-                        <li key={index} className="hover:bg-gray-800 rounded-md px-4 py-1">
-                            <Link href={link.href} className="text-gray-300 hover:text-gray-300 font-primary">{link.label}</Link>
+                        <li key={index} className="hover:bg-gray-800 rounded-md">
+                            <Link href={link.href} className="block text-gray-300 hover:text-gray-300 font-primary px-4 py-1">{link.label}</Link>
                         </li>
                     ))}
                 </ul>

@@ -30,7 +30,7 @@ class RegisteredUserController extends Controller
      *
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function store(Request $request): Response
+    public function store(Request $request): Response | null
     {
         $validated = $request->validate([
             'username' => 'required|string|max:255|unique:' . User::class,
@@ -39,10 +39,10 @@ class RegisteredUserController extends Controller
             'email' => 'required|string|lowercase|email|max:255|unique:' . User::class,
             'gender' => 'required|in:male,female',
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'accept_terms' => 'required|boolean',
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
-
         $user = User::create($validated);
 
         // Send verification email
