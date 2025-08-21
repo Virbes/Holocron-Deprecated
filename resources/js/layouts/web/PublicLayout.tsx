@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils';
 import { Header } from '@/components/app/Header';
 import { Footer } from '@/components/app/Footer';
+import { ScrollTop } from '@/components/app/ui/ScrollTop';
 
 interface Props {
     children: React.ReactNode
@@ -14,13 +15,15 @@ export const PublicLayout = ({ children, isHeaderStatic = true }: Props) => {
                 <Header />
             </div>
 
-            {isHeaderStatic && <div className="h-[63px]" />}
+            {isHeaderStatic && <div className="h-[60px]" />}
 
             <main>
                 {children}
             </main>
 
             <Footer />
+
+            <ScrollTop />
         </div>
     );
 }

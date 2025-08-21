@@ -17,6 +17,10 @@ class EventCategory extends Model
 
     protected $guarded = [];
 
+    protected $casts = [
+        'extra_data' => 'array',
+    ];
+
     public function event()
     {
         return $this->belongsTo(Event::class);

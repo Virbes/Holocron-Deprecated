@@ -27,4 +27,28 @@ class EventController extends Controller
             'events' => $events,
         ]);
     }
+
+    public function event(string $slug): Response
+    {
+        $event = Event::with('eventType', 'eventCategories')
+            ->active()
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        return Inertia::render('events/detail/Event', [
+            'event' => $event,
+        ]);
+    }
+
+    public function callForParticipation(string $slug): Response
+    {
+        $event = Event::with('eventType', 'eventCategories')
+            ->active()
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        return Inertia::render('events/detail/CallForParticipation', [
+            'event' => $event,
+        ]);
+    }
 }

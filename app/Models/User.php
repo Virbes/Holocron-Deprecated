@@ -97,4 +97,41 @@ class User extends Authenticatable
         // Send verification email
         Mail::to($user->email)->send(new VerifyEmail($user, $token));
     }
+
+    /**
+     * Get all events where the user is registered
+     */
+    public function registeredEvents()
+    {
+        return $this->belongsToMany(
+            Event::class,
+            'event__participants',
+            'user_id',
+            'event_id'
+        )->withPivot('category_id', 'registration_date', 'registration_status');
+    }
+
+    /**
+     * Get all event participations
+     */
+    public function eventParticipations()
+    {
+        return $this->hasMany(EventParticipant::class);
+    }
+
+    /**
+     * Check if user is registered for a specific event
+     */
+    public function isRegisteredForEvent(int $eventId): bool
+    {
+        return $this->eventParticipations()->where('event_id', $eventId)->exists();
+    }
+
+    /**
+     * Get user's registration for a specific event
+     */
+    public function getEventRegistration(int $eventId)
+    {
+        return $this->eventParticipations()->where('event_id', $eventId)->first();
+    }
 }

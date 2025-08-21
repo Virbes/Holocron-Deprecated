@@ -1,5 +1,6 @@
 import { LucideIcon } from 'lucide-react';
 import type { Config } from 'ziggy-js';
+import { Event } from './event';
 
 export interface Auth {
     user: User;
@@ -60,6 +61,7 @@ export interface User {
     state: string;
     zip: string;
     country: string;
+    registered_events: Event[];
     
     [key: string]: unknown; // This allows for additional properties...
 }

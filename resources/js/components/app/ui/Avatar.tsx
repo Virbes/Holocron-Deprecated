@@ -4,7 +4,6 @@ import { cn } from '@/lib/utils';
 import Lightbox from "yet-another-react-lightbox";
 
 import "yet-another-react-lightbox/styles.css";
-import '@/../css/config.css';
 
 import type { } from '@/types';
 
@@ -22,6 +21,7 @@ export const Avatarx = ({ src, alt, fallback, rounded = 'full', className, class
 
     const [isOpenLightbox, setIsOpenLightbox] = useState(false);
 
+
     const handleClick = () => {
         if (src) {
             setIsOpenLightbox(true)
@@ -30,7 +30,11 @@ export const Avatarx = ({ src, alt, fallback, rounded = 'full', className, class
 
     return (
         <>
-            <LightBox src={src} isOpenLightbox={isOpenLightbox} setIsOpenLightbox={setIsOpenLightbox} />
+            <LightBox
+                src={src}
+                isOpenLightbox={isOpenLightbox}
+                setIsOpenLightbox={setIsOpenLightbox}
+            />
 
             <Avatar className={cn(`cursor-pointer rounded-${rounded}`, className)} onClick={handleClick}>
                 <AvatarImage src={src} alt={alt} style={{ objectFit: objectFit }} />
@@ -62,6 +66,11 @@ const LightBox = ({ src, isOpenLightbox, setIsOpenLightbox }: LightBoxProps) => 
             carousel={{
                 finite: true,
                 preload: 0
+            }}
+
+            render={{
+                buttonPrev: () => null,
+                buttonNext: () => null
             }}
 
             styles={{ container: { backgroundColor: "rgba(0, 0, 0, .85)" } }}

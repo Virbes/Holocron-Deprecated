@@ -28,9 +28,12 @@ class EventFactory extends Factory
         $startDate = $this->faker->dateTimeBetween('now', '+1 year');
         $endDate = $this->faker->dateTimeBetween($startDate, $startDate->modify('+1 day'));
 
+        $name = $this->faker->company;
+
         return [
             'event_type_id' => 1,
-            'name' => $this->faker->company,
+            'name' => $name,
+            'slug' => Event::generateSlug($name),
             'image' => 'https://picsum.photos/seed/' . uniqid() . '/600/400',
             'description' => $this->faker->paragraph,
             'location' => $this->faker->city,

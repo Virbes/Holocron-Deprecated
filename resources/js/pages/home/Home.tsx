@@ -13,7 +13,7 @@ export default function Home({ nextEvent }: Props) {
     return (
         <PublicLayout>
             {/* Hero Section - Full Screen */}
-            <section className="relative w-full h-[calc(100vh-63px)] overflow-hidden">
+            <section className="relative w-full h-[calc(100vh-60px)] overflow-hidden">
                 {/* Video Background */}
                 <video
                     autoPlay
