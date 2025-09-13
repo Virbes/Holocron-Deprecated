@@ -3,6 +3,7 @@ import { router, usePage } from '@inertiajs/react';
 import { ChevronDown, ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 
 import type { Paginated } from '@/types';
+import { Button } from "@/components/ui";
 
 
 export const Table = ({ children, className }: { children: React.ReactNode; className?: string; }) => {
@@ -94,7 +95,14 @@ export const Td = ({ className, children, onClick }: { className?: string, child
 }
 
 
-export const Paginator = ({ dataset }: { dataset: Paginated<unknown> }) => {
+
+interface PaginatorProps {
+    dataset: Paginated<unknown>;
+    textPrevious?: string;
+    textNext?: string;
+}
+
+export const Paginator = ({ dataset, textPrevious, textNext }: PaginatorProps) => {
 
     const { url } = usePage();
 
@@ -114,7 +122,7 @@ export const Paginator = ({ dataset }: { dataset: Paginated<unknown> }) => {
         <div className="mt-4 flex justify-center items-center">
             <nav>
                 <ul className="pagination flex gap-1">
-                    <button
+                    <Button
                         disabled={dataset.current_page === 1}
                         onClick={() =>
                             router.get(
@@ -123,14 +131,17 @@ export const Paginator = ({ dataset }: { dataset: Paginated<unknown> }) => {
                                 { preserveState: true, replace: true }
                             )
                         }
-                        className={`flex items-center justify-center
-                            ${dataset.current_page === 1 ?
-                                "text-gray-400 bg-gray-100 rounded-lg w-8 h-8 cursor-not-allowed" :
-                                "text-[#38425F] bg-white rounded-lg w-8 h-8 shadow-md cursor-pointer"}
-                        `}
+                        variant="outline"
+                        size="sm"
+                        className={cn("flex items-center justify-center",
+                            textPrevious ? 'gap-1 !pr-3' : "w-8 h-8",
+                            dataset.current_page === 1 ?
+                                "text-gray-400 bg-gray-100 rounded-lg cursor-not-allowed" :
+                                "text-[#38425F] bg-white rounded-lg shadow-md cursor-pointer"
+                        )}
                     >
-                        <ChevronLeftIcon size={20} />
-                    </button>
+                        <ChevronLeftIcon size={20} /> {textPrevious && textPrevious}
+                    </Button>
                     {renderPaginationLinks(dataset, (page: number) =>
                         router.get(
                             newUrl,
@@ -138,8 +149,10 @@ export const Paginator = ({ dataset }: { dataset: Paginated<unknown> }) => {
                             { preserveState: true, replace: true }
                         )
                     )}
-                    <button
+                    <Button
                         disabled={dataset.current_page === dataset.last_page}
+                        variant="outline"
+                        size="sm"
                         onClick={() =>
                             router.get(
                                 newUrl,
@@ -147,17 +160,18 @@ export const Paginator = ({ dataset }: { dataset: Paginated<unknown> }) => {
                                 { preserveState: true, replace: true }
                             )
                         }
-                        className={`flex items-center justify-center
-                            ${dataset.current_page === dataset.last_page ?
-                                "text-gray-400 bg-gray-100 rounded-lg w-8 h-8 cursor-not-allowed" :
-                                "text-[#38425F] bg-white rounded-lg w-8 h-8 shadow-md cursor-pointer"}
-                        `}
+                        className={cn("flex items-center justify-center",
+                            textNext ? 'gap-1 !pl-3' : "w-8 h-8",
+                            dataset.current_page === dataset.last_page ?
+                                "text-gray-400 bg-gray-100 rounded-lg cursor-not-allowed" :
+                                "text-[#38425F] bg-white rounded-lg shadow-md cursor-pointer"
+                        )}
                     >
-                        <ChevronRightIcon size={20} />
-                    </button>
+                        {textNext && textNext} <ChevronRightIcon size={20} />
+                    </Button>
                 </ul>
             </nav>
-        </div>
+        </div >
     )
 }
 
@@ -198,17 +212,20 @@ const renderPaginationLinks = (dataset: Paginated<unknown>, goToPage: (page: num
         }
 
         return (
-            <button
+            <Button
                 key={i}
+                variant="outline"
+                size="sm"
                 disabled={page === currentPage}
                 onClick={() => goToPage(page as number)}
-                className={`font-semibold text-sm ${page === currentPage
-                    ? "text-[#157CE9] bg-gray-100 rounded-lg w-8 h-8 flex items-center justify-center shadow-md"
-                    : "text-[#38425F] bg-white rounded-lg w-8 h-8 flex items-center justify-center shadow-md cursor-pointer"
-                    }`}
+                className={cn("font-medium text-sm w-8 h-8",
+                    page === currentPage
+                        ? "text-white bg-gray-900 rounded-lg border-blue-200 flex items-center justify-center shadow-md"
+                        : "text-[#38425F] bg-white rounded-lg flex items-center justify-center shadow-md cursor-pointer"
+                )}
             >
                 {page}
-            </button>
+            </Button>
         );
     });
 };

@@ -91,7 +91,10 @@ export const EventDetails = ({ selectedEvent, setSelectedEvent, setImages, handl
 
                                 <Tooltip>
                                     <TooltipTrigger asChild>
-                                        <button className="cursor-pointer p-2 bg-white bg-opacity-20 rounded-lg hover:bg-opacity-30 transition-all duration-200">
+                                        <button
+                                            className="cursor-pointer p-2 bg-white bg-opacity-20 rounded-lg hover:bg-opacity-30 transition-all duration-200"
+                                            onClick={() => router.visit(route('admin.event.participants', selectedEvent.id))}
+                                        >
                                             <Users className="w-4 h-4 text-black" />
                                         </button>
                                     </TooltipTrigger>
@@ -102,7 +105,10 @@ export const EventDetails = ({ selectedEvent, setSelectedEvent, setImages, handl
 
                                 <Tooltip>
                                     <TooltipTrigger asChild>
-                                        <button className="cursor-pointer p-2 bg-white bg-opacity-20 rounded-lg hover:bg-opacity-30 transition-all duration-200">
+                                        <button
+                                            className="cursor-pointer p-2 bg-white bg-opacity-20 rounded-lg hover:bg-opacity-30 transition-all duration-200"
+                                            onClick={() => router.visit(route('admin.event.edit', selectedEvent.id))}
+                                        >
                                             <Pencil className="w-4 h-4 text-black" />
                                         </button>
                                     </TooltipTrigger>

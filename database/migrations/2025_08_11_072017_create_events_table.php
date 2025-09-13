@@ -81,7 +81,7 @@ return new class extends Migration
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->foreignId('category_id')->constrained('event__categories')->cascadeOnDelete();
 
-            $table->dateTime('registration_date')->default(now());
+            $table->dateTime('registration_date')->useCurrent();
             $table->enum('registration_status', EventRegistrationStatus::all())->default(EventRegistrationStatus::PENDING);
             $table->boolean('payment_required')->default(false);
             $table->json('extra_data')->nullable();

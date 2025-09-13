@@ -1,7 +1,6 @@
 <?php
 
-
-namespace App\Http\Controllers\Web\Events;
+namespace App\Http\Controllers\Public\Events;
 
 use Inertia\Inertia;
 use Inertia\Response;

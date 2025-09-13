@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Web;
+namespace App\Http\Controllers\Public;
 
 use Inertia\Inertia;
 use Inertia\Response;

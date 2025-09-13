@@ -60,6 +60,10 @@ class User extends Authenticatable
 
     public function getPhotoUrlAttribute(): string|null
     {
+        if (str_starts_with($this->photo, 'http')) {
+            return $this->photo;
+        }
+
         return $this->photo ? asset("storage/{$this->photo}") : null;
     }
 

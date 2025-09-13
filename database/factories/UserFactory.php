@@ -31,6 +31,7 @@ class UserFactory extends Factory
             'firstname' => $firstname,
             'lastname' => $lastname,
             'email' => fake()->unique()->safeEmail(),
+            'photo' => 'https://i.pravatar.cc/150?u=' . uniqid(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'gender' => fake()->randomElement(['male', 'female']),

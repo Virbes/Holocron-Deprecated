@@ -84,7 +84,7 @@ export function EventCountdown({ eventDate, variant = 'hero' }: EventCountdownPr
                 
                 {timeLeft.days <= 7 && (
                     <div className="mt-3">
-                        <div className="text-sm text-yellow-200 font-medium animate-pulse">
+                        <div className="text-sm text-yellow-200 font-medium" style={{ animation: 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite' }}>
                             ⚠️ ¡Última semana para inscribirse!
                         </div>
                     </div>

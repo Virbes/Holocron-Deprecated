@@ -2,10 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\Web\HomeController;
-use App\Http\Controllers\Web\Events\EventController;
-use App\Http\Controllers\Web\Events\RegisterController;
-use App\Http\Controllers\Web\Results\ResultsController;
+use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\Events\EventController;
+use App\Http\Controllers\Public\Events\RegisterController;
+use App\Http\Controllers\Public\Results\ResultsController;
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
 Route::get('/terms-and-conditions', [HomeController::class, 'terms'])->name('terms');

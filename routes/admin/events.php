@@ -2,12 +2,28 @@
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\Events\EventController;
+use App\Http\Controllers\Admin\Events\ParticipantController;
+
+/*
+|--------------------------------------------------------------------------
+| Events Routes
+|--------------------------------------------------------------------------
+|
+*/
 
 Route::get('/events', [EventController::class, 'events'])->name('admin.events');
 Route::get('/events/create', [EventController::class, 'create'])->name('admin.events.create');
 Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('admin.events.edit');
 Route::delete('/events/{event}', [EventController::class, 'destroy'])->name('admin.events.destroy');
+
+Route::get('/events/{event}/participants', [ParticipantController::class, 'participants'])->name('admin.event.participants');
+
+// Participant management routes
+Route::patch('/events/{event}/participants/{participant}/category', [ParticipantController::class, 'updateCategory'])->name('admin.event.participant.update-category');
+Route::patch('/events/{event}/participants/{participant}/transfer', [ParticipantController::class, 'transferToEvent'])->name('admin.event.participant.transfer');
+Route::patch('/events/{event}/participants/{participant}/cancel', [ParticipantController::class, 'cancelParticipation'])->name('admin.event.participant.cancel');
+Route::delete('/events/{event}/participants/{participant}', [ParticipantController::class, 'deleteParticipant'])->name('admin.event.participant.delete');
 
 // Rutas para guardar cada tab
 Route::post('/events/general-info', [EventController::class, 'storeGeneralInfo'])->name('admin.events.store-general-info');

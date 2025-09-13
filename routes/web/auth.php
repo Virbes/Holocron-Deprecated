@@ -2,15 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\Web\Auth\AuthenticatedSessionController;
-use App\Http\Controllers\Web\Auth\ConfirmablePasswordController;
-use App\Http\Controllers\Web\Auth\EmailVerificationController;
-use App\Http\Controllers\Web\Auth\EmailVerificationNotificationController;
-use App\Http\Controllers\Web\Auth\EmailVerificationPromptController;
-use App\Http\Controllers\Web\Auth\NewPasswordController;
-use App\Http\Controllers\Web\Auth\PasswordResetLinkController;
-use App\Http\Controllers\Web\Auth\RegisteredUserController;
-use App\Http\Controllers\Web\Auth\VerifyEmailController;
+use App\Http\Controllers\Public\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Public\Auth\ConfirmablePasswordController;
+use App\Http\Controllers\Public\Auth\EmailVerificationController;
+use App\Http\Controllers\Public\Auth\EmailVerificationNotificationController;
+use App\Http\Controllers\Public\Auth\EmailVerificationPromptController;
+use App\Http\Controllers\Public\Auth\NewPasswordController;
+use App\Http\Controllers\Public\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Public\Auth\RegisteredUserController;
+use App\Http\Controllers\Public\Auth\VerifyEmailController;
 
 
 Route::get('verify-email', [EmailVerificationController::class, 'verify'])->name('verification.verify');

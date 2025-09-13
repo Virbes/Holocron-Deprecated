@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Admin\Events;
 
 use Inertia\Inertia;
 use Inertia\Response;

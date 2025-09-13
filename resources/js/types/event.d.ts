@@ -1,4 +1,4 @@
-import type { BaseEntity } from './index';
+import type { BaseEntity, User } from './index';
 
 export interface EventType extends BaseEntity {
     id: number;
@@ -18,36 +18,37 @@ export interface Event extends BaseEntity {
     name: string;
     slug: string;
     event_id: string | null; // ID generado automáticamente
-    
+
     description: string | null;
     detailed_description: string | null; // Descripción detallada
     prize_description: string | null; // Descripción de premiación
-    
+
     location: string | null;
     place: string | null; // Lugar específico
     country: string | null;
     state: string | null;
-    
+
     modality: 'fisica' | 'virtual' | null; // Modalidad
     start_date: string;
     end_date: string | null;
     start_time: string | null; // Hora de inicio
-    
+
     price: number | null; // Precio
     race_type: string | null; // Tipo de carrera
     max_participants: number | null;
-    
+
     completion_status: 'draft' | 'ready_to_publish' | 'published'; // Status de completitud
     completion_checks: Record<string, boolean> | null; // Checks de completitud
     completion_percentage: number | null; // Porcentaje de completitud
-    
+
     extra_data: Record<string, unknown>;
-    
+
     event_categories: EventCategory[];
     sponsors: EventSponsor[];
     routes: EventRoute[];
     files: EventFile[];
     prizes: EventPrize[];
+    participants: Participant[];
 
     // Campos adicionales para eventos deportivos
     registration_deadline?: string;
@@ -89,7 +90,7 @@ export interface EventCategory extends BaseEntity {
     description: string | null;
     distance: number | null;
     extra_data: Record<string, unknown>;
-    
+
     // Campos adicionales para categorías
     age_group?: string;
     gender?: string;
@@ -192,4 +193,15 @@ export interface EventFile extends BaseEntity {
     description: string | null;
     sort_order: number;
     is_active: boolean;
+}
+
+export interface Participant extends User, BaseEntity {
+    event_id: number;
+    category_id: number;
+    registration_date: string;
+    registration_status: string;
+    payment_required: boolean;
+    extra_data: Record<string, unknown>;
+    event: Event;
+    category: EventCategory;
 }

@@ -1,8 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Web\Profile\ProfileController;
-use App\Http\Controllers\Web\Profile\ProfileSettingsController;
+use App\Http\Controllers\Public\Profile\ProfileController;
+use App\Http\Controllers\Public\Profile\ProfileSettingsController;
 
 
 Route::middleware('auth')->group(function () {

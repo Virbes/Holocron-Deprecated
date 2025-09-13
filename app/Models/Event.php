@@ -51,7 +51,13 @@ class Event extends Model
             'event__participants',
             'event_id',
             'user_id'
-        )->withPivot('category_id');
+        )->withPivot([
+            'category_id',
+            'registration_date',
+            'registration_status',
+            'payment_required',
+            'extra_data'
+        ]);
     }
 
     public function eventParticipants()
@@ -154,34 +160,34 @@ class Event extends Model
         // Extraer iniciales del nombre del evento
         $words = explode(' ', $name);
         $initials = '';
-        
+
         foreach ($words as $word) {
             if (strlen($word) > 0) {
                 $initials .= strtoupper(substr($word, 0, 1));
             }
         }
-        
+
         // Si no hay iniciales, usar las primeras 3 letras del primer palabra
         if (empty($initials)) {
             $initials = strtoupper(substr($words[0] ?? 'EVT', 0, 3));
         }
-        
+
         // Formatear fecha
         $day = $date->format('d');
         $month = $date->format('m');
         $year = $date->format('Y');
-        
+
         $eventId = "{$initials}{$day}-{$month}-{$year}";
-        
+
         // Verificar unicidad
         $count = 1;
         $originalId = $eventId;
-        
+
         while (self::where('event_id', $eventId)->exists()) {
             $eventId = "{$originalId}-{$count}";
             $count++;
         }
-        
+
         return $eventId;
     }
 
@@ -196,42 +202,42 @@ class Event extends Model
             'categories' => $this->eventCategories()->exists(),
             'routes' => $this->routes()->exists(),
         ];
-        
+
         $this->completion_checks = $checks;
-        
+
         $allCompleted = !in_array(false, $checks, true);
-        
+
         if ($allCompleted) {
             $this->completion_status = EventCompletionStatus::READY_TO_PUBLISH;
         } else {
             $this->completion_status = EventCompletionStatus::DRAFT;
         }
-        
+
         $this->save();
     }
 
     public function hasRequiredGeneralInfo(): bool
     {
-        return !empty($this->name) && 
-               !empty($this->location) && 
-               !empty($this->start_date) && 
-               !empty($this->price) &&
-               !empty($this->race_type);
+        return !empty($this->name) &&
+            !empty($this->location) &&
+            !empty($this->start_date) &&
+            !empty($this->price) &&
+            !empty($this->race_type);
     }
 
     public function hasRequiredFiles(): bool
     {
         return $this->files()->where('file_type', 'logo')->exists() &&
-               $this->files()->where('file_type', 'convocatoria')->exists();
+            $this->files()->where('file_type', 'convocatoria')->exists();
     }
 
     public function getCompletionPercentage(): int
     {
         if (!$this->completion_checks) return 0;
-        
+
         $totalChecks = count($this->completion_checks);
         $completedChecks = count(array_filter($this->completion_checks));
-        
+
         return $totalChecks > 0 ? round(($completedChecks / $totalChecks) * 100) : 0;
     }
 
@@ -251,7 +257,7 @@ class Event extends Model
     public function scopeCompleted($query)
     {
         return $query->where('end_date', '<', now())
-                    ->where('completion_status', EventCompletionStatus::PUBLISHED);
+            ->where('completion_status', EventCompletionStatus::PUBLISHED);
     }
 
     public function scopeWithResults($query)
@@ -261,8 +267,8 @@ class Event extends Model
 
     public function isCompleted(): bool
     {
-        return $this->end_date && $this->end_date->isPast() && 
-               $this->completion_status === EventCompletionStatus::PUBLISHED;
+        return $this->end_date && $this->end_date->isPast() &&
+            $this->completion_status === EventCompletionStatus::PUBLISHED;
     }
 
     public function hasResults(): bool
@@ -273,20 +279,20 @@ class Event extends Model
     public function getResultsByCategory()
     {
         return $this->results()
-                   ->with(['participant.user', 'category'])
-                   ->final()
-                   ->finished()
-                   ->get()
-                   ->groupBy('category_id');
+            ->with(['participant.user', 'category'])
+            ->final()
+            ->finished()
+            ->get()
+            ->groupBy('category_id');
     }
 
     public function getOverallResults()
     {
         return $this->results()
-                   ->with(['participant.user', 'category'])
-                   ->final()
-                   ->finished()
-                   ->ordered()
-                   ->get();
+            ->with(['participant.user', 'category'])
+            ->final()
+            ->finished()
+            ->ordered()
+            ->get();
     }
 }

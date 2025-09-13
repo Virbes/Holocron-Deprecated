@@ -28,7 +28,7 @@ export const Header = () => {
     const [isOpen, toggleMenu] = useToggle(false);
 
     return (
-        <header className="bg-gray-900 text-white flex justify-between items-center md:px-20 md:py-3">
+        <header className="bg-gray-700 text-white flex justify-between items-center md:px-20 md:py-3">
             <h1 className="text-xl font-bold m-0">
                 <Link href={route('admin.dashboard')}>
                     <ShinyText text="HOLOCRON" disabled={false} speed={25} />
