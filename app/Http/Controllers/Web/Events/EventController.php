@@ -23,7 +23,7 @@ class EventController extends Controller
             ->filter($request)
             ->paginate(10);
 
-        return Inertia::render('events/Events', [
+        return Inertia::render('public/events/Events', [
             'events' => $events,
         ]);
     }
@@ -35,7 +35,7 @@ class EventController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        return Inertia::render('events/detail/Event', [
+        return Inertia::render('public/events/detail/Event', [
             'event' => $event,
         ]);
     }
@@ -47,7 +47,7 @@ class EventController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        return Inertia::render('events/detail/CallForParticipation', [
+        return Inertia::render('public/events/detail/CallForParticipation', [
             'event' => $event,
         ]);
     }

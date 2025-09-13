@@ -8,11 +8,12 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasRoles;
 
     /**
      * The attributes that should be appended to the model.
@@ -133,5 +134,129 @@ class User extends Authenticatable
     public function getEventRegistration(int $eventId)
     {
         return $this->eventParticipations()->where('event_id', $eventId)->first();
+    }
+
+    /**
+     * Set the current role for the user session
+     */
+    public function setCurrentRole(string $roleName): bool
+    {
+        if ($this->hasRole($roleName)) {
+            $this->current_role = $roleName;
+            return $this->save();
+        }
+        return false;
+    }
+
+    /**
+     * Get the current active role
+     */
+    public function getCurrentRole(): ?string
+    {
+        return $this->current_role;
+    }
+
+    /**
+     * Check if user has current role set
+     */
+    public function hasCurrentRole(): bool
+    {
+        return !empty($this->current_role);
+    }
+
+    /**
+     * Clear current role
+     */
+    public function clearCurrentRole(): bool
+    {
+        $this->current_role = null;
+        return $this->save();
+    }
+
+    /**
+     * Get user roles as array of role names
+     */
+    public function getRoleNames(): array
+    {
+        return $this->roles->pluck('name')->toArray();
+    }
+
+    /**
+     * Check if user has multiple roles
+     */
+    public function hasMultipleRoles(): bool
+    {
+        return $this->roles->count() > 1;
+    }
+
+    /**
+     * Get user activities
+     */
+    public function activities()
+    {
+        return $this->hasMany(UserActivity::class);
+    }
+
+    /**
+     * Get last activity
+     */
+    public function lastActivity()
+    {
+        return $this->hasOne(UserActivity::class)->latest();
+    }
+
+    /**
+     * Get last login
+     */
+    public function lastLogin()
+    {
+        return $this->hasOne(UserActivity::class)
+            ->where('activity_type', UserActivity::TYPE_LOGIN)
+            ->latest();
+    }
+
+    /**
+     * Get user statistics
+     */
+    public function getStats()
+    {
+        return [
+            'total_events' => $this->eventParticipations()->count(),
+            'completed_events' => $this->eventParticipations()->where('completion_status', 'completed')->count(),
+            'total_activities' => $this->activities()->count(),
+            'last_activity' => $this->lastActivity()->first(),
+            'last_login' => $this->lastLogin()->first(),
+        ];
+    }
+
+    /**
+     * Check if user is active (has activity in last 30 days)
+     */
+    public function isActive(): bool
+    {
+        $lastActivity = $this->lastActivity()->first();
+        return $lastActivity && $lastActivity->created_at->diffInDays(now()) <= 30;
+    }
+
+    /**
+     * Get user's upcoming events
+     */
+    public function upcomingEvents()
+    {
+        return $this->eventParticipations()
+            ->whereHas('event', function ($query) {
+                $query->where('event_date', '>', now());
+            })
+            ->with('event');
+    }
+
+    /**
+     * Get user's completed events
+     */
+    public function completedEvents()
+    {
+        return $this->eventParticipations()
+            ->where('completion_status', 'completed')
+            ->with('event');
     }
 }

@@ -38,7 +38,7 @@ class RegisterController extends Controller
                 ->with('error', 'Ya estás registrado en este evento.');
         }
 
-        return Inertia::render('events/register/Register', [
+        return Inertia::render('public/events/register/Register', [
             'event' => $event,
             'user' => Auth::user(),
         ]);

@@ -1,4 +1,5 @@
 import '../css/app.css';
+import '../css/reconfig.css';
 import '../css/scss/App.scss';
 
 import { createInertiaApp } from '@inertiajs/react';

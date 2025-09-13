@@ -2,8 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Models\Event;
 use App\Enums\EventStatus;
+use App\Enums\EventModality;
+use App\Enums\EventCompletionStatus;
+
+use App\Models\Event;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class EventFactory extends Factory
@@ -26,35 +29,119 @@ class EventFactory extends Factory
     public function definition(): array
     {
         $startDate = $this->faker->dateTimeBetween('now', '+1 year');
-        $endDate = $this->faker->dateTimeBetween($startDate, $startDate->modify('+1 day'));
+        $endDate = (clone $startDate)->modify('+1 day');
 
-        $name = $this->faker->company;
+        $raceTypes = ['5K', '10K', '21K', 'Maratón', 'Ultra Trail', 'Carrera Nocturna'];
+        $raceType = $this->faker->randomElement($raceTypes);
+        $name = $raceType . ' ' . $this->faker->city;
 
         return [
             'event_type_id' => 1,
             'name' => $name,
             'slug' => Event::generateSlug($name),
             'image' => 'https://picsum.photos/seed/' . uniqid() . '/600/400',
-            'description' => $this->faker->paragraph,
+            'description' => $this->faker->paragraph(3),
             'location' => $this->faker->city,
-            'country' => $this->faker->country,
+            'country' => 'México',
             'state' => $this->faker->state,
             'start_date' => $startDate,
             'end_date' => $endDate,
-            'max_participants' => $this->faker->numberBetween(10, 100),
-            'extra_data' => null,
-            'status' => $this->faker->randomElement(EventStatus::all()),
+            'max_participants' => $this->faker->numberBetween(50, 500),
+            'price' => $this->faker->randomFloat(2, 50, 500),
+            'race_type' => $raceType,
+            'modality' => EventModality::FISICA,
+            'extra_data' => [
+                'registration_deadline' => (clone $startDate)->modify('-7 days')->format('Y-m-d H:i:s'),
+                'entry_fee' => $this->faker->randomFloat(2, 50, 500),
+                'difficulty_level' => $this->faker->randomElement(['Beginner', 'Intermediate', 'Advanced']),
+                'terrain_type' => $this->faker->randomElement(['Asfalto', 'Sendero', 'Mixto']),
+            ],
+            'status' => EventStatus::ACTIVE,
+            'completion_status' => EventCompletionStatus::PUBLISHED,
         ];
+    }
+
+    public function upcoming()
+    {
+        return $this->state(function (array $attributes) {
+            $startDate = $this->faker->dateTimeBetween('+1 day', '+3 months');
+            $endDate = (clone $startDate)->modify('+1 day');
+            
+            return [
+                'start_date' => $startDate,
+                'end_date' => $endDate,
+                'status' => EventStatus::ACTIVE,
+                'completion_status' => EventCompletionStatus::PUBLISHED,
+            ];
+        });
+    }
+
+    public function inProgress()
+    {
+        return $this->state(function (array $attributes) {
+            $startDate = $this->faker->dateTimeBetween('-2 hours', 'now');
+            $endDate = (clone $startDate)->modify('+2 hours');
+            
+            return [
+                'start_date' => $startDate,
+                'end_date' => $endDate,
+                'status' => EventStatus::ACTIVE,
+                'completion_status' => EventCompletionStatus::PUBLISHED,
+            ];
+        });
+    }
+
+    public function completed()
+    {
+        return $this->state(function (array $attributes) {
+            $startDate = $this->faker->dateTimeBetween('-1 month', '-2 days');
+            $endDate = (clone $startDate)->modify('+1 day');
+            
+            return [
+                'start_date' => $startDate,
+                'end_date' => $endDate,
+                'status' => EventStatus::ACTIVE,
+                'completion_status' => EventCompletionStatus::PUBLISHED,
+            ];
+        });
     }
 
     public function configure()
     {
         return $this->afterCreating(function (Event $event) {
-            foreach ($this->categories as $categoryName => $category) {
+            // Create categories based on race type
+            $raceType = $event->race_type;
+            $categories = [];
+            
+            switch ($raceType) {
+                case '5K':
+                    $categories = [['name' => 'General', 'distance' => 5.0]];
+                    break;
+                case '10K':
+                    $categories = [['name' => 'General', 'distance' => 10.0]];
+                    break;
+                case '21K':
+                    $categories = [['name' => 'General', 'distance' => 21.1]];
+                    break;
+                case 'Maratón':
+                    $categories = [['name' => 'General', 'distance' => 42.2]];
+                    break;
+                case 'Ultra Trail':
+                    $categories = [
+                        ['name' => '15K Trail', 'distance' => 15.0],
+                        ['name' => '25K Trail', 'distance' => 25.0],
+                    ];
+                    break;
+                default:
+                    $categories = [['name' => 'General', 'distance' => 10.0]];
+            }
+            
+            foreach ($categories as $category) {
                 $event->eventCategories()->create([
-                    'name' => $categoryName,
+                    'name' => $category['name'],
                     'distance' => $category['distance'],
-                    'extra_data' => null
+                    'description' => "Categoría {$category['name']}",
+                    'is_active' => true,
                 ]);
             }
         });

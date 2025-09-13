@@ -4,6 +4,8 @@ use App\Http\Middleware\EnsureEmailIsVerified;
 use App\Http\Middleware\EnsureUserIsAuthenticated;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\CheckCurrentRole;
+use App\Http\Middleware\EnsureHasRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -21,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'verified' => EnsureEmailIsVerified::class,
             'auth.user' => EnsureUserIsAuthenticated::class,
+            'role.current' => CheckCurrentRole::class,
+            'role.has' => EnsureHasRole::class,
         ]);
 
         $middleware->web(append: [

@@ -13,13 +13,13 @@ class HomeController extends Controller
     {
         $nextEvent = Event::with('eventType', 'eventCategories')->active()->orderBy('start_date')->first();
 
-        return Inertia::render('home/Home', [
+        return Inertia::render('public/home/Home', [
             'nextEvent' => $nextEvent,
         ]);
     }
 
     public function terms(): Response
     {
-        return Inertia::render('terms-and-conditions/Index');
+        return Inertia::render('public/terms-and-conditions/Index');
     }
 }

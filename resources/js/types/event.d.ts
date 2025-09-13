@@ -17,17 +17,37 @@ export interface Event extends BaseEntity {
 
     name: string;
     slug: string;
+    event_id: string | null; // ID generado automáticamente
     
     description: string | null;
+    detailed_description: string | null; // Descripción detallada
+    prize_description: string | null; // Descripción de premiación
+    
     location: string | null;
+    place: string | null; // Lugar específico
     country: string | null;
     state: string | null;
+    
+    modality: 'fisica' | 'virtual' | null; // Modalidad
     start_date: string;
     end_date: string | null;
+    start_time: string | null; // Hora de inicio
+    
+    price: number | null; // Precio
+    race_type: string | null; // Tipo de carrera
     max_participants: number | null;
+    
+    completion_status: 'draft' | 'ready_to_publish' | 'published'; // Status de completitud
+    completion_checks: Record<string, boolean> | null; // Checks de completitud
+    completion_percentage: number | null; // Porcentaje de completitud
+    
     extra_data: Record<string, unknown>;
     
     event_categories: EventCategory[];
+    sponsors: EventSponsor[];
+    routes: EventRoute[];
+    files: EventFile[];
+    prizes: EventPrize[];
 
     // Campos adicionales para eventos deportivos
     registration_deadline?: string;
@@ -64,6 +84,8 @@ export interface EventCategory extends BaseEntity {
     event_id: number;
 
     name: string;
+    category: 'virtual' | 'infantil' | 'juvenil' | 'libre' | 'master' | 'veterano' | 'capacidades_diferentes' | 'recreativa' | null;
+    branch: 'varonil' | 'femenil' | 'mixto' | null;
     description: string | null;
     distance: number | null;
     extra_data: Record<string, unknown>;
@@ -122,4 +144,52 @@ export interface SocialMedia {
     instagram?: string;
     twitter?: string;
     youtube?: string;
+}
+
+export interface EventSponsor extends BaseEntity {
+    id: number;
+    event_id: number;
+    name: string;
+    logo_path: string;
+    logo_url: string;
+    website_url: string | null;
+    sort_order: number;
+    is_active: boolean;
+}
+
+export interface EventRoute extends BaseEntity {
+    id: number;
+    event_id: number;
+    name: string;
+    description: string | null;
+    image_path: string | null;
+    image_url: string | null;
+    latitude: number | null;
+    longitude: number | null;
+    distance: number | null;
+    gps_coordinates: any | null;
+}
+
+export interface EventPrize extends BaseEntity {
+    id: number;
+    event_id: number;
+    category_id: number | null;
+    position: string;
+    prize_description: string;
+    monetary_value: number | null;
+    sort_order: number;
+}
+
+export interface EventFile extends BaseEntity {
+    id: number;
+    event_id: number;
+    file_type: 'logo' | 'convocatoria' | 'event_image' | 'shirt_design' | 'medal_design' | 'promotional_design';
+    file_path: string;
+    file_url: string;
+    original_name: string;
+    file_size: string | null;
+    mime_type: string | null;
+    description: string | null;
+    sort_order: number;
+    is_active: boolean;
 }

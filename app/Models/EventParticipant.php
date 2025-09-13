@@ -39,6 +39,11 @@ class EventParticipant extends Model
         return $this->belongsTo(EventCategory::class, 'category_id');
     }
 
+    public function result()
+    {
+        return $this->hasOne(EventResult::class, 'participant_id');
+    }
+
     public function scopePending($query)
     {
         return $query->where('registration_status', EventRegistrationStatus::PENDING);

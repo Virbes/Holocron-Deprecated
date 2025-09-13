@@ -25,16 +25,6 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
             ],
             [
-                'username' => 'Juve',
-                'firstname' => 'Juve',
-                'lastname' => 'Virbes',
-                'email' => 'juvevirbes@outlook.com',
-                'password' => Hash::make('#R1FelicityJones'),
-                'gender' => 'male',
-
-                'email_verified_at' => now(),
-            ],
-            [
                 'username' => 'Virbes',
                 'firstname' => 'Francisco',
                 'lastname' => 'Virbes',

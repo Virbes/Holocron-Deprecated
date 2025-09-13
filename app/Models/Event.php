@@ -6,9 +6,12 @@ use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 use App\Traits\Auditable;
 use App\Traits\Scopes\EventScope;
+use App\Enums\EventModality;
+use App\Enums\EventCompletionStatus;
 
 class Event extends Model
 {
@@ -17,7 +20,12 @@ class Event extends Model
     protected $casts = [
         'start_date' => 'datetime',
         'end_date' => 'datetime',
+        'start_time' => 'datetime:H:i',
+        'price' => 'decimal:2',
         'extra_data' => 'array',
+        'completion_checks' => 'array',
+        'modality' => EventModality::class,
+        'completion_status' => EventCompletionStatus::class,
     ];
 
     protected $appends = [
@@ -49,6 +57,36 @@ class Event extends Model
     public function eventParticipants()
     {
         return $this->hasMany(EventParticipant::class);
+    }
+
+    public function sponsors(): HasMany
+    {
+        return $this->hasMany(EventSponsor::class);
+    }
+
+    public function routes(): HasMany
+    {
+        return $this->hasMany(EventRoute::class);
+    }
+
+    public function prizes(): HasMany
+    {
+        return $this->hasMany(EventPrize::class);
+    }
+
+    public function files(): HasMany
+    {
+        return $this->hasMany(EventFile::class);
+    }
+
+    public function results(): HasMany
+    {
+        return $this->hasMany(EventResult::class);
+    }
+
+    public function getFilesByType(string $type)
+    {
+        return $this->files()->where('file_type', $type)->where('is_active', true)->get();
     }
 
     public function getImageUrlAttribute(): string | null
@@ -111,6 +149,92 @@ class Event extends Model
         return $slug;
     }
 
+    public static function generateEventId(string $name, \DateTime $date): string
+    {
+        // Extraer iniciales del nombre del evento
+        $words = explode(' ', $name);
+        $initials = '';
+        
+        foreach ($words as $word) {
+            if (strlen($word) > 0) {
+                $initials .= strtoupper(substr($word, 0, 1));
+            }
+        }
+        
+        // Si no hay iniciales, usar las primeras 3 letras del primer palabra
+        if (empty($initials)) {
+            $initials = strtoupper(substr($words[0] ?? 'EVT', 0, 3));
+        }
+        
+        // Formatear fecha
+        $day = $date->format('d');
+        $month = $date->format('m');
+        $year = $date->format('Y');
+        
+        $eventId = "{$initials}{$day}-{$month}-{$year}";
+        
+        // Verificar unicidad
+        $count = 1;
+        $originalId = $eventId;
+        
+        while (self::where('event_id', $eventId)->exists()) {
+            $eventId = "{$originalId}-{$count}";
+            $count++;
+        }
+        
+        return $eventId;
+    }
+
+    public function updateCompletionStatus(): void
+    {
+        $checks = [
+            'general_info' => $this->hasRequiredGeneralInfo(),
+            'files' => $this->hasRequiredFiles(),
+            'description' => !empty($this->detailed_description),
+            'prize_description' => !empty($this->prize_description),
+            'sponsors' => $this->sponsors()->exists(),
+            'categories' => $this->eventCategories()->exists(),
+            'routes' => $this->routes()->exists(),
+        ];
+        
+        $this->completion_checks = $checks;
+        
+        $allCompleted = !in_array(false, $checks, true);
+        
+        if ($allCompleted) {
+            $this->completion_status = EventCompletionStatus::READY_TO_PUBLISH;
+        } else {
+            $this->completion_status = EventCompletionStatus::DRAFT;
+        }
+        
+        $this->save();
+    }
+
+    public function hasRequiredGeneralInfo(): bool
+    {
+        return !empty($this->name) && 
+               !empty($this->location) && 
+               !empty($this->start_date) && 
+               !empty($this->price) &&
+               !empty($this->race_type);
+    }
+
+    public function hasRequiredFiles(): bool
+    {
+        return $this->files()->where('file_type', 'logo')->exists() &&
+               $this->files()->where('file_type', 'convocatoria')->exists();
+    }
+
+    public function getCompletionPercentage(): int
+    {
+        if (!$this->completion_checks) return 0;
+        
+        $totalChecks = count($this->completion_checks);
+        $completedChecks = count(array_filter($this->completion_checks));
+        
+        return $totalChecks > 0 ? round(($completedChecks / $totalChecks) * 100) : 0;
+    }
+
     public function scopeFilter($query, $request)
     {
         $filters = $request->only([
@@ -122,5 +246,47 @@ class Event extends Model
                 $query->where('name', 'like', "%{$search}%")
                     ->orWhere('description', 'like', "%{$search}%");
             });
+    }
+
+    public function scopeCompleted($query)
+    {
+        return $query->where('end_date', '<', now())
+                    ->where('completion_status', EventCompletionStatus::PUBLISHED);
+    }
+
+    public function scopeWithResults($query)
+    {
+        return $query->whereHas('results');
+    }
+
+    public function isCompleted(): bool
+    {
+        return $this->end_date && $this->end_date->isPast() && 
+               $this->completion_status === EventCompletionStatus::PUBLISHED;
+    }
+
+    public function hasResults(): bool
+    {
+        return $this->results()->exists();
+    }
+
+    public function getResultsByCategory()
+    {
+        return $this->results()
+                   ->with(['participant.user', 'category'])
+                   ->final()
+                   ->finished()
+                   ->get()
+                   ->groupBy('category_id');
+    }
+
+    public function getOverallResults()
+    {
+        return $this->results()
+                   ->with(['participant.user', 'category'])
+                   ->final()
+                   ->finished()
+                   ->ordered()
+                   ->get();
     }
 }

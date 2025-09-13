@@ -47,7 +47,8 @@ class AuthenticatedSessionController extends Controller
             ]);
         }
 
-        return redirect()->intended(route('home', absolute: false));
+        // Redirect to role selection after successful login
+        return redirect()->route('role.selection');
     }
 
     /**

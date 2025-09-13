@@ -28,6 +28,7 @@ return new class extends Migration
 
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
+            $table->string('current_role')->nullable();
             $table->string('email_verification_token')->nullable();
             $table->string('password');
             $table->enum('gender', ['male', 'female'])->default('male');
