@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { PublicLayout } from '@/layouts/web/public/PublicLayout';
+import { PublicLayout } from '@/layouts/public/PublicLayout';
 import { router } from '@inertiajs/react';
 import { Paginator, Table, Tbody, Td, Th, Thead, Tr } from '@/components/app/datatable';
 import { Avatarx, LightBox } from '@/components/app/ui';
@@ -179,7 +179,6 @@ export default function Events({ events }: Props) {
                                                     <Th
                                                         key={index}
                                                         colName={col.colName}
-                                                        sortable={col.sortable}
                                                         className="text-slate-700 dark:text-slate-300 font-medium text-sm py-4 px-4"
                                                     >
                                                         {col.label}

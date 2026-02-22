@@ -35,7 +35,7 @@ import {
     X,
 } from 'lucide-react';
 
-import { OrganizerLayout } from '@/layouts/web/organizer/OrganizerLayout';
+import { OrganizerLayout } from '@/layouts/organizer/OrganizerLayout';  
 import { Avatarx, Back, InputPhoneNumber } from '@/components/app/ui';
 import { styles } from '@/../css';
 

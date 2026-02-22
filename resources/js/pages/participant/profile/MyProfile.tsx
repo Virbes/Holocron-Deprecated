@@ -18,7 +18,7 @@ import {
     Settings2
 } from 'lucide-react';
 
-import { OrganizerLayout } from '@/layouts/web/organizer/OrganizerLayout';
+import { OrganizerLayout } from '@/layouts/organizer/OrganizerLayout';
 import { SharedData } from '@/types';
 import { Avatarx } from '@/components/app/ui';
 import { Button } from '@/components/ui/button';

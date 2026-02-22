@@ -1,6 +1,6 @@
 import { Head, useForm } from '@inertiajs/react';
 import { useState, useEffect } from 'react';
-import { PublicLayout } from '@/layouts/web/public/PublicLayout';
+import { PublicLayout } from '@/layouts/public/PublicLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';

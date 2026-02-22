@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { AdminLayout } from '@/layouts/web/admin/AdminLayout';
+import { AdminLayout } from '@/layouts/admin/AdminLayout';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
