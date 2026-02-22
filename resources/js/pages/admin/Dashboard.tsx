@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { AdminLayout } from '@/layouts/web/admin/AdminLayout';
+import { AdminLayout } from '@/layouts/admin/AdminLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Users, Calendar, Crown, Clock } from 'lucide-react';

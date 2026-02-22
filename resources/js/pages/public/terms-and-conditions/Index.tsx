@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { PublicLayout } from '@/layouts/web/public/PublicLayout';
+import { PublicLayout } from '@/layouts/public/PublicLayout';
 
 import { Terms } from './Terms';
 import { Conditions } from './Conditions';

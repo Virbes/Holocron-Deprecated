@@ -1,26 +1,25 @@
 <?php
 
-use App\Enums\EventRegistrationStatus;
-use App\Enums\EventStatus;
-use App\Enums\EventModality;
-use App\Enums\EventCompletionStatus;
-use App\Enums\EventCategory;
-use App\Enums\EventBranch;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+use App\Events\Enums\EventStatus;
+use App\Events\Enums\EventBranch;
+use App\Events\Enums\EventModality;
+use App\Events\Enums\EventCategory;
+use App\Events\Enums\EventCompletionStatus;
+use App\Events\Enums\EventRegistrationStatus;
+
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('event__types', function (Blueprint $table) {
+        Schema::create('events__types', function (Blueprint $table) {
             $table->id();
 
             $table->string('name');
+            $table->string('slug')->unique();
             $table->string('description')->nullable();
             $table->boolean('is_active')->default(true);
 
@@ -30,7 +29,7 @@ return new class extends Migration
         Schema::create('events', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('event_type_id')->constrained('event__types')->cascadeOnDelete();
+            $table->foreignId('event_type_id')->constrained('events__types')->cascadeOnDelete();
 
             $table->string('name');
             $table->string('slug')->unique();
@@ -58,11 +57,11 @@ return new class extends Migration
             $table->customColumns();
         });
 
-        Schema::create('event__categories', function (Blueprint $table) {
+        Schema::create('events__categories', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
-            
+
             $table->string('name');
             $table->enum('category', EventCategory::all())->nullable(); // Categoría predefinida
             $table->enum('branch', EventBranch::all())->nullable(); // Rama (Varonil/Femenil/Mixto)
@@ -74,12 +73,12 @@ return new class extends Migration
             $table->customColumns();
         });
 
-        Schema::create('event__participants', function (Blueprint $table) {
+        Schema::create('events__participants', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
-            $table->foreignId('category_id')->constrained('event__categories')->cascadeOnDelete();
+            $table->foreignId('category_id')->constrained('events__categories')->cascadeOnDelete();
 
             $table->dateTime('registration_date')->useCurrent();
             $table->enum('registration_status', EventRegistrationStatus::all())->default(EventRegistrationStatus::PENDING);
@@ -90,11 +89,11 @@ return new class extends Migration
             $table->customColumns();
         });
 
-        Schema::create('event_sponsors', function (Blueprint $table) {
+        Schema::create('events__sponsors', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
-            
+
             $table->string('name');
             $table->string('logo_path');
             $table->string('website_url')->nullable();
@@ -104,7 +103,7 @@ return new class extends Migration
             $table->customColumns();
         });
 
-        Schema::create('event_routes', function (Blueprint $table) {
+        Schema::create('events__routes', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
@@ -120,11 +119,12 @@ return new class extends Migration
             $table->customColumns();
         });
 
-        Schema::create('event_prizes', function (Blueprint $table) {
+        Schema::create('events__prizes', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
-            $table->foreignId('category_id')->nullable()->constrained('event__categories')->cascadeOnDelete();
+            $table->foreignId('category_id')->nullable()->constrained('events__categories')->cascadeOnDelete();
+            
             $table->string('position');
             $table->string('prize_description');
             $table->decimal('monetary_value', 10, 2)->nullable();
@@ -133,16 +133,16 @@ return new class extends Migration
             $table->customColumns();
         });
 
-        Schema::create('event_files', function (Blueprint $table) {
+        Schema::create('events__files', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->enum('file_type', [
-                'logo', 
-                'convocatoria', 
-                'event_image', 
-                'shirt_design', 
-                'medal_design', 
+                'logo',
+                'convocatoria',
+                'event_image',
+                'shirt_design',
+                'medal_design',
                 'promotional_design'
             ]);
             $table->string('file_path');
@@ -156,13 +156,13 @@ return new class extends Migration
             $table->customColumns();
         });
 
-        Schema::create('event_results', function (Blueprint $table) {
+        Schema::create('events__results', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
-            $table->foreignId('participant_id')->constrained('event__participants')->cascadeOnDelete();
-            $table->foreignId('category_id')->constrained('event__categories')->cascadeOnDelete();
-            
+            $table->foreignId('participant_id')->constrained('events__participants')->cascadeOnDelete();
+            $table->foreignId('category_id')->constrained('events__categories')->cascadeOnDelete();
+
             $table->time('finish_time')->nullable(); // Tiempo de llegada
             $table->time('net_time')->nullable(); // Tiempo neto (sin incluir tiempo de salida)
             $table->time('gun_time')->nullable(); // Tiempo desde el disparo de salida
@@ -177,7 +177,7 @@ return new class extends Migration
             $table->dateTime('recorded_at')->default(now()); // Cuándo se registró el resultado
 
             $table->customColumns();
-            
+
             // Índices para optimizar consultas
             $table->index(['event_id', 'category_id', 'position']);
             $table->index(['event_id', 'overall_position']);
@@ -185,19 +185,16 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('event_results');
-        Schema::dropIfExists('event_files');
-        Schema::dropIfExists('event_prizes');
-        Schema::dropIfExists('event_routes');
-        Schema::dropIfExists('event_sponsors');
-        Schema::dropIfExists('event__participants');
-        Schema::dropIfExists('event__categories');
+        Schema::dropIfExists('events__results');
+        Schema::dropIfExists('events__files');
+        Schema::dropIfExists('events__prizes');
+        Schema::dropIfExists('events_routes');
+        Schema::dropIfExists('events_sponsors');
+        Schema::dropIfExists('events__participants');
+        Schema::dropIfExists('events__categories');
         Schema::dropIfExists('events');
-        Schema::dropIfExists('event__types');
+        Schema::dropIfExists('events__types');
     }
 };

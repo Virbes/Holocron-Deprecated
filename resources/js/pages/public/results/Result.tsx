@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { PublicLayout } from '@/layouts/web/public/PublicLayout';
+import { PublicLayout } from '@/layouts/public/PublicLayout';
 import {
     Calendar,
     MapPin,
@@ -56,7 +56,9 @@ interface Result {
     pace_per_km: number;
     participant: {
         user: {
-            name: string;
+            firstname: string;
+            lastname: string;
+            fullname: string;
             email: string;
         };
     };
@@ -261,7 +263,7 @@ export default function Result({ event, resultsByCategory, overallResults }: Pro
                                                 </div>
                                                 <div>
                                                     <h3 className="font-semibold text-lg">
-                                                        {result.participant.user.name}
+                                                        {result.participant.user.fullname}
                                                     </h3>
                                                     <p className="text-sm opacity-80">
                                                         {result.category.name}
@@ -401,7 +403,7 @@ export default function Result({ event, resultsByCategory, overallResults }: Pro
                                                         <td className="py-3 px-4">
                                                             <div>
                                                                 <div className="font-medium text-gray-900">
-                                                                    {result.participant.user.name}
+                                                                    {result.participant.user.fullname}
                                                                 </div>
                                                             </div>
                                                         </td>
@@ -413,7 +415,7 @@ export default function Result({ event, resultsByCategory, overallResults }: Pro
                                                         </td>
                                                         <td className="py-3 px-4">
                                                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                                                {result.status}
+                                                                Por Definir @Juve
                                                             </span>
                                                         </td>
                                                     </tr>

@@ -1,17 +1,40 @@
-import { Head, router, usePage } from '@inertiajs/react';
-import { PublicLayout } from '@/layouts/web/public/PublicLayout';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { Calendar, MapPin, Users, Trophy, Clock, Mountain, Route, Award, Shield, Phone, Mail, Globe, Facebook, Instagram, Twitter, Youtube, ExternalLink, Heart, Share2, ArrowLeft, FileText, Check } from 'lucide-react';
-import { format, differenceInDays } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { CheckCircle } from 'lucide-react';
+import { Head, router, usePage } from '@inertiajs/react';
+import { PublicLayout } from '@/layouts/public/PublicLayout';
+import { format, differenceInDays } from 'date-fns';
+import {
+    Calendar,
+    MapPin,
+    Users,
+    Trophy,
+    Clock,
+    Mountain,
+    Route,
+    Award,
+    Shield,
+    Phone,
+    Mail,
+    Globe,
+    Facebook,
+    Instagram,
+    Twitter,
+    Youtube,
+    ExternalLink,
+    Heart,
+    Share2,
+    ArrowLeft,
+    FileText,
+    Check
+} from 'lucide-react';
 
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { EventStats, EventGallery, EventMap, EventCountdown, EventTestimonials } from '@/components/events';
 
 import type { Event, SharedData } from '@/types';
-import { CheckCircle } from 'lucide-react';
 
 interface Props {
     event: Event;

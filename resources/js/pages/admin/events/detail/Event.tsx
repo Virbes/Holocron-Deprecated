@@ -1,5 +1,5 @@
 import { Head, router, usePage } from '@inertiajs/react';
-import { PublicLayout } from '@/layouts/web/public/PublicLayout';
+import { PublicLayout } from '@/layouts/public/PublicLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';

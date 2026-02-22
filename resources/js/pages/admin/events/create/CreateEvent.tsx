@@ -6,7 +6,7 @@ import {
     TabsList,
     TabsTrigger,
 } from '@/components/ui/tabs';
-import { AdminLayout } from '@/layouts/web/admin/AdminLayout';
+import { AdminLayout } from '@/layouts/admin/AdminLayout';
 import { CheckCircle, Circle, AlertCircle } from 'lucide-react';
 
 // Tab Components
@@ -43,6 +43,7 @@ export default function CreateEvent({
     useEffect(() => {
         const urlParams = new URLSearchParams(window.location.search);
         const tabParam = urlParams.get('tab');
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const flashTab = (window as any).flash?.tab;
 
         if (tabParam) {
@@ -152,7 +153,7 @@ export default function CreateEvent({
                             <span className="text-sm text-gray-600 dark:text-gray-400">
                                 ID: {event.event_id || 'Pendiente'}
                             </span>
-                            <span className={`px-2 py-1 rounded-full border px-3 text-xs font-medium ${event.completion_status === 'published'
+                            <span className={`px-2 py-1 rounded-full border text-xs font-medium ${event.completion_status === 'published'
                                     ? 'bg-green-100 text-green-800'
                                     : event.completion_status === 'ready_to_publish'
                                         ? 'bg-green-100 text-green-800'

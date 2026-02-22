@@ -1,6 +1,5 @@
-import { Head } from '@inertiajs/react';
-import { PublicLayout } from '@/layouts/web/public/PublicLayout';
-import { Link } from '@inertiajs/react';
+import { Link, Head } from '@inertiajs/react';
+import { PublicLayout } from '@/layouts/public/PublicLayout';
 import { Calendar, MapPin, Trophy, Clock, Users } from 'lucide-react';
 
 interface Event {

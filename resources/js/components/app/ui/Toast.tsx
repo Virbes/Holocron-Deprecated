@@ -1,3 +1,4 @@
+import React from 'react';
 import { toast } from 'sonner';
 
 type ToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
@@ -31,6 +32,24 @@ class ToastService {
         }
     }
 
+    private getDescriptionClassName(): string {
+        return "!text-white/90 !text-sm";
+    }
+
+    private getCloseButtonStyle(): React.CSSProperties {
+        return {
+            backgroundColor: 'rgba(255, 255, 255, 0.2)',
+            color: 'white',
+            border: '1px solid rgba(255, 255, 255, 0.3)',
+            borderRadius: '4px',
+            padding: '4px 12px',
+            fontSize: '14px',
+            fontWeight: '500',
+            transition: 'opacity 0.2s',
+            cursor: 'pointer'
+        };
+    }
+
     private showToast(
         type: 'success' | 'error' | 'warning' | 'info',
         message: string,
@@ -39,13 +58,27 @@ class ToastService {
         duration: number = 5000,
         action?: ToastAction
     ) {
+
+        if (!action && type === 'error') {
+            action = {
+                label: 'Close',
+                onClick: () => { },
+            }
+        }
+
+
         const className = this.getBaseClassName(type);
+        const descriptionClassName = this.getDescriptionClassName();
+        const actionButtonStyle = this.getCloseButtonStyle();
+
         const options = {
             description,
             duration,
             position,
             className,
-            action
+            descriptionClassName,
+            action,
+            actionButtonStyle,
         };
 
         switch (type) {
@@ -88,6 +121,7 @@ class ToastService {
             duration,
             position,
             className: "!bg-[#14314F] !text-white !shadow-md !rounded-lg !p-4 !font-medium",
+            descriptionClassName: '!text-gray-800',
             action
         });
     }

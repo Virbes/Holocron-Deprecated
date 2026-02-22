@@ -2,15 +2,17 @@
 
 namespace Database\Factories;
 
-use App\Enums\EventStatus;
-use App\Enums\EventModality;
-use App\Enums\EventCompletionStatus;
-
-use App\Models\Event;
 use Illuminate\Database\Eloquent\Factories\Factory;
+
+use App\Events\Models\Event;
+use App\Events\Enums\EventStatus;
+use App\Events\Enums\EventModality;
+use App\Events\Enums\EventCompletionStatus;
 
 class EventFactory extends Factory
 {
+    protected $model = Event::class;
+
     protected $categories = [
         '5K' => [
             'distance' => 5,
@@ -66,7 +68,7 @@ class EventFactory extends Factory
         return $this->state(function (array $attributes) {
             $startDate = $this->faker->dateTimeBetween('+1 day', '+3 months');
             $endDate = (clone $startDate)->modify('+1 day');
-            
+
             return [
                 'start_date' => $startDate,
                 'end_date' => $endDate,
@@ -81,7 +83,7 @@ class EventFactory extends Factory
         return $this->state(function (array $attributes) {
             $startDate = $this->faker->dateTimeBetween('-2 hours', 'now');
             $endDate = (clone $startDate)->modify('+2 hours');
-            
+
             return [
                 'start_date' => $startDate,
                 'end_date' => $endDate,
@@ -96,7 +98,7 @@ class EventFactory extends Factory
         return $this->state(function (array $attributes) {
             $startDate = $this->faker->dateTimeBetween('-1 month', '-2 days');
             $endDate = (clone $startDate)->modify('+1 day');
-            
+
             return [
                 'start_date' => $startDate,
                 'end_date' => $endDate,
@@ -112,7 +114,7 @@ class EventFactory extends Factory
             // Create categories based on race type
             $raceType = $event->race_type;
             $categories = [];
-            
+
             switch ($raceType) {
                 case '5K':
                     $categories = [['name' => 'General', 'distance' => 5.0]];
@@ -135,7 +137,7 @@ class EventFactory extends Factory
                 default:
                     $categories = [['name' => 'General', 'distance' => 10.0]];
             }
-            
+
             foreach ($categories as $category) {
                 $event->eventCategories()->create([
                     'name' => $category['name'],

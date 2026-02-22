@@ -1,7 +1,7 @@
 import { router } from '@inertiajs/react';
 import { SlideImage } from 'yet-another-react-lightbox';
 import { useCallback, useEffect, useState } from 'react';
-import { AdminLayout } from '@/layouts/web/admin/AdminLayout';
+import { AdminLayout } from '@/layouts/admin/AdminLayout';
 import { useToggle } from '@/hooks/useToggle';
 import { now } from '@/utils/timeUtil';
 
@@ -38,7 +38,7 @@ import {
 
 
 import { Avatarx, LightBox } from '@/components/app/ui';
-import { Paginator, Table, Tbody, Td, Th, Thead, Tr } from '@/components/app/datatable';
+import { Paginator, Table, TableContainer, Tbody, Td, Th, Thead, Tr } from '@/components/app/datatable';
 
 
 import { EventDetails } from './EventDetails';
@@ -50,13 +50,13 @@ interface Props {
 }
 
 const defaultColumns = [
-    { width: '', sortable: true, colName: 'image', label: 'IMAGEN' },
-    { width: '', sortable: true, colName: 'id', label: 'ID' },
-    { width: '', sortable: true, colName: 'event_type', label: 'TIPO DE EVENTO' },
-    { width: '', sortable: true, colName: 'name', label: 'NOMBRE' },
-    { width: '', sortable: false, colName: 'categories', label: 'CATEGORÍAS' },
-    { width: '', sortable: true, colName: 'start_date', label: 'FECHA' },
-    { width: '', sortable: false, colName: 'admin', label: 'ADMIN' },
+    { width: '80px', colName: 'image', label: 'IMAGEN' },
+    { width: '100px', colName: 'id', label: 'ID' },
+    { width: '100px', colName: 'event_type', label: 'TIPO DE EVENTO' },
+    { width: '100px', colName: 'name', label: 'NOMBRE' },
+    { width: '100px', colName: 'categories', label: 'CATEGORÍAS' },
+    { width: '100px', colName: 'start_date', label: 'FECHA' },
+    { width: '100px', colName: 'admin', label: 'ADMIN' },
 ];
 
 export default function Events({ events }: Props) {
@@ -147,7 +147,7 @@ export default function Events({ events }: Props) {
                         <div className="flex gap-8">
                             {/* Left Column - Events Table (60%) */}
                             <div className="w-3/5">
-                                <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                                <TableContainer className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto p-0">
                                     <Table className="w-full">
                                         <Thead>
                                             <Tr className="bg-slate-50 dark:bg-slate-700 border-b border-slate-200 dark:border-slate-600">
@@ -155,8 +155,7 @@ export default function Events({ events }: Props) {
                                                     <Th
                                                         key={index}
                                                         colName={col.colName}
-                                                        sortable={col.sortable}
-                                                        className="text-slate-700 dark:text-slate-300 font-medium text-sm py-4 px-4"
+                                                        className="text-slate-700 dark:text-slate-300 font-medium text-sm"
                                                     >
                                                         {col.label}
                                                     </Th>
@@ -185,6 +184,7 @@ export default function Events({ events }: Props) {
                                                                                 src={event.image_url || ''}
                                                                                 alt={event.name}
                                                                                 fallback={event.name || 'H'}
+                                                                                lightbox={false}
                                                                             />
                                                                         </div>
                                                                     );
@@ -289,22 +289,15 @@ export default function Events({ events }: Props) {
                                                             }
                                                         })();
 
-                                                        return (
-                                                            <Td key={col.colName} className="align-middle px-2">
-                                                                {value}
-                                                            </Td>
-                                                        );
+                                                        return <Td key={col.colName} width={col.width}>{value}</Td>;
                                                     })}
                                                 </Tr>
                                             ))}
                                         </Tbody>
                                     </Table>
-                                </div>
+                                </TableContainer>
 
-                                {/* Pagination */}
-                                <div className="flex justify-center mt-6">
-                                    <Paginator dataset={events} />
-                                </div>
+                                <Paginator dataset={events} />
                             </div>
 
                             {/* Right Column - Event Details (40%) */}

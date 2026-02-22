@@ -1,10 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
-import { PublicLayout } from '@/layouts/web/public/PublicLayout';
 import { router } from '@inertiajs/react';
-import { mockEventData } from '@/data/mock/events';
-import { Paginator, Table, Tbody, Td, Th, Thead, Tr } from '@/components/app/datatable';
-import { Avatarx, LightBox } from '@/components/app/ui';
-import { now } from '@/utils/timeUtil';
+import { useCallback, useEffect, useState } from 'react';
+import { PublicLayout } from '@/layouts/public/PublicLayout';
+import { SlideImage } from 'yet-another-react-lightbox';
 import {
     MapPin,
     Calendar,
@@ -24,24 +21,27 @@ import {
     Search,
     X
 } from 'lucide-react';
-import type { Event, Paginated } from '@/types';
+
+import { now } from '@/utils/timeUtil';
 import { useToggle } from '@/hooks/useToggle';
-import { SlideImage } from 'yet-another-react-lightbox';
+import { mockEventData } from '@/data/mock/events';
+import { Avatarx, LightBox } from '@/components/app/ui';
+import { Paginator, Table, TableContainer, Tbody, Td, Th, Thead, Tr } from '@/components/app/datatable';
+
+import type { Event, Paginated } from '@/types';
 
 interface Props {
     events: Paginated<Event>;
 }
 
-// Mock data is now imported from @/data/mock/events
-
 const defaultColumns = [
-    { width: '', sortable: true, colName: 'image', label: 'IMAGEN' },
-    { width: '', sortable: true, colName: 'id', label: 'ID' },
-    { width: '', sortable: true, colName: 'event_type', label: 'TIPO DE EVENTO' },
-    { width: '', sortable: true, colName: 'name', label: 'NOMBRE' },
-    { width: '', sortable: false, colName: 'categories', label: 'CATEGORÍAS' },
-    { width: '', sortable: true, colName: 'start_date', label: 'FECHA' },
-    { width: '', sortable: false, colName: 'action', label: 'ACCIÓN' },
+    { width: '80px', colName: 'image', label: 'IMAGEN' },
+    { width: '100px', colName: 'id', label: 'ID' },
+    { width: '100px', colName: 'event_type', label: 'TIPO DE EVENTO' },
+    { width: '100px', colName: 'name', label: 'NOMBRE' },
+    { width: '100px', colName: 'categories', label: 'CATEGORÍAS' },
+    { width: '100px', colName: 'start_date', label: 'FECHA' },
+    { width: '100px', colName: 'action', label: 'ACCIÓN' },
 ];
 
 export default function Events({ events }: Props) {
@@ -133,17 +133,17 @@ export default function Events({ events }: Props) {
                     {events.data.length > 0 && (
                         <div className="flex gap-8">
                             {/* Left Column - Events Table (60%) */}
-                            <div className="w-3/5">
-                                <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
-                                    <Table className="w-full">
+                            <div className="w-3/5 ">
+                                <TableContainer className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto p-0">
+                                    <Table>
                                         <Thead>
                                             <Tr className="bg-slate-50 dark:bg-slate-700 border-b border-slate-200 dark:border-slate-600">
                                                 {defaultColumns.map((col, index) => (
                                                     <Th
                                                         key={index}
+                                                        width={col.width}
                                                         colName={col.colName}
-                                                        sortable={col.sortable}
-                                                        className="text-slate-700 dark:text-slate-300 font-medium text-sm py-4 px-4"
+                                                        className="text-slate-700 dark:text-slate-300 font-medium text-sm"
                                                     >
                                                         {col.label}
                                                     </Th>
@@ -164,107 +164,93 @@ export default function Events({ events }: Props) {
                                                     {defaultColumns.map((col) => {
                                                         const value = (() => {
                                                             switch (col.colName) {
-                                                                case 'image':
-                                                                    return (
-                                                                        <div className="flex items-center justify-center p-2">
-                                                                            <Avatarx
-                                                                                className="rounded-full w-14 h-14 border-2 border-slate-200 dark:border-slate-600 shadow-sm"
-                                                                                src={event.image_url || ''}
-                                                                                alt={event.name}
-                                                                                fallback={event.name || 'H'}
-                                                                            />
-                                                                        </div>
-                                                                    );
+                                                                case 'image': return (
+                                                                    <div className="flex items-center justify-center">
+                                                                        <Avatarx
+                                                                            className="rounded-full w-14 h-14 border-2 border-slate-200 dark:border-slate-600 shadow-sm"
+                                                                            src={event.image_url || ''}
+                                                                            alt={event.name}
+                                                                            fallback={event.name || 'H'}
+                                                                            lightbox={false}
+                                                                        />
+                                                                    </div>
+                                                                )
 
-                                                                case 'id':
-                                                                    return (
-                                                                        <span className="px-4 py-4 font-medium text-slate-600 dark:text-slate-400 text-center">
-                                                                            #{event.id}
+                                                                case 'id': return (
+                                                                    <span className="px-4 py-4 font-medium text-slate-600 dark:text-slate-400 text-center">
+                                                                        #{event.id}
+                                                                    </span>
+                                                                )
+
+                                                                case 'event_type': return (
+                                                                    <div className="px-4 py-4 flex items-center gap-2">
+                                                                        {getEventTypeIcon(event.event_type.name)}
+                                                                        <span className="font-medium text-slate-700 dark:text-slate-300">
+                                                                            {event.event_type.name}
                                                                         </span>
-                                                                    );
+                                                                    </div>
+                                                                )
 
-                                                                case 'event_type':
-                                                                    return (
-                                                                        <div className="px-4 py-4 flex items-center gap-2">
-                                                                            {getEventTypeIcon(event.event_type.name)}
-                                                                            <span className="font-medium text-slate-700 dark:text-slate-300">
-                                                                                {event.event_type.name}
+                                                                case 'name': return (
+                                                                    <span className="px-4 py-4 font-semibold text-slate-800 dark:text-slate-100 text-base">
+                                                                        {event.name}
+                                                                    </span>
+                                                                )
+
+                                                                case 'categories': return (
+                                                                    <div className="px-4 py-4">
+                                                                        <div className="flex flex-wrap gap-1">
+                                                                            {event.event_categories.map((category, idx) => (
+                                                                                <span
+                                                                                    key={idx}
+                                                                                    className="inline-flex items-center gap-1 px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-md text-xs font-medium"
+                                                                                >
+                                                                                    {getCategoryIcon(category.name)}
+                                                                                    {category.name}
+                                                                                </span>
+                                                                            ))}
+                                                                        </div>
+                                                                    </div>
+                                                                )
+
+                                                                case 'start_date': return (
+                                                                    <div className="px-4 py-4 text-center">
+                                                                        <div className="flex flex-col items-center">
+                                                                            <Calendar className="w-4 h-4 text-slate-500 mb-1" />
+                                                                            <span className="font-medium text-slate-700 dark:text-slate-300 text-sm">
+                                                                                {now(event.start_date).format('dd/MM/yyyy')}
                                                                             </span>
                                                                         </div>
-                                                                    );
+                                                                    </div>
+                                                                )
 
-                                                                case 'name':
-                                                                    return (
-                                                                        <span className="px-4 py-4 font-semibold text-slate-800 dark:text-slate-100 text-base">
-                                                                            {event.name}
-                                                                        </span>
-                                                                    );
-
-                                                                case 'categories':
-                                                                    return (
-                                                                        <div className="px-4 py-4">
-                                                                            <div className="flex flex-wrap gap-1">
-                                                                                {event.event_categories.map((category, idx) => (
-                                                                                    <span
-                                                                                        key={idx}
-                                                                                        className="inline-flex items-center gap-1 px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-md text-xs font-medium"
-                                                                                    >
-                                                                                        {getCategoryIcon(category.name)}
-                                                                                        {category.name}
-                                                                                    </span>
-                                                                                ))}
-                                                                            </div>
-                                                                        </div>
-                                                                    );
-
-                                                                case 'start_date':
-                                                                    return (
-                                                                        <div className="px-4 py-4 text-center">
-                                                                            <div className="flex flex-col items-center">
-                                                                                <Calendar className="w-4 h-4 text-slate-500 mb-1" />
-                                                                                <span className="font-medium text-slate-700 dark:text-slate-300 text-sm">
-                                                                                    {now(event.start_date).format('dd/MM/yyyy')}
-                                                                                </span>
-                                                                            </div>
-                                                                        </div>
-                                                                    );
-
-                                                                case 'action':
-                                                                    return (
-                                                                        <div className="px-4 py-4 text-center">
-                                                                            <button
-                                                                                className="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 text-sm cursor-pointer"
-                                                                                onClick={(e) => {
-                                                                                    e.stopPropagation();
-                                                                                    router.visit(route('event', event.slug));
-                                                                                }}
-                                                                            >
-                                                                                Ver Detalles
-                                                                            </button>
-                                                                        </div>
-                                                                    );
+                                                                case 'action': return (
+                                                                    <div className="px-4 py-4 text-center">
+                                                                        <button
+                                                                            className="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 text-sm cursor-pointer"
+                                                                            onClick={(e) => {
+                                                                                e.stopPropagation();
+                                                                                router.visit(route('event', event.slug));
+                                                                            }}
+                                                                        >
+                                                                            Ver Detalles
+                                                                        </button>
+                                                                    </div>
+                                                                )
 
                                                                 default:
                                                                     return null;
                                                             }
                                                         })();
 
-                                                        return (
-                                                            <Td key={col.colName} className="align-middle px-2">
-                                                                {value}
-                                                            </Td>
-                                                        );
+                                                        return <Td key={col.colName} width={col.width}>{value}</Td>;
                                                     })}
                                                 </Tr>
                                             ))}
                                         </Tbody>
                                     </Table>
-                                </div>
-
-                                {/* Pagination */}
-                                <div className="flex justify-center mt-6">
-                                    <Paginator dataset={events} />
-                                </div>
+                                </TableContainer>
+                                <Paginator dataset={events} />
                             </div>
 
                             {/* Right Column - Event Details (40%) */}

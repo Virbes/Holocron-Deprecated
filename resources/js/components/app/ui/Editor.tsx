@@ -42,13 +42,13 @@ export const Editor = ({ content, setContent, height = 500, disabled = false, pl
         <>
             <TinyMCEEditor
                 // apiKey={apiKey}
+                licenseKey="gpl"
                 disabled={disabled}
 
                 value={content}
                 onEditorChange={(newContent: string) => setContent(newContent)}
 
                 init={{
-                    license_key: 'gpl',
                     skin_url: '/tinymce/skins/ui/oxide',
                     content_css: '/tinymce/skins/content/default/content.css',
                     height: height,

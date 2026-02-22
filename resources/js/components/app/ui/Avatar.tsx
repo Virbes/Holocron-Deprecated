@@ -15,9 +15,10 @@ interface Props {
     className?: string;
     classNameFallback?: string;
     objectFit?: 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
+    lightbox?: boolean;
 }
 
-export const Avatarx = ({ src, alt, fallback, rounded = 'full', className, classNameFallback, objectFit = 'cover' }: Props) => {
+export const Avatarx = ({ src, alt, fallback, rounded = 'full', className, classNameFallback, objectFit = 'cover', lightbox = true }: Props) => {
 
     const [isOpenLightbox, setIsOpenLightbox] = useState(false);
 
@@ -30,11 +31,13 @@ export const Avatarx = ({ src, alt, fallback, rounded = 'full', className, class
 
     return (
         <>
-            <LightBox
-                src={src}
-                isOpenLightbox={isOpenLightbox}
-                setIsOpenLightbox={setIsOpenLightbox}
-            />
+            {lightbox && (
+                <LightBox
+                    src={src}
+                    isOpenLightbox={isOpenLightbox}
+                    setIsOpenLightbox={setIsOpenLightbox}
+                />
+            )}
 
             <Avatar className={cn(`cursor-pointer rounded-${rounded}`, className)} onClick={handleClick}>
                 <AvatarImage src={src} alt={alt} style={{ objectFit: objectFit }} />

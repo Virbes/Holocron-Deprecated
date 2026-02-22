@@ -1,47 +1,68 @@
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui";
 import { router, usePage } from '@inertiajs/react';
+import { Checkbox } from '@/components/ui/checkbox';
 import { ChevronDown, ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 
 import type { Paginated } from '@/types';
-import { Button } from "@/components/ui";
+
+
+export const TableContainer = ({ children, className }: { children: React.ReactNode, className?: string; }) => {
+    return (
+        <div className={cn("p-4 pb-0 relative", className)}>
+            {children}
+        </div>
+    )
+}
 
 
 export const Table = ({ children, className }: { children: React.ReactNode; className?: string; }) => {
     return (
-        <table className={cn("w-full overflow-x-auto", className)}>
+        <div className={cn("w-full overflow-x-auto", className)}>
+            <div className="min-w-full w-auto text-sm flex flex-col gap-y-2 mb-3">
+                {children}
+            </div>
+        </div>
+    )
+}
+
+export const TableToolbar = ({ className, children }: { className?: string, children: React.ReactNode }) => {
+    return (
+        <div className={cn("mb-1", className)}>
             {children}
-        </table>
+        </div>
     )
 }
 
 
 export const Thead = ({ className, children }: { className?: string, children: React.ReactNode }) => {
     return (
-        <thead className={className}>
+        <div className={className}>
             {children}
-        </thead>
+        </div>
     )
 }
 
 
 export const Tbody = ({ className, children }: { className?: string, children: React.ReactNode }) => {
     return (
-        <tbody className={className}>
+        <div className={className}>
             {children}
-        </tbody>
+        </div>
     )
 }
 
 
 export const Tr = ({ className, children, onClick }: { className?: string, children: React.ReactNode, onClick?: () => void }) => {
     return (
-        <tr className={cn(className)} onClick={onClick}>
+        <div className={cn("flex gap-x-0 justify-evenly min-w-max", className)} onClick={onClick}>
             {children}
-        </tr>
+        </div>
     )
 }
 
-export const Th = ({ className, children, colName, sortable = false }: { className?: string, children: React.ReactNode, colName?: string, sortable?: boolean }) => {
+
+export const Th = ({ className, children, colName, width = "1fr" }: { className?: string, children: React.ReactNode, colName?: string, width?: string | number }) => {
     const { url } = usePage();
 
     const searchParams = new URLSearchParams(url.split('?')[1]);
@@ -50,8 +71,6 @@ export const Th = ({ className, children, colName, sortable = false }: { classNa
 
 
     const handleSort = () => {
-        if (!sortable) return;
-
         let newSortDirection = 'asc';
 
         if (currentSortBy === colName) {
@@ -61,14 +80,25 @@ export const Th = ({ className, children, colName, sortable = false }: { classNa
         router.get(url, {
             sortBy: colName,
             sortDirection: newSortDirection,
+        }, {
+            preserveState: true,
+            replace: true,
         });
     };
 
+    if (
+        colName === undefined ||
+        colName?.toLocaleLowerCase() === 'image' ||
+        colName?.toLocaleLowerCase() === 'product_type'
+    ) {
+        return <div className={cn("h-10 px-4 flex items-center justify-center flex-shrink-0", className)} style={{ width: width, minWidth: width }} />;
+    }
+
     return (
-        <th className={cn("h-10 px-4", className)} onClick={handleSort}>
-            <div className="flex items-center justify-center">
+        <div className={cn("h-10 px-4 flex items-center justify-center flex-shrink-0", className)} onClick={handleSort} style={{ width: width, minWidth: width }}>
+            <div>
                 <span
-                    className={`gap-1 flex w-fit uppercase text-start font-bold text-gray-700 hover:rounded-3xl border ${sortable && 'hover:border-gray-300 hover:bg-[#F6F6F8] cursor-pointer'} px-3 py-1 ${currentSortBy === colName ? '!text-green-700 bg-green-50 rounded-3xl' : 'border-transparent'}`}
+                    className={`flex w-fit gap-1 text-[11px] uppercase text-center font-medium text-[#7A8194] dark:text-gray-200 hover:rounded-3xl border hover:border-gray-300 hover:bg-[#F6F6F8] dark:hover:bg-[#242a3d] px-3 py-1 cursor-pointer ${currentSortBy === colName ? 'bg-[#F6F6F8] dark:bg-[#242a3d] border-gray-300 rounded-3xl' : 'border-transparent'}`}
                 >
                     {children}
                     {currentSortBy === colName && (
@@ -79,18 +109,37 @@ export const Th = ({ className, children, colName, sortable = false }: { classNa
                     )}
                 </span>
             </div>
-        </th>
+        </div>
     )
 }
 
 
-export const Td = ({ className, children, onClick }: { className?: string, children: React.ReactNode, onClick?: () => void }) => {
+export const Td = ({ className, children, width = "1fr" }: { className?: string, children: React.ReactNode, width?: string | number }) => {
     return (
-        <td className={cn("px-3 py-4", className)} onClick={onClick}>
-            <div className="flex items-center justify-center">
+        <div className={cn("first:rounded-l-xl last:rounded-r-xl text-center bg-table-row px-3 py-4 flex items-center justify-center flex-shrink-0 [&:has([role=checkbox])]:pr-0", className)} style={{ width: width, minWidth: width }}>
+            <div>
                 {children}
             </div>
-        </td>
+        </div>
+    )
+}
+
+export const TdCheckbox = ({ ids, setIds, entityId }: { ids: number[], setIds: (ids: number[]) => void, entityId: number }) => {
+    return (
+        <Td width={50}>
+            <Checkbox
+                id={String(entityId)}
+                className="cursor-pointer shadow border-[#A1ADB9] data-[state=checked]:bg-[#157CE9] data-[state=checked]:border-none"
+                onCheckedChange={(checked) => {
+                    if (checked) {
+                        setIds([...ids, entityId]);
+                    } else {
+                        setIds(ids.filter((id) => id !== entityId));
+                    }
+                }}
+                checked={ids.includes(entityId)}
+            />
+        </Td>
     )
 }
 

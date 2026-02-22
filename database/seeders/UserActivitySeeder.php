@@ -2,16 +2,14 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-use App\Models\User;
-use App\Models\UserActivity;
 use Carbon\Carbon;
+use Illuminate\Database\Seeder;
+
+use App\Shared\Models\User;
+use App\Shared\Models\UserActivity;
 
 class UserActivitySeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $users = User::all();

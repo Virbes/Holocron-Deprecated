@@ -4,31 +4,24 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
-use App\Models\Event;
-use App\Models\EventType;
-use App\Models\EventCategory;
+use App\Events\Models\Event;
+use App\Events\Models\EventType;
+use App\Events\Models\EventCategory;
+
+use App\Events\Enums\EventStatus;
 
 class EventSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        // Crear tipo de evento para carreras
-        $raceType = EventType::create([
-            'name' => 'Carrera',
-            'description' => 'Eventos deportivos de carreras y maratones',
-            'is_active' => true,
-        ]);
+        $raceType = EventType::where('slug', 'carrera')->first();
 
-        // Crear evento de carrera
         $event = Event::create([
             'event_type_id' => $raceType->id,
             'name' => 'Maratón de la Ciudad 2025',
             'slug' => 'maraton-ciudad-2025',
             'description' => 'Una emocionante maratón que recorre los puntos más emblemáticos de la ciudad. Disfruta de un recorrido único con vistas espectaculares y una experiencia inolvidable.',
-            'image' => 'https://picsum.photos/seed/' . uniqid() . '/600/400',
+            'image' => get_lorem_picsum(),
             'location' => 'Centro Histórico',
             'country' => 'México',
             'state' => 'CDMX',
@@ -57,7 +50,7 @@ class EventSeeder extends Seeder
                     'Mantener el número visible en todo momento',
                 ],
             ],
-            'status' => \App\Enums\EventStatus::ACTIVE,
+            'status' => EventStatus::ACTIVE,
         ]);
 
         // Crear categorías para el evento
@@ -112,7 +105,7 @@ class EventSeeder extends Seeder
             'name' => 'Trail Running Montaña Azul',
             'slug' => 'trail-running-montana-azul',
             'description' => 'Desafía tus límites en esta emocionante carrera de trail running por la hermosa Montaña Azul. Terreno variado con vistas espectaculares.',
-            'image' => 'https://picsum.photos/seed/' . uniqid() . '/600/400',
+            'image' => get_lorem_picsum(),
             'location' => 'Montaña Azul',
             'country' => 'México',
             'state' => 'Puebla',
@@ -131,7 +124,7 @@ class EventSeeder extends Seeder
                     ['name' => 'Chaleco reflectante', 'description' => 'Para visibilidad', 'is_mandatory' => true],
                 ],
             ],
-            'status' => \App\Enums\EventStatus::ACTIVE,
+            'status' => EventStatus::ACTIVE,
         ]);
 
         // Crear categorías para el trail

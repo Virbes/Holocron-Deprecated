@@ -5,8 +5,8 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
-use Illuminate\Support\Facades\Hash;
-use App\Models\User;
+
+use App\Shared\Models\User;
 
 
 class RoleAndPermissionSeeder extends Seeder
@@ -67,71 +67,24 @@ class RoleAndPermissionSeeder extends Seeder
         $participantRole->givePermissionTo($participantPermissions);
 
         // Create sample users with roles
-        $this->createSampleUsers();
+        $this->attachRolesToUsers();
     }
 
-    private function createSampleUsers(): void
+    private function attachRolesToUsers(): void
     {
-        // Create Superadmin user
-        $superadmin = User::create([
-            'username' => 'Vader',
-            'firstname' => 'Juve',
-            'lastname' => 'Virbes',
-            'email' => 'juve@holocron.com',
-            'password' => Hash::make('holocron-vader-admin'),
-            'gender' => 'male',
-
-            'email_verified_at' => now(),
-        ]);
-        $superadmin->assignRole('superadmin');
+        $juve = User::where('email', 'juve@holocron.com')->first();
+        $juve->assignRole('superadmin');
       
-        // Create Superadmin user
-        $superadmin = User::create([
-            'username' => 'Virbes',
-            'firstname' => 'Francisco',
-            'lastname' => 'Virbes',
-            'email' => 'forces-mortal-modz@hotmail.com',
-            'password' => Hash::make('nopoliceplease'),
-            'gender' => 'male',
+        $francisco = User::where('email', 'francisco.virbes@holocron.com')->first();
+        $francisco->assignRole('superadmin');
 
-            'email_verified_at' => now(),
-        ]);
-        $superadmin->assignRole('superadmin');
-
-        // Create Organizer user
-        $organizer = User::create([
-            'username' => 'Cassiopeia',
-            'firstname' => 'Cassiopeia',
-            'lastname' => 'Organizer',
-            'email' => 'organizer@holocron.com',
-            'password' => Hash::make('password'),
-
-            'email_verified_at' => now(),
-        ]);
+        $organizer = User::where('email', 'organizer@holocron.com')->first();
         $organizer->assignRole('organizer');
 
-        // Create Participant user
-        $participant = User::create([
-            'username' => 'Betelgeuse',
-            'firstname' => 'Betelgeuse',
-            'lastname' => 'Participant',
-            'email' => 'participant@holocron.com',
-            'password' => Hash::make('password'),
-            
-            'email_verified_at' => now(),
-        ]);
+        $participant = User::where('email', 'participant@holocron.com')->first();
         $participant->assignRole('participant');
 
-        // Create user with multiple roles
-        $multiRole = User::create([
-            'username' => 'Leo',
-            'firstname' => 'Leo',
-            'lastname' => 'Role',
-            'email' => 'multirole@holocron.com',
-            'password' => Hash::make('password'),
-            
-            'email_verified_at' => now(),
-        ]);
+        $multiRole = User::where('email', 'multirole@holocron.com')->first();
         $multiRole->assignRole(['organizer', 'participant']);
     }
 }

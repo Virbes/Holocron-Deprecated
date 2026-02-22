@@ -19,8 +19,6 @@ import {
     Trophy,
     Users2,
 } from 'lucide-react';
-import { Paginator } from '@/components/app/datatable';
-import { Paginated } from '@/types';
 
 interface User {
     id: number;
@@ -435,7 +433,6 @@ export default function Users({ users, stats, roles, filters }: Props) {
                             </table>
                         </div>
 
-
                         {/* Paginación */}
                         {users.last_page > 1 && (
                             <div className="flex items-center justify-between mt-4 pt-4 border-t">
@@ -443,8 +440,26 @@ export default function Users({ users, stats, roles, filters }: Props) {
                                     Mostrando {((users.current_page - 1) * users.per_page) + 1} a{' '}
                                     {Math.min(users.current_page * users.per_page, users.total)} de {users.total} resultados
                                 </div>
-
-                                <Paginator dataset={users as Paginated<User>} textPrevious="Anterior" textNext="Siguiente" />
+                                <div className="flex gap-2">
+                                    {users.current_page > 1 && (
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() => router.get(route('admin.users'), { page: users.current_page - 1, ...filters })}
+                                        >
+                                            Anterior
+                                        </Button>
+                                    )}
+                                    {users.current_page < users.last_page && (
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() => router.get(route('admin.users'), { page: users.current_page + 1, ...filters })}
+                                        >
+                                            Siguiente
+                                        </Button>
+                                    )}
+                                </div>
                             </div>
                         )}
                     </CardContent>
