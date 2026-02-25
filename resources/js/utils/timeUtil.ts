@@ -1,71 +1,3 @@
-import { format as formatDate } from 'date-fns';
-
-export const now = (baseDate: Date | string | null = new Date(), locale: string = 'es-ES') => {
-    if (!baseDate) baseDate = new Date();
-
-    const date = new Date(baseDate);
-
-    const api = {
-        get: () => new Date(date),
-        toISOString: () => date.toISOString(),
-        toDateString: () => date.toLocaleDateString(locale, {
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        }),
-        getHour: (hour12: boolean = true) => date.toLocaleTimeString(locale, {
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: hour12
-        }),
-        toDateForInput: () => formatDateForInput(date),
-        toLocaleDateString: () => date.toLocaleDateString(locale),
-        format: (format: string) => formatDate(date, format),
-
-        addDays(days: number) {
-            date.setDate(date.getDate() + days);
-            return api;
-        },
-
-        addDay() {
-            return api.addDays(1);
-        },
-
-        subDays(days: number) {
-            date.setDate(date.getDate() - days);
-            return api;
-        },
-
-        subDay() {
-            return api.subDays(1);
-        },
-
-        addHours(hours: number) {
-            date.setHours(date.getHours() + hours);
-            return api;
-        },
-
-        subHours(hours: number) {
-            date.setHours(date.getHours() - hours);
-            return api;
-        },
-
-        addMinutes(minutes: number) {
-            date.setMinutes(date.getMinutes() + minutes);
-            return api;
-        },
-
-        subMinutes(minutes: number) {
-            date.setMinutes(date.getMinutes() - minutes);
-            return api;
-        },
-    };
-
-    return api;
-}
-
-
 /**
  * Formats a date to the 'yyyy-MM-dd' format for input fields.
  * @param date - The date to format (can be a string or a Date object).
@@ -86,4 +18,22 @@ export const daysLeft = (date: string | Date): string => {
     const timeDiff = endDate.getTime() - now.getTime() + (1000 * 60 * 60 * 24);
     const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
     return `${daysLeft} days left`;
+}
+
+const MONTHS_ES = [
+    'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+    'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+] as const;
+
+/**
+ * Formatea una fecha como: día(00)/mes(español)/año(YYYY).
+ * @param date - Fecha (Date o string parseable).
+ * @returns Ej: "22/febrero/2026"
+ */
+export const jFormatDate = (date: string | Date): string => {
+    const d = new Date(date);
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = MONTHS_ES[d.getMonth()];
+    const year = d.getFullYear();
+    return `${day}/${month}/${year}`;
 }

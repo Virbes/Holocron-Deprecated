@@ -2,8 +2,8 @@ export const onlyNumbers = (value: string): string => {
     return value.replace(/[^0-9]/g, '');
 }
 
-type FormatNumber = '(###) ###-####' | '###-###-####';
-export const formatPhoneNumber = (value: string, format: FormatNumber): string => {
+
+export const formatPhoneNumber = (value: string, format: '(###) ###-####' | '###-###-####'): string => {
 
     const numbers = value.replace(/\D/g, '');
 
@@ -38,4 +38,12 @@ export const formatPhoneNumber = (value: string, format: FormatNumber): string =
     }
 
     return formattedNumber;
+}
+
+
+export const truncateText = (text: string | null, maxLength: number = 100): string => {
+    if (!text) return '';
+
+    if (text.length <= maxLength) return text;
+    return text.slice(0, maxLength).trimEnd() + '...';
 }

@@ -1,7 +1,7 @@
 import { Table, Tbody, Td, Th, Thead, Tr } from '@/components/app/datatable';
 import { Avatarx } from '@/components/app/ui';
 import { Event, Paginated, Column } from '@/types';
-import { now } from '@/utils/timeUtil';
+import { jFormatDate } from '@/utils';
 import { Link } from '@inertiajs/react';
 
 interface Props {
@@ -19,7 +19,6 @@ export const Datatable = ({ events, columns }: Props) => {
                             <Th
                                 key={index}
                                 colName={col.colName}
-                                sortable={col.sortable}
                             >
                                 {col.label}
                             </Th>
@@ -64,7 +63,7 @@ export const Datatable = ({ events, columns }: Props) => {
 
                                     case 'start_date': return (
                                         <span className="px-6 py-4 first-letter:uppercase">
-                                            {now(event.start_date).toDateString()}
+                                            {jFormatDate(event.start_date)}
                                         </span>
                                     )
 

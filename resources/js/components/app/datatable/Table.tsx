@@ -55,7 +55,8 @@ export const Tbody = ({ className, children }: { className?: string, children: R
 
 export const Tr = ({ className, children, onClick }: { className?: string, children: React.ReactNode, onClick?: () => void }) => {
     return (
-        <div className={cn("flex gap-x-0 justify-evenly min-w-max", className)} onClick={onClick}>
+        // <div className={cn("flex gap-x-0 justify-evenly min-w-max", className)} onClick={onClick}>
+        <div className={cn("flex justify-center gap-x-0", className)} onClick={onClick}>
             {children}
         </div>
     )
@@ -98,7 +99,8 @@ export const Th = ({ className, children, colName, width = "1fr" }: { className?
         <div className={cn("h-10 px-4 flex items-center justify-center flex-shrink-0", className)} onClick={handleSort} style={{ width: width, minWidth: width }}>
             <div>
                 <span
-                    className={`flex w-fit gap-1 text-[11px] uppercase text-center font-medium text-[#7A8194] dark:text-gray-200 hover:rounded-3xl border hover:border-gray-300 hover:bg-[#F6F6F8] dark:hover:bg-[#242a3d] px-3 py-1 cursor-pointer ${currentSortBy === colName ? 'bg-[#F6F6F8] dark:bg-[#242a3d] border-gray-300 rounded-3xl' : 'border-transparent'}`}
+                    // className={`flex w-fit gap-1 text-[12px] uppercase text-center font-medium text-[#7A8194] dark:text-gray-200 hover:rounded-3xl border hover:border-gray-300 hover:bg-[#F6F6F8] dark:hover:bg-[#242a3d] px-3 py-1 cursor-pointer ${currentSortBy === colName ? 'bg-[#F6F6F8] dark:bg-[#242a3d] border-gray-300 rounded-3xl' : 'border-transparent'}`}
+                    className={`flex w-fit gap-1 text-[12px] uppercase text-center font-medium text-[#7A8194] dark:text-gray-200 hover:rounded-3xl border hover:border-gray-300 hover:bg-[#F6F6F8] dark:hover:bg-[#242a3d] px-0 py-1 cursor-pointer ${currentSortBy === colName ? 'bg-[#F6F6F8] dark:bg-[#242a3d] border-gray-300 rounded-3xl' : 'border-transparent'}`}
                 >
                     {children}
                     {currentSortBy === colName && (
@@ -116,7 +118,8 @@ export const Th = ({ className, children, colName, width = "1fr" }: { className?
 
 export const Td = ({ className, children, width = "1fr" }: { className?: string, children: React.ReactNode, width?: string | number }) => {
     return (
-        <div className={cn("first:rounded-l-xl last:rounded-r-xl text-center bg-table-row px-3 py-4 flex items-center justify-center flex-shrink-0 [&:has([role=checkbox])]:pr-0", className)} style={{ width: width, minWidth: width }}>
+        // <div className={cn("first:rounded-l-xl last:rounded-r-xl text-center bg-table-row px-3 py-4 flex items-center justify-center flex-shrink-0 [&:has([role=checkbox])]:pr-0", className)} style={{ width: width, minWidth: width }}>
+        <div className={cn("first:rounded-l-xl last:rounded-r-xl text-center bg-table-row px-0 py-4 flex items-center justify-center flex-shrink-0 [&:has([role=checkbox])]:pr-0", className)} style={{ width: width, minWidth: width }}>
             <div>
                 {children}
             </div>

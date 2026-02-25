@@ -255,7 +255,7 @@ export default function Event({ event }: Props) {
     };
 
     const formatTime = (dateString: string) => {
-        return format(new Date(dateString), 'HH:mm');
+        return format(new Date(dateString), 'HH:mm a');
     };
 
     const getDifficultyColor = (level: string) => {
@@ -274,117 +274,139 @@ export default function Event({ event }: Props) {
     return (
         <PublicLayout>
             <Head title={fullEvent.name} />
-
             <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
-                {/* Hero Section */}
-                <div className="relative h-[33rem] overflow-hidden">
-                    {/* Botón Volver posicionado dentro del hero */}
-                    <div className="absolute top-8 left-8 z-30">
-                        <Button
-                            variant="outline"
-                            className="bg-transparent backdrop-blur-sm text-gray-50 hover:text-gray-100 hover:bg-white/10 hover:shadow-lg font-semibold px-6 py-3 cursor-pointer shadow-lg transition-all duration-200 border-white/30"
-                            onClick={() => router.visit('/events')}
-                        >
-                            <ArrowLeft className="w-5 h-5 mr-2" />
-                            Volver
-                        </Button>
+                {/* Hero Section — Estructura: fondo + columna izquierda (badge) + área principal (texto, grid 8 cajas, botones) */}
+                <div className="relative min-h-[44rem] overflow-hidden">
+                    {/* Fondo: imagen + overlay */}
+                    <div className="absolute inset-0 z-0">
+                        <img
+                            src={fullEvent.image_url || fullEvent.image || '/images/events/route.png'}
+                            alt={fullEvent.name}
+                            className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-purple-900/80" />
                     </div>
 
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-purple-900/80 z-10" />
-                    <img
-                        src={fullEvent.image_url || fullEvent.image || '/images/events/route.png'}
-                        alt={fullEvent.name}
-                        className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 z-20 flex items-center justify-center">
-                        <div className="text-center text-white">
-                            <Badge variant="secondary" className="mb-4 bg-white/20 text-white border-white/30">
-                                {fullEvent.event_type?.name}
-                            </Badge>
-                            <h1 className="text-4xl md:text-6xl font-bold mb-4">{fullEvent.name}</h1>
-                            <p className="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto">
-                                {fullEvent.description || 'Una aventura épica te espera en las montañas'}
-                            </p>
 
-                            {/* Countdown elegante */}
-                            <EventCountdown eventDate={fullEvent.start_date} variant="hero" />
 
-                            {/* Action buttons */}
-                            <div className="flex flex-wrap justify-center gap-4 mt-8">
-                                <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-200 font-semibold px-8 py-3 cursor-pointer">
+                    {/* Contenido del hero: columna izquierda + área principal */}
+                    <div className="relative z-20 flex min-h-[40rem] px-30 pb-8 mx-auto">
+                        {/* Columna izquierda: badge + imagen convocatoria (proporción tipo carta, tamaño fijo) */}
+                        <div className="hidden lg:flex flex-col w-40 xl:w-140 flex-shrink-0 pt-5 gap-3">
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    {/* Botón Volver */}
+                                    <Button
+                                        variant="outline"
+                                        className="bg-transparent backdrop-blur-sm text-gray-50 hover:text-gray-100 hover:bg-white/10 hover:shadow-lg font-semibold px-6 py-3 cursor-pointer shadow-lg transition-all duration-200 border-white/30"
+                                        onClick={() => router.visit('/events')}
+                                    >
+                                        <ArrowLeft className="w-5 h-5 mr-2" />
+                                        Volver
+                                    </Button>
+                                </div>
+
+                                <Badge variant="secondary" className="w-fit bg-white/20 text-white border-white/30 text-sm">
+                                    {fullEvent.event_type?.name}
+                                </Badge>
+
+                                <div className="w-20" />
+                            </div>
+                            <a
+                                href="/images/events/convocatoria.png"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block flex-1 min-h-0 max-w-[12rem] xl:max-w-[90rem] max-h-[16rem] xl:max-h-[47rem] rounded-lg border-2 border-white/40 bg-white/5 shadow-lg overflow-hidden backdrop-blur-sm"
+                            >
+                                <img
+                                    src="/images/events/convocatoria.png"
+                                    alt="Convocatoria"
+                                    className="w-full h-full max-w-full max-h-full object-conver object-top"
+                                />
+                            </a>
+
+                            {/* Botones de acción al fondo del hero */}
+                            <div className="flex justify-center flex-wrap gap-3 mt-auto">
+                                <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-200 font-semibold px-6 py-3 cursor-pointer">
                                     <Heart className="w-5 h-5 mr-2" />
                                     Me Interesa
                                 </Button>
-                                <Button size="lg" className="border-white bg-blue-600 hover:bg-blue-700 px-8 py-3 cursor-pointer">
-                                    <Share2 className="w-5 h-5 mr-2" />
-                                    Compartir
-                                </Button>
                                 <Button
                                     size="lg"
-                                    className="border-white bg-green-700 hover:bg-green-600 px-8 py-3 cursor-pointer"
+                                    className="border-white bg-green-700 hover:bg-green-600 text-white px-6 py-3 cursor-pointer"
                                     onClick={() => window.open(route('event.call-for-participation', fullEvent.slug), '_blank')}
                                 >
                                     <FileText className="w-5 h-5 mr-2" />
                                     Convocatoria
                                 </Button>
+                                <Button size="lg" className="border-white bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 cursor-pointer">
+                                    <Share2 className="w-5 h-5 mr-2" />
+                                    Compartir
+                                </Button>
+                            </div>
+                        </div>
+
+                        {/* Área principal: texto + grid 8 cajas + botones */}
+                        <div className="flex-1 min-w-0 flex flex-col pl-0 lg:pl-6 pt-13">
+                            {/* Solo texto informativo */}
+                            <div className="text-white mb-6">
+                                <h1 className="text-center text-3xl md:text-4xl xl:text-5xl font-bold mb-5">{fullEvent.name}</h1>
+                                <p className="text-center text-lg md:text-xl text-blue-100 w-full mb-4">
+                                    {fullEvent.description || 'Una aventura épica te espera en las montañas'}
+                                </p>
+                                <EventCountdown eventDate={fullEvent.start_date} variant="hero" />
+                            </div>
+
+                            {/* Fila 1: EventStats (4 cajas) */}
+                            <div className="mb-4 flex-shrink-0 mt-8">
+                                <EventStats
+                                    maxParticipants={fullEvent.max_participants || 0}
+                                    currentParticipants={fullEvent.current_participants || 0}
+                                    daysUntilEvent={daysUntilEvent}
+                                    distance={mainCategory?.distance || 0}
+                                    elevation={fullEvent.elevation_gain || 0}
+                                />
+                            </div>
+                            {/* Fila 2: Quick Info Cards (4 cajas) */}
+                            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-6 pt-2">
+                                <Card className="text-center border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+                                    <CardContent className="p-4">
+                                        <Calendar className="w-6 h-6 text-blue-600 mx-auto mb-2" />
+                                        <CardTitle className="text-base mb-1">Fecha</CardTitle>
+                                        <p className="text-gray-600 text-sm">{formatDate(fullEvent.start_date)}</p>
+                                        <p className="text-xs text-gray-500">{formatTime(fullEvent.start_date)}</p>
+                                    </CardContent>
+                                </Card>
+                                <Card className="text-center border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+                                    <CardContent className="p-4">
+                                        <MapPin className="w-6 h-6 text-green-600 mx-auto mb-2" />
+                                        <CardTitle className="text-base mb-1">Ubicación</CardTitle>
+                                        <p className="text-gray-600 text-sm">{fullEvent.location}</p>
+                                        <p className="text-xs text-gray-500">{fullEvent.state}, {fullEvent.country}</p>
+                                    </CardContent>
+                                </Card>
+                                <Card className="text-center border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+                                    <CardContent className="p-4">
+                                        <Users className="w-6 h-6 text-purple-600 mx-auto mb-2" />
+                                        <CardTitle className="text-base mb-1">Participantes</CardTitle>
+                                        <p className="text-gray-600 text-sm">Máx. {fullEvent.max_participants}</p>
+                                        <p className="text-xs text-gray-500">cupos limitados</p>
+                                    </CardContent>
+                                </Card>
+                                <Card className="text-center border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+                                    <CardContent className="p-4">
+                                        <Trophy className="w-6 h-6 text-yellow-600 mx-auto mb-2" />
+                                        <CardTitle className="text-base mb-1">Premio</CardTitle>
+                                        <p className="text-gray-600 text-sm">${fullEvent.prize_pool?.toLocaleString()}</p>
+                                        <p className="text-xs text-gray-500">Bolsa de premios</p>
+                                    </CardContent>
+                                </Card>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div className="container mx-auto px-4 py-8 -mt-20 relative z-30">
-                    {/* Event Stats */}
-                    <div className="mb-8">
-                        <EventStats
-                            maxParticipants={fullEvent.max_participants || 0}
-                            currentParticipants={fullEvent.current_participants || 0}
-                            daysUntilEvent={daysUntilEvent}
-                            distance={mainCategory?.distance || 0}
-                            elevation={fullEvent.elevation_gain || 0}
-                        />
-                    </div>
-
-
-
-                    {/* Quick Info Cards */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                        <Card className="text-center border-0 shadow-lg bg-white/90 backdrop-blur-sm">
-                            <CardContent className="p-6">
-                                <Calendar className="w-8 h-8 text-blue-600 mx-auto mb-3" />
-                                <CardTitle className="text-lg mb-2">Fecha</CardTitle>
-                                <p className="text-gray-600">{formatDate(fullEvent.start_date)}</p>
-                                <p className="text-sm text-gray-500">{formatTime(fullEvent.start_date)}</p>
-                            </CardContent>
-                        </Card>
-
-                        <Card className="text-center border-0 shadow-lg bg-white/90 backdrop-blur-sm">
-                            <CardContent className="p-6">
-                                <MapPin className="w-8 h-8 text-green-600 mx-auto mb-3" />
-                                <CardTitle className="text-lg mb-2">Ubicación</CardTitle>
-                                <p className="text-gray-600">{fullEvent.location}</p>
-                                <p className="text-sm text-gray-500">{fullEvent.state}, {fullEvent.country}</p>
-                            </CardContent>
-                        </Card>
-
-                        <Card className="text-center border-0 shadow-lg bg-white/90 backdrop-blur-sm">
-                            <CardContent className="p-6">
-                                <Users className="w-8 h-8 text-purple-600 mx-auto mb-3" />
-                                <CardTitle className="text-lg mb-2">Participantes</CardTitle>
-                                <p className="text-gray-600">Máximo {fullEvent.max_participants}</p>
-                                <p className="text-sm text-gray-500">Plazas limitadas</p>
-                            </CardContent>
-                        </Card>
-
-                        <Card className="text-center border-0 shadow-lg bg-white/90 backdrop-blur-sm">
-                            <CardContent className="p-6">
-                                <Trophy className="w-8 h-8 text-yellow-600 mx-auto mb-3" />
-                                <CardTitle className="text-lg mb-2">Premio</CardTitle>
-                                <p className="text-gray-600">€{fullEvent.prize_pool?.toLocaleString()}</p>
-                                <p className="text-sm text-gray-500">Bolsa de premios</p>
-                            </CardContent>
-                        </Card>
-                    </div>
-
+                <div className="container mx-auto px-4 py-8 relative z-30">
                     {/* Main Content Grid */}
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                         {/* Left Column - Main Content */}
@@ -537,7 +559,7 @@ export default function Event({ event }: Props) {
                                                     </span>
                                                 </div>
                                                 <div className="flex justify-between">
-                                                    <span>Plazas disponibles:</span>
+                                                    <span>cupos disponibles:</span>
                                                     <span className="font-semibold">
                                                         {Math.floor((fullEvent.max_participants || 0) * 0.3)}
                                                     </span>

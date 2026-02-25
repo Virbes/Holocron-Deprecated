@@ -1,4 +1,4 @@
-import { now } from '@/utils/timeUtil';
+import { jFormatDate } from '@/utils';
 import { Link } from '@inertiajs/react';
 
 import type { Event } from '@/types';
@@ -30,7 +30,7 @@ export const NextEvent = ({ nextEvent }: Props) => {
                         {nextEvent.event_categories.map((category) => category.name).join(', ')}
                     </span>
                     <span className="hidden md:block text-gray-400">|</span>
-                    <span className="text-white text-sm md:text-base first-letter:uppercase">{now(nextEvent.start_date).toDateString()}</span>
+                    <span className="text-white text-sm md:text-base first-letter:uppercase">{jFormatDate(nextEvent.start_date)}</span>
                 </div>
 
                 <Link

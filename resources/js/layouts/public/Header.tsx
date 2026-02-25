@@ -1,7 +1,10 @@
-import { Link } from '@inertiajs/react';
-import { DropdownUser } from '@/components/app/auth/DropdownUser';
 import { useToggle } from '@/hooks/useToggle';
+import { Link, usePage } from '@inertiajs/react';
+import { DropdownUser } from '@/components/app/auth/DropdownUser';
 import ShinyText from '@/components/reactbits/ShinyText';
+import { NavLinkUnderline } from '@/components/reactbits/NavLinkUnderline';
+
+import type { SharedData } from '@/types';
 
 
 const links = [
@@ -24,25 +27,54 @@ const links = [
     },
 ]
 
+const getPathname = (href: string) =>
+    href.startsWith('http') ? new URL(href).pathname : href;
+
+const isLinkActive = (pathname: string, href: string) => {
+    const linkPath = getPathname(href);
+    if (linkPath === '#') return false;
+    return pathname === linkPath || (linkPath !== '/' && pathname.startsWith(linkPath + '/'));
+};
+
 export const Header = () => {
     const [isOpen, toggleMenu] = useToggle(false);
+    const page = usePage<SharedData>();
+    const { name } = page.props;
+    const pathname = page.url.startsWith('http')
+        ? new URL(page.url).pathname
+        : page.url.split('?')[0];
 
     return (
         <header className="bg-gray-900 text-white flex justify-between items-center md:px-20 md:py-3">
             <h1 className="text-xl font-bold m-0">
                 <Link href="/">
-                    <ShinyText text="HOLOCRON" disabled={false} speed={25} />
+                    <ShinyText text={name} disabled={false} speed={25} />
                 </Link>
             </h1>
 
 
             <nav className="hidden md:flex space-x-4">
                 <ul className="flex m-0">
-                    {links.map((link, index) => (
-                        <li key={index} className="hover:bg-gray-800 rounded-md">
-                            <Link href={link.href} className="block text-gray-300 hover:text-gray-300 font-primary px-4 py-1">{link.label}</Link>
-                        </li>
-                    ))}
+                    {links.map((link, index) => {
+                        const active = isLinkActive(pathname, link.href);
+                        return (
+                            <li key={index} className="hover:bg-gray-800 rounded-md">
+                                <span className="flex flex-col items-center">
+                                    <Link
+                                        href={link.href}
+                                        className={`block font-primary px-4 py-1 transition-colors ${
+                                            active
+                                                ? 'text-white'
+                                                : 'text-gray-300 hover:text-gray-300'
+                                        }`}
+                                    >
+                                        {link.label}
+                                    </Link>
+                                    <NavLinkUnderline active={active} width={40} />
+                                </span>
+                            </li>
+                        );
+                    })}
                 </ul>
             </nav>
 
@@ -55,19 +87,27 @@ export const Header = () => {
             </button>
 
             {isOpen && (
-                <nav className="absolute top-16 left-0 w-full bg-gray-900 text-white md:hidden">
+                <nav className="absolute top-16 left-0 w-full bg-gray-900 text-white md:hidden z-10">
                     <ul className="flex flex-col space-y-4 p-4">
-                        <li>
-                            <Link href="#" className="text-green-400 hover:text-green-300" onClick={toggleMenu}>EVENTOS</Link>
-                        </li>
-                        <li>
-                            <Link href="#" className="hover:text-gray-300" onClick={toggleMenu}>RESULTADOS</Link>
-                        </li>
-                        <li>
-                            <Link href={route('login')} onClick={toggleMenu} className="bg-gray-700 px-4 py-2 rounded hover:bg-gray-600">
-                                INICIAR SESIÓN
-                            </Link>
-                        </li>
+                        {links.map((link, index) => {
+                            const active = isLinkActive(pathname, link.href);
+                            return (
+                                <li key={index}>
+                                    <span className="flex flex-col items-start">
+                                        <Link
+                                            href={link.href}
+                                            onClick={toggleMenu}
+                                            className={`block font-primary py-1 transition-colors ${
+                                                active ? 'text-white' : 'text-gray-300 hover:text-gray-300'
+                                            }`}
+                                        >
+                                            {link.label}
+                                        </Link>
+                                        <NavLinkUnderline active={active} width={40} />
+                                    </span>
+                                </li>
+                            );
+                        })}
                     </ul>
                 </nav>
             )}

@@ -3,7 +3,7 @@ import { SlideImage } from 'yet-another-react-lightbox';
 import { useCallback, useEffect, useState } from 'react';
 import { AdminLayout } from '@/layouts/admin/AdminLayout';
 import { useToggle } from '@/hooks/useToggle';
-import { now } from '@/utils/timeUtil';
+import { format } from 'date-fns';
 
 import {
     Calendar,
@@ -236,7 +236,7 @@ export default function Events({ events }: Props) {
                                                                             <div className="flex flex-col items-center">
                                                                                 <Calendar className="w-4 h-4 text-slate-500 mb-1" />
                                                                                 <span className="font-medium text-slate-700 dark:text-slate-300 text-sm">
-                                                                                    {now(event.start_date).format('dd/MM/yyyy')}
+                                                                                    {format(event.start_date, 'dd/MM/yyyy')}
                                                                                 </span>
                                                                             </div>
                                                                         </div>

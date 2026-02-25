@@ -1,7 +1,8 @@
 import { router } from '@inertiajs/react';
 import { SlideImage } from 'yet-another-react-lightbox';
 import { Heart, X, Bookmark, MapPin, Calendar, Users, Target, ExternalLink, Medal, Award, Star, Pencil, Trash } from 'lucide-react';
-import { now } from '@/utils/timeUtil';
+import { jFormatDate } from '@/utils';
+import { format } from 'date-fns';
 
 import type { Event } from '@/types';
 
@@ -161,10 +162,10 @@ export const EventDetails = ({ selectedEvent, setSelectedEvent, setImages, handl
                                     <Calendar className="w-5 h-5 text-slate-500" />
                                     <div>
                                         <p className="font-medium text-slate-800 dark:text-slate-100">
-                                            {now(selectedEvent.start_date).toDateString()}
+                                            {jFormatDate(selectedEvent.start_date)}
                                         </p>
                                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                                            Inicio: {now(selectedEvent.start_date).getHour()}
+                                            Inicio: {format(selectedEvent.start_date, 'HH:mm')}
                                         </p>
                                     </div>
                                 </div>

@@ -1,10 +1,10 @@
-import { Button } from '@/components/ui/button';
+import type { ComponentProps } from 'react';
+import { Button as ButtonShadcn } from '@/components/ui/button';
 import { LoaderCircle } from 'lucide-react';
 
-import type { } from '@/types';
 import { cn } from '@/lib/utils';
 
-interface Props {
+interface SubmitProps {
     processing: boolean;
     textProcessing?: string;
     children: React.ReactNode;
@@ -14,9 +14,9 @@ interface Props {
     disabled?: boolean;
 }
 
-export const Submit = ({ processing, textProcessing = 'Guardando...', children, className, type = 'submit', onClick, disabled }: Props) => {
+export const Submit = ({ processing, textProcessing = 'Guardando...', children, className, type = 'submit', onClick, disabled }: SubmitProps) => {
     return (
-        <Button
+        <ButtonShadcn
             type={type}
             disabled={processing || disabled}
             className={cn('cursor-pointer', className)}
@@ -32,6 +32,20 @@ export const Submit = ({ processing, textProcessing = 'Guardando...', children, 
                     {children}
                 </>
             )}
-        </Button>
+        </ButtonShadcn>
     )
 }
+
+
+
+
+type ButtonProps = ComponentProps<typeof ButtonShadcn>;
+
+export const Button = ({ className, ...props }: ButtonProps) => {
+    return (
+        <ButtonShadcn
+            {...props}
+            className={cn('cursor-pointer rounded-full bg-slate-600 hover:bg-slate-500', className)}
+        />
+    );
+};

@@ -3,7 +3,8 @@ import { PublicLayout } from '@/layouts/public/PublicLayout';
 import { router } from '@inertiajs/react';
 import { Paginator, Table, Tbody, Td, Th, Thead, Tr } from '@/components/app/datatable';
 import { Avatarx, LightBox } from '@/components/app/ui';
-import { now } from '@/utils/timeUtil';
+import { jFormatDate } from '@/utils';
+import { format } from 'date-fns';
 import {
     MapPin,
     Calendar,
@@ -259,7 +260,7 @@ export default function Events({ events }: Props) {
                                                                             <div className="flex flex-col items-center">
                                                                                 <Calendar className="w-4 h-4 text-slate-500 mb-1" />
                                                                                 <span className="font-medium text-slate-700 dark:text-slate-300 text-sm">
-                                                                                    {now(event.start_date).format('dd/MM/yyyy')}
+                                                                                    {jFormatDate(event.start_date)}
                                                                                 </span>
                                                                             </div>
                                                                         </div>
@@ -357,10 +358,10 @@ export default function Events({ events }: Props) {
                                                         <Calendar className="w-5 h-5 text-slate-500" />
                                                         <div>
                                                             <p className="font-medium text-slate-800 dark:text-slate-100">
-                                                                {now(selectedEvent.start_date).toDateString()}
+                                                                {jFormatDate(selectedEvent.start_date)}
                                                             </p>
                                                             <p className="text-sm text-slate-500 dark:text-slate-400">
-                                                                Inicio: {now(selectedEvent.start_date).getHour()}
+                                                                Inicio: {format(selectedEvent.start_date, 'HH:mm')}
                                                             </p>
                                                         </div>
                                                     </div>
