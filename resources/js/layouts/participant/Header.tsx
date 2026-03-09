@@ -9,12 +9,12 @@ import type { SharedData } from '@/types';
 const links = [
     {
         label: 'Eventos',
-        href: route('events')
+        href: route('participant.events')
     },
 
     {
         label: 'Resultados',
-        href: route('results')
+        href: route('participant.results')
     },
     {
         label: 'Servicios',

@@ -49,3 +49,25 @@ export const Button = ({ className, ...props }: ButtonProps) => {
         />
     );
 };
+
+
+interface GradiendButtonProps {
+    children: React.ReactNode;
+    type?: 'button' | 'submit' | 'reset';
+    onClick?: () => void;
+    disabled?: boolean;
+    className?: string;
+}
+
+export const GradiendButton = ({ children, type = 'button', onClick, disabled, className }: GradiendButtonProps) => {
+    return (
+        <button
+            type={type}
+            disabled={disabled}
+            onClick={onClick}
+            className={cn("px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-medium rounded-lg transition-all duration-200 transform hover:scale-105", className)}
+        >
+            {children}
+        </button>
+    )
+}

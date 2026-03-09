@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-use App\Shared\Enums\PaymentStatus;
+use App\Enums\PaymentStatus;
 
 return new class extends Migration
 {
@@ -45,9 +45,8 @@ return new class extends Migration
 
             $table->customColumns();
         });
-
     }
-    
+
     public function down(): void
     {
         Schema::dropIfExists('payments__methods');

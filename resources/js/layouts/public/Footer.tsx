@@ -1,3 +1,4 @@
+import { GradiendButton } from '@/components/app/ui';
 import { Facebook, Twitter, Instagram, Linkedin, Youtube, Mail, Phone, MapPin, Heart } from 'lucide-react';
 
 export function Footer() {
@@ -6,7 +7,7 @@ export function Footer() {
             {/* Main Footer Content */}
             <div className="w-10/12 mx-auto px-4 py-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    
+
                     {/* Logo and Company Info */}
                     <div className="lg:col-span-1">
                         <div className="mb-6">
@@ -19,12 +20,12 @@ export function Footer() {
                                 </span>
                             </div>
                         </div>
-                        
+
                         <p className="text-slate-300 mb-6 leading-relaxed">
-                            Plataforma deportiva líder que conecta atletas, organiza eventos y celebra la pasión por el deporte. 
+                            Plataforma deportiva líder que conecta atletas, organiza eventos y celebra la pasión por el deporte.
                             Únete a nuestra comunidad y alcanza tus metas.
                         </p>
-                        
+
                         <div className="space-y-3">
                             <div className="flex items-center gap-3 text-slate-300">
                                 <Mail className="w-4 h-4 text-blue-400" />
@@ -151,9 +152,9 @@ export function Footer() {
                                 placeholder="Tu email"
                                 className="flex-1 px-4 py-3 rounded-lg bg-slate-800 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                             />
-                            <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-medium rounded-lg transition-all duration-200 transform hover:scale-105">
+                            <GradiendButton>
                                 Suscribirse
-                            </button>
+                            </GradiendButton>
                         </div>
                     </div>
                 </div>
@@ -163,7 +164,7 @@ export function Footer() {
             <div className="border-t border-slate-700">
                 <div className="w-10/12 mx-auto px-4 py-8">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                        
+
                         {/* Social Media Icons */}
                         <div className="flex items-center gap-4">
                             <span className="text-slate-400 text-sm">Síguenos:</span>

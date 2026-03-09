@@ -4,12 +4,12 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-use App\Events\Enums\EventStatus;
-use App\Events\Enums\EventBranch;
-use App\Events\Enums\EventModality;
-use App\Events\Enums\EventCategory;
-use App\Events\Enums\EventCompletionStatus;
-use App\Events\Enums\EventRegistrationStatus;
+use App\Domains\Events\Enums\EventStatus;
+use App\Domains\Events\Enums\EventBranch;
+use App\Domains\Events\Enums\EventModality;
+use App\Domains\Events\Enums\EventCategory;
+use App\Domains\Events\Enums\EventCompletionStatus;
+use App\Domains\Events\Enums\EventRegistrationStatus;
 
 return new class extends Migration
 {

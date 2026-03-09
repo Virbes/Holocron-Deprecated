@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { PublicLayout } from '@/layouts/public/PublicLayout';
+import ParticipantLayout from '@/layouts/participant/ParticipantLayout';
 import { router } from '@inertiajs/react';
 import { Paginator, Table, Tbody, Td, Th, Thead, Tr } from '@/components/app/datatable';
 import { Avatarx, LightBox } from '@/components/app/ui';
@@ -131,7 +131,7 @@ export default function Events({ events }: Props) {
     };
 
     return (
-        <PublicLayout>
+        <ParticipantLayout>  
             <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
                 <div className="container mx-auto px-6 py-8">
                     {/* Header Section */}
@@ -465,6 +465,6 @@ export default function Events({ events }: Props) {
             </div>
 
             <LightBox images={images} open={isOpenLightbox} handler={handlerLightbox} />
-        </PublicLayout>
+        </ParticipantLayout>
     );
 }

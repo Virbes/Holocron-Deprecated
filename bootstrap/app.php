@@ -5,12 +5,12 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 
-use App\Shared\Http\Middleware\EnsureEmailIsVerified;
-use App\Shared\Http\Middleware\EnsureUserIsAuthenticated;
-use App\Shared\Http\Middleware\HandleAppearance;
-use App\Shared\Http\Middleware\HandleInertiaRequests;
-use App\Shared\Http\Middleware\CheckCurrentRole;
-use App\Shared\Http\Middleware\EnsureHasRole;
+use App\Http\Middleware\EnsureEmailIsVerified;
+use App\Http\Middleware\EnsureUserIsAuthenticated;
+use App\Http\Middleware\HandleAppearance;
+use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\CheckCurrentRole;
+use App\Http\Middleware\EnsureHasRole;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
