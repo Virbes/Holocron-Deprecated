@@ -20,11 +20,7 @@ class HomeController extends Controller
 
         return Inertia::render('public/home/Home', [
             'nextEvents' => $nextEvents,
+            'layout' => 'participant',
         ]);
-    }
-
-    public function terms(): Response
-    {
-        return Inertia::render('public/terms-and-conditions/Index');
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-use App\Shared\Models\User;
+use App\Models\User;
 
 class UserFactory extends Factory
 {

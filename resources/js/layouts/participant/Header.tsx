@@ -46,7 +46,7 @@ export const Header = () => {
     return (
         <header className="bg-gray-900 text-white flex justify-between items-center md:px-20 md:py-3">
             <h1 className="text-xl font-bold m-0">
-                <Link href="/">
+                <Link href={route('participant.home')}>
                     <ShinyText text={name} disabled={false} speed={25} />
                 </Link>
             </h1>

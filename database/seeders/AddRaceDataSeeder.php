@@ -4,16 +4,16 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
-use App\Shared\Models\User;
-use App\Events\Models\Event;
-use App\Events\Models\EventType;
-use App\Events\Models\EventResult;
-use App\Events\Models\EventCategory;
-use App\Events\Models\EventParticipant;
+use App\Models\User;
+use App\Domains\Events\Models\Event;
+use App\Domains\Events\Models\EventType;
+use App\Domains\Events\Models\EventResult;
+use App\Domains\Events\Models\EventDistance;
+use App\Domains\Events\Models\EventParticipant;
 
-use App\Events\Enums\EventStatus;
-use App\Events\Enums\EventCompletionStatus;
-use App\Events\Enums\EventRegistrationStatus;
+use App\Domains\Events\Enums\EventStatus;
+use App\Domains\Events\Enums\EventCompletionStatus;
+use App\Domains\Events\Enums\EventRegistrationStatus;
 
 class AddRaceDataSeeder extends Seeder
 {
@@ -54,9 +54,9 @@ class AddRaceDataSeeder extends Seeder
             $eventUsers = $users->random(min($participantCount, $users->count()));
             
             // Get event categories
-            $categories = $event->eventCategories;
+            $distances = $event->eventDistances;
             
-            if ($categories->isEmpty()) {
+            if ($distances->isEmpty()) {
                 $this->command->warn("Event {$event->name} has no categories, skipping participants.");
                 continue;
             }
@@ -64,13 +64,13 @@ class AddRaceDataSeeder extends Seeder
             $participants = collect();
             
             foreach ($eventUsers as $user) {
-                // Assign random category
-                $category = $categories->random();
+                // Assign random distance
+                $distance = $distances->random();
                 
                 $participant = EventParticipant::create([
                     'user_id' => $user->id,
                     'event_id' => $event->id,
-                    'category_id' => $category->id,
+                    'distance_id' => $distance->id,
                     'registration_date' => $event->start_date->subDays(fake()->numberBetween(1, 30)),
                     'registration_status' => EventRegistrationStatus::CONFIRMED,
                     'payment_required' => fake()->boolean(70),
@@ -87,7 +87,7 @@ class AddRaceDataSeeder extends Seeder
 
             // Create results for completed events
             if ($createResults && $participants->isNotEmpty()) {
-                $this->createResultsForEvent($event, $participants, $categories);
+                $this->createResultsForEvent($event, $participants, $distances);
             }
         }
     }
@@ -95,24 +95,24 @@ class AddRaceDataSeeder extends Seeder
     /**
      * Create realistic results for an event
      */
-    private function createResultsForEvent($event, $participants, $categories): void
+    private function createResultsForEvent($event, $participants, $distances): void
     {
         $results = collect();
         
-        foreach ($categories as $category) {
-            $categoryParticipants = $participants->where('category_id', $category->id);
+        foreach ($distances as $distance) {
+            $distanceParticipants = $participants->where('distance_id', $distance->id);
             
-            if ($categoryParticipants->isEmpty()) {
+            if ($distanceParticipants->isEmpty()) {
                 continue;
             }
             
             // Sort participants randomly for realistic results
-            $categoryParticipants = $categoryParticipants->shuffle();
+            $distanceParticipants = $distanceParticipants->shuffle();
             
             $position = 1;
             $overallPosition = 1;
             
-            foreach ($categoryParticipants as $participant) {
+            foreach ($distanceParticipants as $participant) {
                 // 5% chance of DNF, 2% chance of disqualification
                 $random = fake()->numberBetween(1, 100);
                 
@@ -121,7 +121,7 @@ class AddRaceDataSeeder extends Seeder
                     EventResult::create([
                         'event_id' => $event->id,
                         'participant_id' => $participant->id,
-                        'category_id' => $category->id,
+                        'distance_id' => $distance->id,
                         'position' => null,
                         'overall_position' => null,
                         'did_not_finish' => true,
@@ -134,7 +134,7 @@ class AddRaceDataSeeder extends Seeder
                     EventResult::create([
                         'event_id' => $event->id,
                         'participant_id' => $participant->id,
-                        'category_id' => $category->id,
+                        'distance_id' => $distance->id,
                         'position' => null,
                         'overall_position' => null,
                         'did_not_finish' => false,
@@ -144,12 +144,12 @@ class AddRaceDataSeeder extends Seeder
                     ]);
                 } else {
                     // Finished successfully
-                    $distance = $category->distance;
+                    $_distance = $distance->distance;
                     $baseMinutesPerKm = 4.0; // Base pace for position 1
                     $paceVariation = ($position - 1) * 0.08; // Slower pace for higher positions
                     $pacePerKm = $baseMinutesPerKm + $paceVariation;
                     
-                    $totalMinutes = $distance * $pacePerKm;
+                    $totalMinutes = $_distance * $pacePerKm;
                     $hours = floor($totalMinutes / 60);
                     $minutes = floor($totalMinutes % 60);
                     $seconds = floor(($totalMinutes - floor($totalMinutes)) * 60);
@@ -159,7 +159,7 @@ class AddRaceDataSeeder extends Seeder
                     EventResult::create([
                         'event_id' => $event->id,
                         'participant_id' => $participant->id,
-                        'category_id' => $category->id,
+                        'distance_id' => $distance->id,
                         'finish_time' => $finishTime,
                         'net_time' => $finishTime,
                         'gun_time' => $finishTime,
@@ -170,7 +170,7 @@ class AddRaceDataSeeder extends Seeder
                         'disqualified' => false,
                         'is_final' => true,
                         'recorded_at' => $event->end_date,
-                        'split_times' => $this->generateSplitTimes($distance, $finishTime),
+                        'split_times' => $this->generateSplitTimes($_distance, $finishTime),
                     ]);
                     
                     $position++;

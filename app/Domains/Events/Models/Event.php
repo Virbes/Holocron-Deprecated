@@ -45,9 +45,9 @@ class Event extends Model
         return $this->belongsTo(EventType::class);
     }
 
-    public function eventCategories()
+    public function eventDistances()
     {
-        return $this->hasMany(EventCategory::class);
+        return $this->hasMany(EventDistance::class);
     }
 
     public function participants()

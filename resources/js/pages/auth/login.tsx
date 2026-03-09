@@ -26,7 +26,7 @@ export default function Login({ canResetPassword }: LoginProps) {
     const [showPassword, setShowPassword] = useState(false);
 
     const { data, setData, post, processing, errors, reset } = useForm<Required<LoginForm>>({
-        email: 'organizer@holocron.com',
+        email: 'participant@holocron.com',
         password: 'password',
         remember: false,
     });

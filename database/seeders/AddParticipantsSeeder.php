@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 
 use App\Models\User;
-use App\Models\Event;
+use App\Domains\Events\Models\Event;
 
 class AddParticipantsSeeder extends Seeder
 {

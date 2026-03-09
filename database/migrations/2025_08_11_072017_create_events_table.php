@@ -57,7 +57,7 @@ return new class extends Migration
             $table->customColumns();
         });
 
-        Schema::create('events__categories', function (Blueprint $table) {
+        Schema::create('events__distances', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
@@ -78,7 +78,7 @@ return new class extends Migration
 
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
-            $table->foreignId('category_id')->constrained('events__categories')->cascadeOnDelete();
+            $table->foreignId('distance_id')->constrained('events__distances')->cascadeOnDelete();
 
             $table->dateTime('registration_date')->useCurrent();
             $table->enum('registration_status', EventRegistrationStatus::all())->default(EventRegistrationStatus::PENDING);
@@ -123,7 +123,7 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
-            $table->foreignId('category_id')->nullable()->constrained('events__categories')->cascadeOnDelete();
+            $table->foreignId('distance_id')->nullable()->constrained('events__distances')->cascadeOnDelete();
             
             $table->string('position');
             $table->string('prize_description');
@@ -161,7 +161,7 @@ return new class extends Migration
 
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->foreignId('participant_id')->constrained('events__participants')->cascadeOnDelete();
-            $table->foreignId('category_id')->constrained('events__categories')->cascadeOnDelete();
+            $table->foreignId('distance_id')->constrained('events__distances')->cascadeOnDelete();
 
             $table->time('finish_time')->nullable(); // Tiempo de llegada
             $table->time('net_time')->nullable(); // Tiempo neto (sin incluir tiempo de salida)
@@ -179,7 +179,7 @@ return new class extends Migration
             $table->customColumns();
 
             // Índices para optimizar consultas
-            $table->index(['event_id', 'category_id', 'position']);
+            $table->index(['event_id', 'distance_id', 'position']);
             $table->index(['event_id', 'overall_position']);
             $table->unique(['participant_id', 'event_id']); // Un participante solo puede tener un resultado por evento
         });

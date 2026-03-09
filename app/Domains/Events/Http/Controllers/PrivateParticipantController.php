@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 
 use App\Domains\Events\Models\Event;
-use App\Domains\Events\Models\EventCategory;
+use App\Domains\Events\Models\EventDistance;
 use App\Domains\Events\Models\EventParticipant;
 use App\Domains\Events\Enums\EventRegistrationStatus;
 
@@ -49,7 +49,7 @@ class PrivateParticipantController extends Controller
         ]);
 
         // Verify the category belongs to this event
-        $category = EventCategory::where('id', $request->category_id)
+        $category = EventDistance::where('id', $request->category_id)
             ->where('event_id', $event->id)
             ->firstOrFail();
 
@@ -68,7 +68,7 @@ class PrivateParticipantController extends Controller
         ]);
 
         // Verify the target category belongs to the target event
-        $targetCategory = EventCategory::where('id', $request->target_category_id)
+        $targetCategory = EventDistance::where('id', $request->target_category_id)
             ->where('event_id', $request->target_event_id)
             ->firstOrFail();
 

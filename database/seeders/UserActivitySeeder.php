@@ -5,8 +5,8 @@ namespace Database\Seeders;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
-use App\Shared\Models\User;
-use App\Shared\Models\UserActivity;
+use App\Models\User;
+use App\Models\UserActivity;
 
 class UserActivitySeeder extends Seeder
 {

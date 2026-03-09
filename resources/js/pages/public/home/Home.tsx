@@ -1,4 +1,5 @@
-import { PublicLayout } from '@/layouts/public/PublicLayout';
+import PublicLayout from '@/layouts/public/PublicLayout';
+import ParticipantLayout from '@/layouts/participant/ParticipantLayout';
 
 import { Hero } from './components/Hero';
 import { NextEvent } from './components/NextEvent';
@@ -6,14 +7,18 @@ import { NextEvent } from './components/NextEvent';
 import type { Event } from '@/types';
 
 interface Props {
-    nextEvents: Event[]
+    nextEvents: Event[];
+    layout: 'public' | 'participant';
 }
 
-export default function Home({ nextEvents }: Props) {
+export default function Home({ nextEvents, layout }: Props) {
+
+    const Layout = layout === 'public' ? PublicLayout : ParticipantLayout;
+
     return (
-        <PublicLayout>
+        <Layout>
             <Hero />
             <NextEvent nextEvents={nextEvents} />
-        </PublicLayout>
+        </Layout>
     );
 }

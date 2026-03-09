@@ -5,8 +5,9 @@ import type { Paginated, Event } from '@/types';
 
 interface Props {
     events: Paginated<Event>;
+    layout: 'public' | 'participant';
 }
-export const EventsGrid = ({ events }: Props) => {
+export const EventsGrid = ({ events, layout }: Props) => {
     return (
         <div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16">
@@ -14,6 +15,7 @@ export const EventsGrid = ({ events }: Props) => {
                     <EventCard
                         key={event.id}
                         event={event}
+                        layout={layout}
                     />
                 ))}
             </div>

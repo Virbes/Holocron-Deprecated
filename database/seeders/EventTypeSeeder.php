@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
-use App\Events\Models\EventType;
+use App\Domains\Events\Models\EventType;
 
 class EventTypeSeeder extends Seeder
 {
