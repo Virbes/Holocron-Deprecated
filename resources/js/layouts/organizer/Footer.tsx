@@ -88,6 +88,11 @@ export function Footer() {
                                 </a>
                             </li>
                             <li>
+                                <a href="/duatlon" className="text-slate-300 hover:text-blue-400 transition-colors duration-200">
+                                    Duatlón
+                                </a>
+                            </li>
+                            <li>
                                 <a href="/triathlon" className="text-slate-300 hover:text-blue-400 transition-colors duration-200">
                                     Triatlón
                                 </a>

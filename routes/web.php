@@ -8,7 +8,4 @@ require app_path('Domains/PublicAuth/web.php');
 require app_path('Domains/Admin/web.php');
 require app_path('Domains/Participant/web.php');
 
-require app_path('DevTools/web.php');
-
-
-// hello world
+require app_path('Domains/DevTools/web.php');

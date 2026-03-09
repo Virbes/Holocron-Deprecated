@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 |
 */
-use App\Events\Http\Controllers\PublicEventController;
-use App\Events\Http\Controllers\PublicResultsController;
-use App\Events\Http\Controllers\RegisterController;
+use App\Domains\Events\Http\Controllers\PublicEventController;
+use App\Domains\Events\Http\Controllers\PublicResultsController;
+use App\Domains\Events\Http\Controllers\RegisterController;
 
 
 Route::get('/events', [PublicEventController::class, 'events'])->name('events');
@@ -32,8 +32,8 @@ Route::get('/results/{slug}', [PublicResultsController::class, 'result'])->name(
 |
 */
 
-use App\Events\Http\Controllers\PrivateEventController;
-use App\Events\Http\Controllers\PrivateParticipantController;
+use App\Domains\Events\Http\Controllers\PrivateEventController;
+use App\Domains\Events\Http\Controllers\PrivateParticipantController;
 
 Route::get('/x/events', [PrivateEventController::class, 'events'])->name('admin.events');
 Route::get('/x/events/create', [PrivateEventController::class, 'create'])->name('admin.events.create');

@@ -18,7 +18,7 @@ class PublicEventController extends Controller
         $sortDirection = $request->input('sortDirection', 'desc');
         $perPage = $request->input('perPage', 12);
 
-        $events = Event::with('eventType', 'eventCategories')
+        $events = Event::with(['eventType', 'eventCategories'])
             ->active()
             ->orderBy($sortBy, $sortDirection)
             ->filter($request)

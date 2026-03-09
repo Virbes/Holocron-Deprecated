@@ -38,9 +38,9 @@ class EventResult extends Model
         return $this->belongsTo(EventParticipant::class, 'participant_id');
     }
 
-    public function category()
+    public function distance()
     {
-        return $this->belongsTo(EventCategory::class, 'category_id');
+        return $this->belongsTo(EventDistance::class);
     }
 
     public function user()

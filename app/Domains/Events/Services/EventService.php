@@ -10,7 +10,7 @@ use App\Domains\Events\Models\EventFile;
 use App\Domains\Events\Models\EventRoute;
 use App\Domains\Events\Models\EventPrize;
 use App\Domains\Events\Models\EventSponsor;
-use App\Domains\Events\Models\EventCategory;
+use App\Domains\Events\Models\EventDistance;
 
 final class EventService
 {

@@ -4,10 +4,10 @@ namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-use App\Events\Models\Event;
-use App\Events\Enums\EventStatus;
-use App\Events\Enums\EventModality;
-use App\Events\Enums\EventCompletionStatus;
+use App\Domains\Events\Models\Event;
+use App\Domains\Events\Enums\EventStatus;
+use App\Domains\Events\Enums\EventModality;
+use App\Domains\Events\Enums\EventCompletionStatus;
 
 class EventFactory extends Factory
 {
@@ -112,35 +112,35 @@ class EventFactory extends Factory
     public function configure()
     {
         return $this->afterCreating(function (Event $event) {
-            // Create categories based on race type
+            // Create distances based on race type
             $raceType = $event->race_type;
-            $categories = [];
+            $distances = [];
 
             switch ($raceType) {
                 case '5K':
-                    $categories = [['name' => 'General', 'distance' => 5.0]];
+                    $distances = [['name' => 'General', 'distance' => 5.0]];
                     break;
                 case '10K':
-                    $categories = [['name' => 'General', 'distance' => 10.0]];
+                    $distances = [['name' => 'General', 'distance' => 10.0]];
                     break;
                 case '21K':
-                    $categories = [['name' => 'General', 'distance' => 21.1]];
+                    $distances = [['name' => 'General', 'distance' => 21.1]];
                     break;
                 case 'Maratón':
-                    $categories = [['name' => 'General', 'distance' => 42.2]];
+                    $distances = [['name' => 'General', 'distance' => 42.2]];
                     break;
                 case 'Ultra Trail':
-                    $categories = [
+                    $distances = [
                         ['name' => '15K Trail', 'distance' => 15.0],
                         ['name' => '25K Trail', 'distance' => 25.0],
                     ];
                     break;
                 default:
-                    $categories = [['name' => 'General', 'distance' => 10.0]];
+                    $distances = [['name' => 'General', 'distance' => 10.0]];
             }
 
-            foreach ($categories as $category) {
-                $event->eventCategories()->create([
+            foreach ($distances as $category) {
+                $event->eventDistances()->create([
                     'name' => $category['name'],
                     'distance' => $category['distance'],
                     'description' => "Categoría {$category['name']}",

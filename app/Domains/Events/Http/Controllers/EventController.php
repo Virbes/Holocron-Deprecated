@@ -26,20 +26,6 @@ class EventController extends Controller
 {
     public function __construct(private EventService $eventService) {}
 
-    public function events(Request $request): Response
-    {
-        $events = Event::with(['eventType', 'eventCategories', 'sponsors', 'routes', 'files'])
-            ->when($request->search, function ($query, $search) {
-                $query->where('name', 'like', "%{$search}%");
-            })
-            ->paginate(15);
-
-        return Inertia::render('admin/events/events-table/Events', [
-            'events' => $events,
-            'filters' => $request->only(['search']),
-        ]);
-    }
-
     public function create(): Response
     {
         return Inertia::render('admin/events/create/CreateEvent', [

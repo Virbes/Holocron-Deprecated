@@ -9,11 +9,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Traits\Auditable;
 use App\Traits\Scopes\ActiveScope;
 
-class EventCategory extends Model
+class EventDistance extends Model
 {
     use HasFactory, SoftDeletes, Auditable, ActiveScope;
 
-    protected $table = 'events__categories';
+    protected $table = 'events__distances';
 
     protected $guarded = [];
 

@@ -2,15 +2,15 @@
 
 namespace Database\Factories;
 
-use App\Models\EventResult;
-use App\Models\EventParticipant;
-use App\Models\Event;
-use App\Models\EventCategory;
+use App\Domains\Events\Models\EventResult;
+use App\Domains\Events\Models\EventParticipant;
+use App\Domains\Events\Models\Event;
+use App\Domains\Events\Models\EventDistance;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Carbon\Carbon;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EventResult>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Domains\Events\Models\EventResult>
  */
 class EventResultFactory extends Factory
 {
@@ -30,7 +30,7 @@ class EventResultFactory extends Factory
         return [
             'event_id' => Event::factory(),
             'participant_id' => EventParticipant::factory(),
-            'category_id' => EventCategory::factory(),
+            'category_id' => EventDistance::factory(),
             'finish_time' => $finishTime,
             'net_time' => $netTime,
             'gun_time' => $gunTime,
@@ -116,7 +116,7 @@ class EventResultFactory extends Factory
     /**
      * Generate results for a specific category.
      */
-    public function forCategory(EventCategory $category): static
+    public function forCategory(EventDistance $category): static
     {
         return $this->state(fn (array $attributes) => [
             'category_id' => $category->id,

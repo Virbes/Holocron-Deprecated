@@ -1,6 +1,7 @@
 import { router } from '@inertiajs/react';
 import { useCallback, useEffect, useState } from 'react';
-import { PublicLayout } from '@/layouts/public/PublicLayout';
+import PublicLayout from '@/layouts/public/PublicLayout';
+import ParticipantLayout from '@/layouts/participant/ParticipantLayout';
 
 import {
     Star,
@@ -15,9 +16,10 @@ import type { Event, Paginated } from '@/types';
 
 interface Props {
     events: Paginated<Event>;
+    layout: 'public' | 'participant';
 }
 
-export default function Events({ events }: Props) {
+export default function Events({ events, layout }: Props) {
     const [search, setSearch] = useState<string | null>(null);
 
     const handleSearch = useCallback(() => {
@@ -38,8 +40,10 @@ export default function Events({ events }: Props) {
         return () => clearTimeout(timeoutId);
     }, [search, handleSearch]);
 
+    const Layout = layout === 'public' ? PublicLayout : ParticipantLayout;
+
     return (
-        <PublicLayout>
+        <Layout>
             <div className="container mx-auto min-h-screen">
                 <section className="flex flex-col overflow-auto">
                     <div className="p-6 md:p-8">
@@ -77,13 +81,13 @@ export default function Events({ events }: Props) {
                         ) : (
                             <>
                                 {/* <EventsTable events={events} selectedEvent={selectedEvent} onSelectEvent={handleSelectEvent} /> */}
-                                <EventsGrid events={events} />
+                                <EventsGrid events={events} layout={layout} />
                             </>
                         )}
                     </div>
                 </section>
             </div>
-        </PublicLayout>
+        </Layout>
     );
 }
 

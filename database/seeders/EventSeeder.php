@@ -4,11 +4,11 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
-use App\Events\Models\Event;
-use App\Events\Models\EventType;
-use App\Events\Models\EventCategory;
+use App\Domains\Events\Models\Event;
+use App\Domains\Events\Models\EventType;
+use App\Domains\Events\Models\EventDistance;
 
-use App\Events\Enums\EventStatus;
+use App\Domains\Events\Enums\EventStatus;
 
 class EventSeeder extends Seeder
 {
@@ -86,7 +86,7 @@ class EventSeeder extends Seeder
         ];
 
         foreach ($categories as $categoryData) {
-            EventCategory::create([
+            EventDistance::create([
                 'event_id' => $event->id,
                 'name' => $categoryData['name'],
                 'description' => $categoryData['description'],
@@ -146,7 +146,7 @@ class EventSeeder extends Seeder
         ];
 
         foreach ($trailCategories as $categoryData) {
-            EventCategory::create([
+            EventDistance::create([
                 'event_id' => $trailEvent->id,
                 'name' => $categoryData['name'],
                 'description' => $categoryData['description'],

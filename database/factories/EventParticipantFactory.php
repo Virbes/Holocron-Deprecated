@@ -2,15 +2,15 @@
 
 namespace Database\Factories;
 
-use App\Models\EventParticipant;
 use App\Models\User;
-use App\Models\Event;
-use App\Models\EventCategory;
-use App\Enums\EventRegistrationStatus;
+use App\Domains\Events\Models\EventParticipant;
+use App\Domains\Events\Models\Event;
+use App\Domains\Events\Models\EventDistance;
+use App\Domains\Events\Enums\EventRegistrationStatus;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\EventParticipant>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Domains\Events\Models\EventParticipant>
  */
 class EventParticipantFactory extends Factory
 {
@@ -26,7 +26,7 @@ class EventParticipantFactory extends Factory
         return [
             'user_id' => User::factory(),
             'event_id' => Event::factory(),
-            'category_id' => EventCategory::factory(),
+            'category_id' => EventDistance::factory(),
             'registration_date' => $this->faker->dateTimeBetween('-6 months', 'now'),
             'registration_status' => EventRegistrationStatus::CONFIRMED,
             'payment_required' => $this->faker->boolean(70), // 70% chance of payment required

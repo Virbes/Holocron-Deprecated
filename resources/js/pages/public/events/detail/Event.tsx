@@ -1,7 +1,8 @@
 import { es } from 'date-fns/locale';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, FilePlus, UserRound, Venus } from 'lucide-react';
 import { Head, router, usePage } from '@inertiajs/react';
-import { PublicLayout } from '@/layouts/public/PublicLayout';
+import PublicLayout from '@/layouts/public/PublicLayout';
+import ParticipantLayout from '@/layouts/participant/ParticipantLayout';
 import { format, differenceInDays } from 'date-fns';
 import { jFormatDate } from '@/utils';
 import {
@@ -39,6 +40,7 @@ import type { Event, SharedData } from '@/types';
 
 interface Props {
     event: Event;
+    layout: 'public' | 'participant';
 }
 
 // Mock data para campos que no existen en la BD
@@ -244,7 +246,7 @@ const mockEventData = {
     ]
 };
 
-export default function Event({ event }: Props) {
+export default function Event({ event, layout }: Props) {
 
     const { user } = usePage<SharedData>().props.auth;
 
@@ -272,8 +274,10 @@ export default function Event({ event }: Props) {
     const daysUntilEvent = differenceInDays(new Date(fullEvent.start_date), new Date());
     const mainCategory = fullEvent.event_categories?.[0];
 
+    const Layout = layout === 'public' ? PublicLayout : ParticipantLayout;
+
     return (
-        <PublicLayout>
+        <Layout>
             <Head title={fullEvent.name} />
             <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
                 {/* Hero Section — Estructura: fondo + columna izquierda (badge) + área principal (texto, grid 8 cajas, botones) */}
@@ -295,18 +299,6 @@ export default function Event({ event }: Props) {
                         {/* Columna izquierda: badge + imagen convocatoria (proporción tipo carta, tamaño fijo) */}
                         <div className="hidden lg:flex flex-col w-40 xl:w-140 flex-shrink-0 pt-5 gap-3">
                             <div className="flex items-center justify-between">
-                                <div>
-                                    {/* Botón Volver */}
-                                    <Button
-                                        variant="outline"
-                                        className="bg-transparent backdrop-blur-sm text-gray-50 hover:text-gray-100 hover:bg-white/10 hover:shadow-lg font-semibold px-6 py-3 cursor-pointer shadow-lg transition-all duration-200 border-white/30"
-                                        onClick={() => router.visit('/events')}
-                                    >
-                                        <ArrowLeft className="w-5 h-5 mr-2" />
-                                        Volver
-                                    </Button>
-                                </div>
-
                                 <Badge variant="secondary" className="w-fit bg-white/20 text-white border-white/30 text-sm">
                                     {fullEvent.event_type?.name}
                                 </Badge>
@@ -327,22 +319,31 @@ export default function Event({ event }: Props) {
                             </a>
 
                             {/* Botones de acción al fondo del hero */}
-                            <div className="flex justify-center flex-wrap gap-3 mt-auto">
-                                <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-200 font-semibold px-6 py-3 cursor-pointer">
-                                    <Heart className="w-5 h-5 mr-2" />
+                            <div className="flex justify-center gap-3 mt-auto">
+                                <Button
+                                    className="bg-white text-blue-600 hover:bg-gray-200 font-semibold px-6 py-3 cursor-pointer"
+                                >
+                                    <Heart className="w-5 h-5 mr-1" />
                                     Me Interesa
                                 </Button>
                                 <Button
-                                    size="lg"
                                     className="border-white bg-green-700 hover:bg-green-600 text-white px-6 py-3 cursor-pointer"
                                     onClick={() => window.open(route('event.call-for-participation', fullEvent.slug), '_blank')}
                                 >
-                                    <FileText className="w-5 h-5 mr-2" />
+                                    <FileText className="w-5 h-5 mr-1" />
                                     Convocatoria
                                 </Button>
-                                <Button size="lg" className="border-white bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 cursor-pointer">
-                                    <Share2 className="w-5 h-5 mr-2" />
+                                <Button
+                                    className="border-white bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 cursor-pointer"
+                                >
+                                    <Share2 className="w-5 h-5 mr-1" />
                                     Compartir
+                                </Button>
+                                <Button
+                                    className="border-white bg-violet-600 hover:bg-violet-700 text-white px-6 py-3 cursor-pointer"
+                                >
+                                    <FileText className="w-5 h-5 mr-1" />
+                                    Responsiva
                                 </Button>
                             </div>
                         </div>
@@ -392,6 +393,14 @@ export default function Event({ event }: Props) {
                                         <CardTitle className="text-base mb-1">Participantes</CardTitle>
                                         <p className="text-gray-600 text-sm">Máx. {fullEvent.max_participants}</p>
                                         <p className="text-xs text-gray-500">cupos limitados</p>
+
+
+
+                                        a
+
+
+                                        <UserRound className="w-6 h-6 text-blue-600 mx-auto mb-2" />
+                                        <Venus className="w-6 h-6 text-purple-600 mx-auto mb-2" />
                                     </CardContent>
                                 </Card>
                                 <Card className="text-center border-0 shadow-lg bg-white/90 backdrop-blur-sm">
@@ -752,6 +761,6 @@ export default function Event({ event }: Props) {
                     </div>
                 </div>
             </div>
-        </PublicLayout>
+        </Layout>
     );
 }
