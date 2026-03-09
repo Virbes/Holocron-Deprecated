@@ -3,6 +3,7 @@ import { CheckCircle } from 'lucide-react';
 import { Head, router, usePage } from '@inertiajs/react';
 import { PublicLayout } from '@/layouts/public/PublicLayout';
 import { format, differenceInDays } from 'date-fns';
+import { jFormatDate } from '@/utils';
 import {
     Calendar,
     MapPin,
@@ -555,11 +556,11 @@ export default function Event({ event }: Props) {
                                                 <div className="flex justify-between">
                                                     <span>Fecha límite:</span>
                                                     <span className="font-semibold">
-                                                        {format(new Date(fullEvent.registration_deadline || ''), 'dd/MM/yyyy')}
+                                                        {jFormatDate(fullEvent.registration_deadline)}
                                                     </span>
                                                 </div>
                                                 <div className="flex justify-between">
-                                                    <span>cupos disponibles:</span>
+                                                    <span>Cupos disponibles:</span>
                                                     <span className="font-semibold">
                                                         {Math.floor((fullEvent.max_participants || 0) * 0.3)}
                                                     </span>

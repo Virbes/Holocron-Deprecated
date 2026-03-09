@@ -1,5 +1,6 @@
 export interface Paginated<T> {
     data: T[];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     links: any[];
     current_page: number;
     last_page: number;

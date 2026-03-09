@@ -9,7 +9,7 @@ interface Props {
     isHeaderStatic?: boolean
 }
 
-export const AdminLayout = ({ children, isHeaderStatic = true }: Props) => {
+export default ({ children, isHeaderStatic = true }: Props) => {
     return (
         <div className="flex flex-col min-h-screen">
             <div className={cn(isHeaderStatic && "fixed top-0 left-0 right-0 z-50")}>

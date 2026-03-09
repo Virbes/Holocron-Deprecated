@@ -185,11 +185,11 @@ export const Paginator = ({ dataset, textPrevious, textNext }: PaginatorProps) =
                         }
                         variant="outline"
                         size="sm"
-                        className={cn("flex items-center justify-center",
+                        className={cn("flex items-center justify-center rounded-full",
                             textPrevious ? 'gap-1 !pr-3' : "w-8 h-8",
                             dataset.current_page === 1 ?
-                                "text-gray-400 bg-gray-100 rounded-lg cursor-not-allowed" :
-                                "text-[#38425F] bg-white rounded-lg shadow-md cursor-pointer"
+                                "text-gray-400 bg-gray-100 cursor-not-allowed" :
+                                "text-[#38425F] bg-white shadow-md cursor-pointer"
                         )}
                     >
                         <ChevronLeftIcon size={20} /> {textPrevious && textPrevious}
@@ -212,11 +212,11 @@ export const Paginator = ({ dataset, textPrevious, textNext }: PaginatorProps) =
                                 { preserveState: true, replace: true }
                             )
                         }
-                        className={cn("flex items-center justify-center",
+                        className={cn("flex items-center justify-center rounded-full",
                             textNext ? 'gap-1 !pl-3' : "w-8 h-8",
                             dataset.current_page === dataset.last_page ?
-                                "text-gray-400 bg-gray-100 rounded-lg cursor-not-allowed" :
-                                "text-[#38425F] bg-white rounded-lg shadow-md cursor-pointer"
+                                "text-gray-400 bg-gray-100 cursor-not-allowed" :
+                                "text-[#38425F] bg-white shadow-md cursor-pointer"
                         )}
                     >
                         {textNext && textNext} <ChevronRightIcon size={20} />
@@ -270,10 +270,10 @@ const renderPaginationLinks = (dataset: Paginated<unknown>, goToPage: (page: num
                 size="sm"
                 disabled={page === currentPage}
                 onClick={() => goToPage(page as number)}
-                className={cn("font-medium text-sm w-8 h-8",
+                className={cn("font-medium text-sm w-8 h-8 rounded-full",
                     page === currentPage
-                        ? "text-white bg-gray-900 rounded-lg border-blue-200 flex items-center justify-center shadow-md"
-                        : "text-[#38425F] bg-white rounded-lg flex items-center justify-center shadow-md cursor-pointer"
+                        ? "text-white bg-gray-900 border-blue-200 flex items-center justify-center shadow-md"
+                        : "text-[#38425F] bg-white flex items-center justify-center shadow-md cursor-pointer"
                 )}
             >
                 {page}

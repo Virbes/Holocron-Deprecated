@@ -46,6 +46,7 @@ class EventFactory extends Factory
             'location' => $this->faker->city,
             'country' => 'México',
             'state' => $this->faker->state,
+            'place' => $this->faker->randomElement(['Comitan', 'Margaritas', 'Las Rosas', 'Trinitaria', 'Tzimol', 'Simojovel']),
             'start_date' => $startDate,
             'end_date' => $endDate,
             'max_participants' => $this->faker->numberBetween(50, 500),
