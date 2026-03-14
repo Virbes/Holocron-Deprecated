@@ -43,7 +43,7 @@ export interface Event extends BaseEntity {
 
     extra_data: Record<string, unknown>;
 
-    event_categories: EventCategory[];
+    event_distances: EventDistance[];
     sponsors: EventSponsor[];
     routes: EventRoute[];
     files: EventFile[];
@@ -78,7 +78,7 @@ export interface Testimonial {
     date: string;
 }
 
-export interface EventCategory extends BaseEntity {
+export interface EventDistance extends BaseEntity {
     id: number;
 
     event: Event;
@@ -168,13 +168,14 @@ export interface EventRoute extends BaseEntity {
     latitude: number | null;
     longitude: number | null;
     distance: number | null;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     gps_coordinates: any | null;
 }
 
 export interface EventPrize extends BaseEntity {
     id: number;
     event_id: number;
-    category_id: number | null;
+    distance_id: number | null;
     position: string;
     prize_description: string;
     monetary_value: number | null;
@@ -197,11 +198,11 @@ export interface EventFile extends BaseEntity {
 
 export interface Participant extends User, BaseEntity {
     event_id: number;
-    category_id: number;
+    distance_id: number;
     registration_date: string;
     registration_status: string;
     payment_required: boolean;
     extra_data: Record<string, unknown>;
     event: Event;
-    category: EventCategory;
+    distance: EventDistance;
 }

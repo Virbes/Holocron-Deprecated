@@ -236,7 +236,7 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
         }
     };
 
-    const hasExistingCategories = event?.event_categories && event.event_categories.length > 0;
+    const hasExistingCategories = event?.event_distances && event.event_distances.length > 0;
 
     return (
         <Card className="w-full">
@@ -255,25 +255,25 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
                     <div className="mb-6">
                         <h4 className="font-medium mb-4">Categorías Actuales</h4>
                         <div className="space-y-3">
-                            {event.event_categories.map((category) => (
-                                <div key={category.id} className="border rounded-lg p-4 bg-gray-50">
+                            {event.event_distances.map((distance) => (
+                                <div key={distance.id} className="border rounded-lg p-4 bg-gray-50">
                                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
                                         <div>
                                             <div className="flex items-center gap-2">
-                                                <span className="text-lg">{getCategoryIcon(category.category || '')}</span>
+                                                <span className="text-lg">{getCategoryIcon(distance.category || '')}</span>
                                                 <div>
-                                                    <h5 className="font-medium">{category.name}</h5>
-                                                    <p className="text-sm text-gray-600">{category.category}</p>
+                                                    <h5 className="font-medium">{distance.name}</h5>
+                                                    <p className="text-sm text-gray-600">{distance.category}</p>
                                                 </div>
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-2">
-                                            <span className="text-lg">{getBranchIcon(category.branch || '')}</span>
-                                            <span className="text-sm">{category.branch}</span>
+                                            <span className="text-lg">{getBranchIcon(distance.branch || '')}</span>
+                                            <span className="text-sm">{distance.branch}</span>
                                         </div>
                                         <div className="text-center">
                                             <span className="font-semibold text-blue-600">
-                                                {category.distance} km
+                                                {distance.distance} km
                                             </span>
                                         </div>
                                         <div className="text-right space-x-3">
@@ -282,7 +282,7 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
                                                 variant="destructive"
                                                 size="sm"
                                                 className="cursor-pointer"
-                                                onClick={() => handleSubmitDeleteCategory(category.id)}
+                                                onClick={() => handleSubmitDeleteCategory(distance.id)}
                                                 disabled={editingCategory !== null}
                                             >
                                                 <Trash2 className="w-4 h-4" />
@@ -293,15 +293,15 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
                                                 variant="outline"
                                                 size="sm"
                                                 className="cursor-pointer"
-                                                onClick={() => startEditing(category)}
+                                                onClick={() => startEditing(distance)}
                                                 disabled={editingCategory !== null}
                                             >
                                                 <Edit className="w-4 h-4" />
                                             </Button>
                                         </div>
                                     </div>
-                                    {category.description && (
-                                        <p className="text-sm text-gray-600 mt-2">{category.description}</p>
+                                    {distance.description && (
+                                        <p className="text-sm text-gray-600 mt-2">{distance.description}</p>
                                     )}
                                 </div>
                             ))}
@@ -314,7 +314,7 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
                     <div className="mb-6">
                         <div className="border-2 border-blue-300 rounded-lg p-4 bg-blue-50">
                             <div className="flex items-center justify-between mb-4">
-                                <h4 className="font-medium text-blue-900">Editando Categoría</h4>
+                                <h4 className="font-medium text-blue-900">Editando Distancia</h4>
                                 <Button
                                     type="button"
                                     onClick={cancelEditing}
@@ -445,7 +445,7 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
                                 <div className="flex justify-end">
                                     <Submit type="submit" processing={processing} disabled={processing}>
                                         <Save className="w-4 h-4" />
-                                        Actualizar Categoría
+                                        Actualizar Distancia
                                     </Submit>
                                 </div>
                             </form>
@@ -464,7 +464,7 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
                             disabled={!event}
                         >
                             <Plus className="w-4 h-4 mr-2" />
-                            Agregar Nueva Categoría
+                            Agregar Nueva Distancia
                         </Button>
                     </div>
                 )}
@@ -473,7 +473,7 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
                 {showNewCategoryForm && !editingCategory && (
                     <div className="mb-6">
                         <div className="flex items-center justify-between mb-4">
-                            <h4 className="font-medium">Agregar Nueva Categoría</h4>
+                            <h4 className="font-medium">Agregar Nueva Distancia</h4>
                             <Button
                                 type="button"
                                 onClick={cancelNewCategory}
@@ -491,7 +491,7 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
                                 {newCategories.map((category, index) => (
                                     <div key={index} className="border rounded-lg p-4">
                                         <div className="flex items-center justify-between mb-4">
-                                            <h5 className="font-medium">Categoría {index + 1}</h5>
+                                            <h5 className="font-medium">Distancia {index + 1}</h5>
                                             {newCategories.length > 1 && (
                                                 <Button
                                                     type="button"
@@ -509,7 +509,7 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
                                             {/* Nombre personalizado */}
                                             <div className="grid space-y-2">
                                                 <Label htmlFor={`category-name-${index}`}>
-                                                    Nombre de la Categoría *
+                                                    Nombre de la Distancia *
                                                 </Label>
                                                 <Input
                                                     id={`category-name-${index}`}
@@ -523,11 +523,11 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
                                             {/* Categoría predefinida */}
                                             <div className="grid space-y-2">
                                                 <Label htmlFor={`category-type-${index}`}>
-                                                    Categoría *
+                                                    Distancia *
                                                 </Label>
                                                 <Select
-                                                    value={category.category}
-                                                    onValueChange={(value) => updateCategory(index, 'category', value)}
+                                                    value={distance.category}
+                                                    onValueChange={(value) => updateDistance(index, 'category', value)}
                                                 >
                                                     <SelectTrigger>
                                                         <SelectValue placeholder="Seleccionar categoría" />

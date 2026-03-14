@@ -1,6 +1,6 @@
 import { Head, useForm } from '@inertiajs/react';
 import { useState, useEffect } from 'react';
-import { PublicLayout } from '@/layouts/public/PublicLayout';
+import PublicLayout from '@/layouts/public/PublicLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -25,13 +25,13 @@ interface Props {
 }
 
 export default function Register({ event, user, flash }: Props) {
-    const [selectedCategory, setSelectedCategory] = useState<string>('');
+    const [selectedDistance, setSelectedDistance] = useState<string>('');
     const [acceptTerms, setAcceptTerms] = useState(false);
     const [acceptWaiver, setAcceptWaiver] = useState(false);
     const { success, error } = useToast();
 
     const { data, setData, post, processing, errors } = useForm({
-        category_id: '',
+        distance_id: '',
         emergency_contact: '',
         emergency_phone: '',
         medical_conditions: '',
@@ -68,8 +68,8 @@ export default function Register({ event, user, flash }: Props) {
             return;
         }
 
-        if (!selectedCategory) {
-            error('Categoría requerida', 'Debes seleccionar una categoría para participar');
+        if (!selectedDistance) {
+            error('Distancia requerida', 'Debes seleccionar una distancia para participar');
             return;
         }
 
@@ -156,54 +156,54 @@ export default function Register({ event, user, flash }: Props) {
 
                                         <Separator />
 
-                                        {/* Selección de categoría */}
+                                        {/* Selección de distancia */}
                                         <div className="space-y-4">
                                             <h3 className="text-xl font-semibold text-gray-800 flex items-center gap-2">
                                                 <Trophy className="w-5 h-5 text-yellow-600" />
-                                                Selecciona tu Categoría
+                                                Selecciona tu Distancia
                                             </h3>
                                             
                                             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                                                {event.event_categories?.map((category) => (
+                                                {event.event_distances?.map((distance) => (
                                                     <div
-                                                        key={category.id}
+                                                        key={distance.id}
                                                         className={`relative cursor-pointer transition-all duration-200 ${
-                                                            selectedCategory === category.id.toString()
+                                                            selectedDistance === distance.id.toString()
                                                                 ? 'ring-2 ring-blue-500 ring-offset-2'
                                                                 : 'hover:shadow-md'
                                                         }`}
                                                     >
                                                         <input
                                                             type="radio"
-                                                            id={`category_${category.id}`}
-                                                            name="category_id"
-                                                            value={category.id}
+                                                            id={`distance_${distance.id}`}
+                                                            name="distance_id"
+                                                            value={distance.id}
                                                             className="sr-only"
                                                             onChange={(e) => {
-                                                                setSelectedCategory(e.target.value);
-                                                                setData('category_id', e.target.value);
+                                                                setSelectedDistance(e.target.value);
+                                                                setData('distance_id', e.target.value);
                                                             }}
                                                         />
                                                         <label
-                                                            htmlFor={`category_${category.id}`}
+                                                            htmlFor={`distance_${distance.id}`}
                                                             className={`block p-4 rounded-lg border-2 cursor-pointer transition-all ${
-                                                                selectedCategory === category.id.toString()
+                                                                selectedDistance === distance.id.toString()
                                                                     ? 'border-blue-500 bg-blue-50'
                                                                     : 'border-gray-200 hover:border-gray-300'
                                                             }`}
                                                         >
                                                             <div className="text-center">
                                                                 <div className="text-2xl font-bold text-gray-800 mb-2">
-                                                                    {category.distance ? `${category.distance} km` : category.name}
+                                                                    {distance.distance ? `${distance.distance} km` : distance.name}
                                                                 </div>
-                                                                {category.description && (
+                                                                {distance.description && (
                                                                     <p className="text-sm text-gray-600">
-                                                                        {category.description}
+                                                                        {distance.description}
                                                                     </p>
                                                                 )}
-                                                                {category.age_group && (
+                                                                {distance.age_group && (
                                                                     <Badge variant="secondary" className="mt-2">
-                                                                        {category.age_group}
+                                                                        {distance.age_group}
                                                                     </Badge>
                                                                 )}
                                                             </div>
@@ -211,10 +211,10 @@ export default function Register({ event, user, flash }: Props) {
                                                     </div>
                                                 ))}
                                             </div>
-                                            {errors.category_id && (
+                                            {errors.distance_id && (
                                                 <div className="flex items-center gap-2 text-red-500 text-sm">
                                                     <AlertCircle className="w-4 h-4" />
-                                                    {errors.category_id}
+                                                    {errors.distance_id}
                                                 </div>
                                             )}
                                         </div>
@@ -347,7 +347,7 @@ export default function Register({ event, user, flash }: Props) {
                                         <div className="pt-4">
                                             <Button
                                                 type="submit"
-                                                disabled={processing || !acceptTerms || !acceptWaiver || !selectedCategory}
+                                                disabled={processing || !acceptTerms || !acceptWaiver || !selectedDistance}
                                                 className="w-full h-12 text-lg font-semibold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
                                             >
                                                 {processing ? 'Procesando...' : '¡Registrarme en la Carrera!'}
@@ -397,12 +397,12 @@ export default function Register({ event, user, flash }: Props) {
                                         </div>
                                     )}
                                     
-                                    {event.event_categories && (
+                                    {event.event_distances && (
                                         <div className="flex items-center gap-3 text-gray-700">
                                             <Trophy className="w-5 h-5 text-yellow-600" />
                                             <div>
-                                                <p className="font-medium">Categorías</p>
-                                                <p className="text-sm">{event.event_categories.length} disponibles</p>
+                                                <p className="font-medium">Distancias</p>
+                                                <p className="text-sm">{event.event_distances.length} disponibles</p>
                                             </div>
                                         </div>
                                     )}

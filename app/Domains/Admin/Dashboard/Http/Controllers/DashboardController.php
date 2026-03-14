@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 
 use App\Models\User;
-use App\Domains\Events\Models\Event;
+use App\Models\Event;
 use App\Http\Controllers\Controller;
 
 class DashboardController extends Controller
@@ -23,7 +23,7 @@ class DashboardController extends Controller
             'total_events' => Event::count(),
             'total_roles' => Role::count(),
             'recent_users' => User::latest()->take(5)->get(),
-            'recent_events' => Event::with(['eventType', 'eventCategories'])
+            'recent_events' => Event::with(['eventType', 'eventDistances'])
                 ->latest()
                 ->take(5)
                 ->get(),

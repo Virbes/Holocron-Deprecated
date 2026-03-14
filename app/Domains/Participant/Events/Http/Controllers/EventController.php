@@ -6,7 +6,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Illuminate\Http\Request;
 
-use App\Domains\Events\Models\Event;
+use App\Models\Event;
 use App\Http\Controllers\Controller;
 
 class EventController extends Controller
@@ -18,7 +18,7 @@ class EventController extends Controller
         $sortDirection = $request->input('sortDirection', 'desc');
         $perPage = $request->input('perPage', 12);
 
-        $events = Event::with(['eventType', 'eventCategories'])
+        $events = Event::with(['eventType', 'eventDistances'])
             ->active()
             ->orderBy($sortBy, $sortDirection)
             ->filter($request)
@@ -32,7 +32,7 @@ class EventController extends Controller
 
     public function event(string $slug): Response
     {
-        $event = Event::with('eventType', 'eventCategories')
+        $event = Event::with('eventType', 'eventDistances')
             ->active()
             ->where('slug', $slug)
             ->firstOrFail();
@@ -45,7 +45,7 @@ class EventController extends Controller
 
     public function callForParticipation(string $slug): Response
     {
-        $event = Event::with('eventType', 'eventCategories')
+        $event = Event::with('eventType', 'eventDistances')
             ->active()
             ->where('slug', $slug)
             ->firstOrFail();

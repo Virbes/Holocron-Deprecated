@@ -5,14 +5,14 @@ namespace App\Domains\Participant\Home\Http\Controllers;
 use Inertia\Inertia;
 use Inertia\Response;
 
-use App\Domains\Events\Models\Event;
+use App\Models\Event;
 use App\Http\Controllers\Controller;
 
 class HomeController extends Controller
 {
     public function home(): Response
     {
-        $nextEvents = Event::with(['eventType', 'eventCategories'])
+        $nextEvents = Event::with(['eventType', 'eventDistances'])
             ->active()
             ->orderBy('start_date')
             ->limit(3)

@@ -4,11 +4,11 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
-use App\Domains\Events\Models\Event;
-use App\Domains\Events\Models\EventType;
-use App\Domains\Events\Models\EventDistance;
+use App\Models\Event;
+use App\Models\EventType;
+use App\Models\EventDistance;
 
-use App\Domains\Events\Enums\EventStatus;
+use App\Enums\EventStatus;
 
 class EventSeeder extends Seeder
 {

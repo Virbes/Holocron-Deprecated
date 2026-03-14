@@ -2,25 +2,17 @@
 
 namespace Database\Factories;
 
-use App\Domains\Events\Models\EventResult;
-use App\Domains\Events\Models\EventParticipant;
-use App\Domains\Events\Models\Event;
-use App\Domains\Events\Models\EventDistance;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Carbon\Carbon;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Domains\Events\Models\EventResult>
- */
+use App\Models\Event;
+use App\Models\EventResult;
+use App\Models\EventDistance;
+use App\Models\EventParticipant;
+
 class EventResultFactory extends Factory
 {
     protected $model = EventResult::class;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         $finishTime = $this->faker->time('H:i:s');
@@ -30,7 +22,7 @@ class EventResultFactory extends Factory
         return [
             'event_id' => Event::factory(),
             'participant_id' => EventParticipant::factory(),
-            'category_id' => EventDistance::factory(),
+            'distance_id' => EventDistance::factory(),
             'finish_time' => $finishTime,
             'net_time' => $netTime,
             'gun_time' => $gunTime,
@@ -116,10 +108,10 @@ class EventResultFactory extends Factory
     /**
      * Generate results for a specific category.
      */
-    public function forCategory(EventDistance $category): static
+    public function forDistance(EventDistance $distance): static
     {
         return $this->state(fn (array $attributes) => [
-            'category_id' => $category->id,
+            'distance_id' => $distance->id,
         ]);
     }
 
@@ -140,7 +132,7 @@ class EventResultFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'participant_id' => $participant->id,
-            'category_id' => $participant->category_id,
+            'distance_id' => $participant->distance_id,
         ]);
     }
 }

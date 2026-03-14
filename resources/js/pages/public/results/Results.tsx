@@ -1,5 +1,6 @@
 import { Link, Head } from '@inertiajs/react';
-import { PublicLayout } from '@/layouts/public/PublicLayout';
+import PublicLayout from '@/layouts/public/PublicLayout';
+import ParticipantLayout from '@/layouts/participant/ParticipantLayout';
 import { Calendar, MapPin, Trophy, Clock, Users } from 'lucide-react';
 
 interface Event {
@@ -22,9 +23,12 @@ interface Event {
 
 interface Props {
     events: Event[];
+    layout: 'public' | 'participant';
 }
 
-export default function Results({ events }: Props) {
+export default function Results({ events, layout }: Props) {
+    const Layout = layout === 'public' ? PublicLayout : ParticipantLayout;
+
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
         return date.toLocaleDateString('es-ES', {
@@ -53,7 +57,7 @@ export default function Results({ events }: Props) {
     };
 
     return (
-        <PublicLayout>
+        <Layout>
             <Head title="Resultados de Carreras" />
             
             {/* Hero Section */}
@@ -257,6 +261,6 @@ export default function Results({ events }: Props) {
                     }
                 }
             `}</style>
-        </PublicLayout>
+        </Layout>
     )
 }

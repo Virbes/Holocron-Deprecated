@@ -7,8 +7,8 @@ use Inertia\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-use App\Domains\Events\Models\Event;
-use App\Domains\Events\Models\EventParticipant;
+use App\Models\Event;
+use App\Models\EventParticipant;
 
 use App\Http\Controllers\Controller;
 
@@ -22,7 +22,7 @@ class DashboardController extends Controller
         $user = Auth::user();
         
         $stats = [
-            'my_registrations' => $user->eventParticipations()->count(),
+            'my_registrations' => $user->eventParticipations()?->count() ?? 0,
             'upcoming_events' => $user->eventParticipations()
                 ->whereHas('event', function ($query) {
                     $query->where('start_date', '>', now());
@@ -36,7 +36,7 @@ class DashboardController extends Controller
         ];
 
         $recentRegistrations = $user->eventParticipations()
-            ->with(['event.eventType', 'event.eventCategories', 'category'])
+            ->with(['event.eventType', 'event.eventDistances', 'distance'])
             ->latest()
             ->take(5)
             ->get();
@@ -58,7 +58,7 @@ class DashboardController extends Controller
         // Get events the user is not registered for
         $registeredEventIds = $user->eventParticipations()->pluck('event_id');
         
-        $events = Event::with(['eventType', 'eventCategories'])
+        $events = Event::with(['eventType', 'eventDistances'])
             ->active()
             ->whereNotIn('id', $registeredEventIds)
             ->when($request->search, function ($query, $search) {
@@ -80,7 +80,7 @@ class DashboardController extends Controller
         $user = Auth::user();
         
         $registrations = $user->eventParticipations()
-            ->with(['event.eventType', 'event.eventCategories', 'category'])
+            ->with(['event.eventType', 'event.eventDistances', 'distance'])
             ->when($request->status, function ($query, $status) {
                 $query->where('registration_status', $status);
             })

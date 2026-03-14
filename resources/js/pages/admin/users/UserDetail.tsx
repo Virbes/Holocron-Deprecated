@@ -259,7 +259,7 @@ export default function UserDetail({ user, userStats, upcomingEvents, completedE
                                                     <div>
                                                         <div className="font-medium">{participation.event.name}</div>
                                                         <div className="text-sm text-gray-500">
-                                                            {participation.event.event_type.name} • {participation.category.name}
+                                                            {participation.event.event_type.name} • {participation.distance.name}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -268,7 +268,7 @@ export default function UserDetail({ user, userStats, upcomingEvents, completedE
                                                         {formatDate(participation.event.event_date)}
                                                     </div>
                                                     <Badge variant="outline">
-                                                        {participation.category.distance} km
+                                                        {participation.distance.distance} km
                                                     </Badge>
                                                 </div>
                                             </div>
@@ -300,7 +300,7 @@ export default function UserDetail({ user, userStats, upcomingEvents, completedE
                                                     <div>
                                                         <div className="font-medium">{participation.event.name}</div>
                                                         <div className="text-sm text-gray-500">
-                                                            {participation.event.event_type.name} • {participation.category.name}
+                                                            {participation.event.event_type.name} • {participation.distance.name}
                                                         </div>
                                                     </div>
                                                 </div>

@@ -60,7 +60,7 @@ const mockProfileData = {
             position: 23,
             totalParticipants: 15000,
             category: 'M30-34',
-            categoryPosition: 3,
+            distancePosition: 3,
             medal: 'silver',
             highlights: ['Pódium categoría', 'Mejor tiempo del año']
         },
@@ -73,7 +73,7 @@ const mockProfileData = {
             position: 12,
             totalParticipants: 8000,
             category: 'M30-34',
-            categoryPosition: 2,
+            distancePosition: 2,
             medal: 'bronze',
             highlights: ['Segundo lugar categoría', 'Mejor tiempo personal']
         }
@@ -312,7 +312,7 @@ export default function MyProfile() {
                                                 {race.medal === 'bronze' && '🥉'}
                                             </div>
                                             <div className="text-sm text-slate-600 bg-white/60 px-3 py-1 rounded-full">
-                                                {race.categoryPosition}º en {race.category}
+                                                {race.distancePosition}º en {race.distance}
                                             </div>
                                         </div>
                                     </div>

@@ -4,10 +4,10 @@ namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-use App\Domains\Events\Models\Event;
-use App\Domains\Events\Enums\EventStatus;
-use App\Domains\Events\Enums\EventModality;
-use App\Domains\Events\Enums\EventCompletionStatus;
+use App\Models\Event;
+use App\Enums\EventStatus;
+use App\Enums\EventModality;
+use App\Enums\EventCompletionStatus;
 
 class EventFactory extends Factory
 {

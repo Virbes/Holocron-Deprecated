@@ -266,7 +266,7 @@ export default function Result({ event, resultsByCategory, overallResults }: Pro
                                                         {result.participant.user.fullname}
                                                     </h3>
                                                     <p className="text-sm opacity-80">
-                                                        {result.category.name}
+                                                        {result.distance.name}
                                                     </p>
                                                 </div>
                                             </div>
@@ -378,7 +378,7 @@ export default function Result({ event, resultsByCategory, overallResults }: Pro
                             {Object.entries(resultsByCategory).map(([categoryId, results]) => (
                                 <div key={categoryId} className="bg-white rounded-2xl shadow-lg p-8">
                                     <h3 className="text-xl font-semibold text-gray-900 mb-6">
-                                        {results[0]?.category.name}
+                                        {results[0]?.distance.name}
                                     </h3>
 
                                     <div className="overflow-x-auto">

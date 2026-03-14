@@ -9,9 +9,6 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Mail;
 use Spatie\Permission\Traits\HasRoles;
 
-use App\Domains\Events\Models\Event;
-use App\Domains\Events\Models\EventParticipant;
-
 use Database\Factories\UserFactory;
 use App\Mail\VerifyEmail;
 
@@ -66,13 +63,9 @@ class User extends Authenticatable
         return "{$this->firstname} {$this->lastname}";
     }
 
-    public function getPhotoUrlAttribute(): string|null
+    public function getPhotoUrlAttribute(): ?string
     {
-        if (str_starts_with($this->photo, 'http')) {
-            return $this->photo;
-        }
-
-        return $this->photo ? asset("storage/{$this->photo}") : null;
+        return get_image_url_path($this->photo);
     }
 
     /**
@@ -121,7 +114,7 @@ class User extends Authenticatable
             'events__participants',
             'user_id',
             'event_id'
-        )->withPivot('category_id', 'registration_date', 'registration_status');
+        )->withPivot('distance_id', 'registration_date', 'registration_status');
     }
 
     /**

@@ -8,8 +8,8 @@ use Illuminate\Http\Request;
 
 use App\Models\User;
 use App\Models\UserActivity;
-use App\Domains\Events\Models\Event;
-use App\Domains\Events\Models\EventParticipant;
+use App\Models\Event;
+use App\Models\EventParticipant;
 
 use App\Http\Controllers\Controller;
 
@@ -22,7 +22,7 @@ class UserController extends Controller
             'lastActivity',
             'lastLogin',
             'eventParticipations.event',
-            'eventParticipations.category'
+            'eventParticipations.distance'
         ]);
 
         // Filtros de búsqueda
@@ -113,7 +113,7 @@ class UserController extends Controller
                 $query->latest()->limit(50);
             },
             'eventParticipations.event',
-            'eventParticipations.category',
+            'eventParticipations.distance',
             'eventParticipations.event.eventType'
         ]);
 

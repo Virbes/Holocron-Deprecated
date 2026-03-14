@@ -1,9 +1,14 @@
 import { Head } from '@inertiajs/react';
-import { PublicLayout } from '@/layouts/public/PublicLayout';
+import PublicLayout from '@/layouts/public/PublicLayout';
+import ParticipantLayout from '@/layouts/participant/ParticipantLayout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, MapPin, Users, Target, CheckCircle, AlertTriangle, Info } from 'lucide-react';
+
+interface Props {
+    layout: 'public' | 'participant';
+}
 
 // Simulación de contenido HTML/Markdown que vendría de la BD
 const mockHtmlContent = `
@@ -160,14 +165,16 @@ const mockHtmlContent = `
 </div>
 `;
 
-export default function CallForParticipation() {
+export default function CallForParticipation({ layout }: Props) {
     // Función para renderizar HTML de forma segura
     const createMarkup = (htmlContent: string) => {
         return { __html: htmlContent };
     };
 
+    const Layout = layout === 'public' ? PublicLayout : ParticipantLayout;
+
     return (
-        <PublicLayout>
+        <Layout>
             <Head title="Convocatoria de Participación - Trail Running 2025" />
 
             <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
@@ -276,6 +283,6 @@ export default function CallForParticipation() {
                     </div>
                 </div>
             </div>
-        </PublicLayout>
+        </Layout>
     );
 }

@@ -5,15 +5,15 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 
 use App\Models\User;
-use App\Domains\Events\Models\Event;
-use App\Domains\Events\Models\EventType;
-use App\Domains\Events\Models\EventResult;
-use App\Domains\Events\Models\EventDistance;
-use App\Domains\Events\Models\EventParticipant;
+use App\Models\Event;
+use App\Models\EventType;
+use App\Models\EventResult;
+use App\Models\EventDistance;
+use App\Models\EventParticipant;
 
-use App\Domains\Events\Enums\EventStatus;
-use App\Domains\Events\Enums\EventCompletionStatus;
-use App\Domains\Events\Enums\EventRegistrationStatus;
+use App\Enums\EventStatus;
+use App\Enums\EventCompletionStatus;
+use App\Enums\EventRegistrationStatus;
 
 class AddRaceDataSeeder extends Seeder
 {
