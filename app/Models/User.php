@@ -2,20 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Support\Str;
+use App\Mail\VerifyEmail;
+use App\Modules\Events\Models\Event;
+use App\Modules\Events\Models\EventParticipant;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Spatie\Permission\Traits\HasRoles;
-
-use Database\Factories\UserFactory;
-use App\Mail\VerifyEmail;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasRoles;
+    use HasFactory, HasRoles, Notifiable;
 
     /**
      * The attributes that should be appended to the model.
@@ -43,6 +44,7 @@ class User extends Authenticatable
     ];
 
     public const GENDER_MALE = 'male';
+
     public const GENDER_FEMALE = 'female';
 
     /**
@@ -81,6 +83,7 @@ class User extends Authenticatable
 
         $user = self::where('email', $email)->first();
         $user->update(['email_verification_token' => $token]);
+
         return $token;
     }
 
@@ -146,11 +149,18 @@ class User extends Authenticatable
      */
     public function setCurrentRole(string $roleName): bool
     {
-        if ($this->hasRole($roleName)) {
-            $this->current_role = $roleName;
-            return $this->save();
+        $switchableModes = ['superadmin', 'organizer', 'participant'];
+
+        $canSwitch = $this->hasRole($roleName)
+            || ($this->hasRole('superadmin') && in_array($roleName, $switchableModes, true));
+
+        if (! $canSwitch) {
+            return false;
         }
-        return false;
+
+        $this->current_role = $roleName;
+
+        return $this->save();
     }
 
     /**
@@ -166,7 +176,7 @@ class User extends Authenticatable
      */
     public function hasCurrentRole(): bool
     {
-        return !empty($this->current_role);
+        return ! empty($this->current_role);
     }
 
     /**
@@ -175,6 +185,7 @@ class User extends Authenticatable
     public function clearCurrentRole(): bool
     {
         $this->current_role = null;
+
         return $this->save();
     }
 
@@ -240,6 +251,7 @@ class User extends Authenticatable
     public function isActive(): bool
     {
         $lastActivity = $this->lastActivity()->first();
+
         return $lastActivity && $lastActivity->created_at->diffInDays(now()) <= 30;
     }
 

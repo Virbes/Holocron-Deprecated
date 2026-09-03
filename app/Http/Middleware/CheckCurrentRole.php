@@ -11,7 +11,7 @@ class CheckCurrentRole
 {
     /**
      * Handle an incoming request.
-     * 
+     *
      * This middleware ensures the user has selected a current role
      * and redirects to role selection if not.
      */
@@ -28,9 +28,14 @@ class CheckCurrentRole
             return redirect()->route('role.selection');
         }
 
-        // Verify the current role is still valid (user still has this role)
-        if (! $user->hasRole($user->getCurrentRole())) {
+        $currentRole = $user->getCurrentRole();
+        $isSuperadminMode = $user->hasRole('superadmin')
+            && in_array($currentRole, ['superadmin', 'organizer', 'participant'], true);
+
+        // Verify the current role is still valid
+        if (! $user->hasRole($currentRole) && ! $isSuperadminMode) {
             $user->clearCurrentRole();
+
             return redirect()->route('role.selection');
         }
 

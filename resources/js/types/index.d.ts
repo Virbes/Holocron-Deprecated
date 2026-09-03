@@ -3,7 +3,9 @@ import type { Config } from 'ziggy-js';
 import { Event } from './event';
 
 export interface Auth {
-    user: User;
+    user: User | null;
+    roles: string[];
+    currentRole: string | null;
 }
 
 export interface BaseEntity {

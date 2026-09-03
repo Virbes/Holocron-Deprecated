@@ -2,10 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
-
 use App\Models\User;
-use App\Models\Event;
+use App\Modules\Events\Models\Event;
+use Illuminate\Database\Seeder;
 
 class AddParticipantsSeeder extends Seeder
 {
@@ -21,7 +20,7 @@ class AddParticipantsSeeder extends Seeder
             $eventDistances = $event->eventDistances;
             $remainingParticipants = $maxParticipants - $participants;
 
-            $event->participants()->attach($users->random($remainingParticipants)->map(fn($user) => [
+            $event->participants()->attach($users->random($remainingParticipants)->map(fn ($user) => [
                 'user_id' => $user->id,
                 'event_id' => $event->id,
                 'distance_id' => $eventDistances->random()->id,

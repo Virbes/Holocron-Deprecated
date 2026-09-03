@@ -22,7 +22,8 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
-xyz
+/xyz
+/vzt
 holocron.zip
 /public/build.zip
 _ide_helper.php

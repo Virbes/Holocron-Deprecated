@@ -50,9 +50,11 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
-                'user' => $user
+                'user' => $user,
+                'roles' => $user?->getRoleNames() ?? [],
+                'currentRole' => $user?->getCurrentRole(),
             ],
-            'ziggy' => fn(): array => [
+            'ziggy' => fn (): array => [
                 // ...(new Ziggy)->toArray(),
                 'location' => $request->url(),
             ],

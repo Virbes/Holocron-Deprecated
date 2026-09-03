@@ -2,12 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Modules\Events\Models\Event;
+use App\Modules\Events\Models\EventDistance;
+use App\Modules\Events\Models\EventParticipant;
+use App\Modules\Events\Models\EventResult;
 use Illuminate\Database\Eloquent\Factories\Factory;
-
-use App\Models\Event;
-use App\Models\EventResult;
-use App\Models\EventDistance;
-use App\Models\EventParticipant;
 
 class EventResultFactory extends Factory
 {
@@ -18,7 +17,7 @@ class EventResultFactory extends Factory
         $finishTime = $this->faker->time('H:i:s');
         $netTime = $finishTime;
         $gunTime = $this->faker->time('H:i:s');
-        
+
         return [
             'event_id' => Event::factory(),
             'participant_id' => EventParticipant::factory(),
@@ -86,14 +85,14 @@ class EventResultFactory extends Factory
             $baseMinutesPerKm = 4.0; // Base pace for position 1
             $paceVariation = ($position - 1) * 0.1; // Slower pace for higher positions
             $pacePerKm = $baseMinutesPerKm + $paceVariation;
-            
+
             $totalMinutes = $distance * $pacePerKm;
             $hours = floor($totalMinutes / 60);
             $minutes = floor($totalMinutes % 60);
             $seconds = floor(($totalMinutes - floor($totalMinutes)) * 60);
-            
+
             $finishTime = sprintf('%02d:%02d:%02d', $hours, $minutes, $seconds);
-            
+
             return [
                 'finish_time' => $finishTime,
                 'net_time' => $finishTime,

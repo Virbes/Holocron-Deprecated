@@ -1,15 +1,14 @@
 <?php
 
+use App\Modules\Events\Enums\EventBranch;
+use App\Modules\Events\Enums\EventCategory;
+use App\Modules\Events\Enums\EventCompletionStatus;
+use App\Modules\Events\Enums\EventModality;
+use App\Modules\Events\Enums\EventRegistrationStatus;
+use App\Modules\Events\Enums\EventStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-
-use App\Enums\EventStatus;
-use App\Enums\EventBranch;
-use App\Enums\EventModality;
-use App\Enums\EventCategory;
-use App\Enums\EventCompletionStatus;
-use App\Enums\EventRegistrationStatus;
 
 return new class extends Migration
 {
@@ -124,7 +123,7 @@ return new class extends Migration
 
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->foreignId('distance_id')->nullable()->constrained('events__distances')->cascadeOnDelete();
-            
+
             $table->string('position');
             $table->string('prize_description');
             $table->decimal('monetary_value', 10, 2)->nullable();
@@ -143,7 +142,7 @@ return new class extends Migration
                 'event_image',
                 'shirt_design',
                 'medal_design',
-                'promotional_design'
+                'promotional_design',
             ]);
             $table->string('file_path');
             $table->string('original_name');

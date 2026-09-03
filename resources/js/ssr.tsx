@@ -11,7 +11,16 @@ createServer((page) =>
         page,
         render: ReactDOMServer.renderToString,
         title: (title) => title ? `${title} - ${appName}` : appName,
-        resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob('./pages/**/*.tsx')),
+        resolve: (name) => {
+            const separator = name.indexOf('/');
+            const moduleName = separator === -1 ? name : name.slice(0, separator);
+            const page = separator === -1 ? name : name.slice(separator + 1);
+
+            return resolvePageComponent(
+                `./modules/${moduleName}/pages/${page}.tsx`,
+                import.meta.glob('./modules/**/pages/**/*.tsx'),
+            );
+        },
         setup: ({ App, props }) => {
             /* eslint-disable */
             // @ts-expect-error

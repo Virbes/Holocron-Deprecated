@@ -1,8 +1,8 @@
 <?php
 
+use App\Modules\Auth\Controllers\RoleSelectionController;
+use App\Modules\Participant\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Participant\ParticipantDashboardController;
-use App\Http\Controllers\Auth\RoleSelectionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,19 +18,15 @@ Route::prefix('participant')
     ->name('participant.')
     ->middleware(['auth', 'verified', 'role.has:participant'])
     ->group(function () {
-        
+
         // Dashboard
-        Route::get('/dashboard', [ParticipantDashboardController::class, 'index'])->name('dashboard');
-        
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
         // Event Discovery and Registration
-        Route::get('/events', [ParticipantDashboardController::class, 'availableEvents'])->name('events');
-        
-        // Registration Management
-        Route::get('/my-registrations', [ParticipantDashboardController::class, 'myRegistrations'])->name('registrations');
-        
-        // Profile Management
-        Route::get('/profile', [ParticipantDashboardController::class, 'profile'])->name('profile');
-        
+        Route::get('/events', [DashboardController::class, 'availableEvents'])->name('events');
+        Route::get('/my-registrations', [DashboardController::class, 'myRegistrations'])->name('registrations');
+        Route::get('/profile', [DashboardController::class, 'profile'])->name('profile');
+
         // Role switching (for users with multiple roles)
         Route::post('/switch-role', [RoleSelectionController::class, 'switch'])->name('switch-role');
     });

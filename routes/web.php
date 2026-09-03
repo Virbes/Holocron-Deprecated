@@ -1,16 +1,12 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+$routeFiles = glob(app_path('Modules/*/Routes/*.php')) ?: [];
+sort($routeFiles);
 
-require app_path('Domains/Admin/web.php');
-require app_path('Domains/Admin/DevTools/web.php');
+foreach ($routeFiles as $routeFile) {
+    if (basename($routeFile) === 'settings.php') {
+        continue;
+    }
 
-require app_path('Domains/Participant/Home/web.php');
-require app_path('Domains/Participant/Events/web.php');
-require app_path('Domains/Participant/Results/web.php');
-
-require app_path('Domains/Public/Home/web.php');
-require app_path('Domains/Public/Events/web.php');
-require app_path('Domains/Public/Results/web.php');
-require app_path('Domains/Public/Auth/web.php');
-
+    require $routeFile;
+}

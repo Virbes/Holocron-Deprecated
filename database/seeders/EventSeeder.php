@@ -2,13 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Modules\Events\Enums\EventStatus;
+use App\Modules\Events\Models\Event;
+use App\Modules\Events\Models\EventDistance;
+use App\Modules\Events\Models\EventType;
 use Illuminate\Database\Seeder;
-
-use App\Models\Event;
-use App\Models\EventType;
-use App\Models\EventDistance;
-
-use App\Enums\EventStatus;
 
 class EventSeeder extends Seeder
 {

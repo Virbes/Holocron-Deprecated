@@ -2,9 +2,9 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -13,7 +13,24 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind('inertia.testing.view-finder', function () {
+            return new class
+            {
+                public function find(string $name): string
+                {
+                    $slash = strpos($name, '/');
+                    $module = $slash === false ? $name : substr($name, 0, $slash);
+                    $page = $slash === false ? $name : substr($name, $slash + 1);
+                    $path = resource_path("js/modules/{$module}/pages/{$page}.tsx");
+
+                    if (! is_file($path)) {
+                        throw new \InvalidArgumentException("View [{$name}] not found.");
+                    }
+
+                    return $path;
+                }
+            };
+        });
     }
 
     /**

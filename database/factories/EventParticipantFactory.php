@@ -2,13 +2,12 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
-
 use App\Models\User;
-use App\Models\Event;
-use App\Models\EventDistance;
-use App\Models\EventParticipant;
-use App\Enums\EventRegistrationStatus;
+use App\Modules\Events\Enums\EventRegistrationStatus;
+use App\Modules\Events\Models\Event;
+use App\Modules\Events\Models\EventDistance;
+use App\Modules\Events\Models\EventParticipant;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 class EventParticipantFactory extends Factory
 {

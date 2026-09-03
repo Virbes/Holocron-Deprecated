@@ -42,7 +42,13 @@
 
         @routes
         @viteReactRefresh
-        @vite(['resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
+        @php
+            $component = $page['component'];
+            $slash = strpos($component, '/');
+            $moduleName = $slash === false ? $component : substr($component, 0, $slash);
+            $inertiaPage = $slash === false ? $component : substr($component, $slash + 1);
+        @endphp
+        @vite(['resources/js/app.tsx', "resources/js/modules/{$moduleName}/pages/{$inertiaPage}.tsx"])
         @inertiaHead
     </head>
     <body class="font-sans antialiased">

@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Modules\Events\Models\EventType;
 use Illuminate\Database\Seeder;
-
-use App\Models\EventType;
 
 class EventTypeSeeder extends Seeder
 {

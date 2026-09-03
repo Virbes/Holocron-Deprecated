@@ -2,12 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Modules\Events\Enums\EventCompletionStatus;
+use App\Modules\Events\Enums\EventModality;
+use App\Modules\Events\Enums\EventStatus;
+use App\Modules\Events\Models\Event;
 use Illuminate\Database\Eloquent\Factories\Factory;
-
-use App\Models\Event;
-use App\Enums\EventStatus;
-use App\Enums\EventModality;
-use App\Enums\EventCompletionStatus;
 
 class EventFactory extends Factory
 {
@@ -35,13 +34,13 @@ class EventFactory extends Factory
 
         $raceTypes = ['5K', '10K', '21K', 'Maratón', 'Ultra Trail', 'Carrera Nocturna'];
         $raceType = $this->faker->randomElement($raceTypes);
-        $name = $raceType . ' ' . $this->faker->city;
+        $name = $raceType.' '.$this->faker->city;
 
         return [
             'event_type_id' => 1,
             'name' => $name,
             'slug' => Event::generateSlug($name),
-            'image' => 'https://picsum.photos/seed/' . uniqid() . '/600/400',
+            'image' => 'https://picsum.photos/seed/'.uniqid().'/600/400',
             'description' => $this->faker->paragraph(3),
             'location' => $this->faker->city,
             'country' => 'México',

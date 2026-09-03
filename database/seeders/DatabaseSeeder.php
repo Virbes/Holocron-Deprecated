@@ -8,6 +8,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+
+        $this->command->info('');
+        $this->command->info('');
+
         $this->call([
             UserSeeder::class,
             RoleAndPermissionSeeder::class,

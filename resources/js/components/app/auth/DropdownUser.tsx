@@ -1,7 +1,7 @@
-import { LogOut, Settings2, UserRound } from 'lucide-react';
-import { router } from '@inertiajs/react';
+import { Check, LogOut, Settings2, UserRound } from 'lucide-react';
+import { Link, router, usePage } from '@inertiajs/react';
 
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -15,14 +15,17 @@ import {
     DropdownMenuSubContent,
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-
-import { Link, usePage } from '@inertiajs/react';
+} from '@/components/ui/dropdown-menu';
 
 import type { SharedData } from '@/types';
 
-export const DropdownUser = () => {
+const modes = [
+    { value: 'admin', role: 'superadmin', label: 'Admin' },
+    { value: 'organizer', role: 'organizer', label: 'Organizador' },
+    { value: 'participant', role: 'participant', label: 'Participante' },
+] as const;
 
+export const DropdownUser = () => {
     const { auth } = usePage<SharedData>().props;
 
     if (!auth.user) {
@@ -30,20 +33,25 @@ export const DropdownUser = () => {
             <Link href={route('login')} className="font-primary hidden md:block bg-gray-700 px-4 py-2 rounded hover:bg-gray-600 text-white">
                 INICIAR SESIÓN
             </Link>
-        )
-    };
+        );
+    }
+
+    const isSuperadmin = auth.roles?.includes('superadmin');
 
     const handleLogout = () => {
         router.post(route('logout'), undefined, {
             onSuccess: () => {
                 window.location.href = route('home');
-            }
+            },
         });
-    }
+    };
+
+    const handleSwitchMode = (mode: (typeof modes)[number]['value']) => {
+        router.post(route('role.switch'), { role: mode });
+    };
 
     return (
         <DropdownMenu>
-
             <DropdownMenuTrigger asChild>
                 <Button
                     variant="default"
@@ -79,6 +87,28 @@ export const DropdownUser = () => {
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                     <DropdownMenuItem disabled>Team</DropdownMenuItem>
+                    {isSuperadmin && (
+                        <DropdownMenuSub>
+                            <DropdownMenuSubTrigger>Cambiar modo</DropdownMenuSubTrigger>
+                            <DropdownMenuPortal>
+                                <DropdownMenuSubContent>
+                                    {modes.map((mode) => (
+                                        <DropdownMenuItem
+                                            key={mode.value}
+                                            onClick={() => handleSwitchMode(mode.value)}
+                                        >
+                                            {mode.label}
+                                            {auth.currentRole === mode.role && (
+                                                <DropdownMenuShortcut>
+                                                    <Check />
+                                                </DropdownMenuShortcut>
+                                            )}
+                                        </DropdownMenuItem>
+                                    ))}
+                                </DropdownMenuSubContent>
+                            </DropdownMenuPortal>
+                        </DropdownMenuSub>
+                    )}
                     <DropdownMenuSub>
                         <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
                         <DropdownMenuPortal>
@@ -108,5 +138,5 @@ export const DropdownUser = () => {
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
-    )
-}
+    );
+};

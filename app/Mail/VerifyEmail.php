@@ -1,21 +1,20 @@
 <?php
 
-namespace App\Shared\Mail;
+namespace App\Mail;
 
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Contracts\Queue\ShouldQueue;
-
-use App\Shared\Models\User;
 
 class VerifyEmail extends Mailable
 {
     use Queueable, SerializesModels;
 
     public $user;
+
     public $token;
 
     /**
@@ -33,7 +32,7 @@ class VerifyEmail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Confirma tu cuenta - ' . config('app.name'),
+            subject: 'Confirma tu cuenta - '.config('app.name'),
         );
     }
 
@@ -47,7 +46,7 @@ class VerifyEmail extends Mailable
             with: [
                 'user' => $this->user,
                 'token' => $this->token,
-                'verificationUrl' => route('verification.verify') . '?token=' . $this->token,
+                'verificationUrl' => route('verification.verify').'?token='.$this->token,
             ],
         );
     }
