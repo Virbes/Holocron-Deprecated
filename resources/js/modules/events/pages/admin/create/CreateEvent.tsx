@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Head } from '@inertiajs/react';
+import { useState, useEffect, useRef } from 'react';
+import { Head, usePage } from '@inertiajs/react';
 import {
     Tabs,
     TabsContent,
@@ -19,7 +19,7 @@ import { CategoriesTab } from './tabs/CategoriesTab';
 import { RoutesTab } from './tabs/RoutesTab';
 import { CompletionStatusTab } from './tabs/CompletionStatusTab';
 
-import type { Event, EventType } from '@/types';
+import type { Event, EventType, SharedData } from '@/types';
 
 interface Props {
     event?: Event;
@@ -38,20 +38,28 @@ export default function CreateEvent({
 }: Props) {
 
     const [activeTab, setActiveTab] = useState<string>('general');
+    const hasInitializedTab = useRef(false);
+    const { flash } = usePage<SharedData>().props;
 
-    // Si viene un tab en la URL o en la session flash
+    // URL / flash / primer tab incompleto (solo en la carga inicial)
     useEffect(() => {
         const urlParams = new URLSearchParams(window.location.search);
         const tabParam = urlParams.get('tab');
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const flashTab = (window as any).flash?.tab;
+        const flashTab = typeof flash?.tab === 'string' ? flash.tab : null;
 
         if (tabParam) {
             setActiveTab(tabParam);
-        } else if (flashTab) {
+            hasInitializedTab.current = true;
+            return;
+        }
+
+        if (flashTab) {
             setActiveTab(flashTab);
-        } else if (event) {
-            // Si estamos editando, ir al primer tab incompleto
+            hasInitializedTab.current = true;
+            return;
+        }
+
+        if (!hasInitializedTab.current && event) {
             const checks = event.completion_checks || {};
             const firstIncomplete = Object.keys(checks).find(key => !checks[key]);
             if (firstIncomplete) {
@@ -66,8 +74,9 @@ export default function CreateEvent({
                 };
                 setActiveTab(tabMap[firstIncomplete] || 'general');
             }
+            hasInitializedTab.current = true;
         }
-    }, [event]);
+    }, [event, flash]);
 
     const tabs = [
         {

@@ -37,7 +37,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 
-import { Avatarx, LightBox } from '@/components/app/ui';
+import { Avatarx, LightBox, Toast } from '@/components/app/ui';
 import { Paginator, Table, TableContainer, Tbody, Td, Th, Thead, Tr } from '@/components/app/datatable';
 
 
@@ -70,6 +70,28 @@ export default function Events({ events }: Props) {
         setSelectedEvent(event);
         scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    const handleEditEvent = (event: Event) => {
+        router.visit(route('admin.events.edit', event.id));
+    };
+
+    const handleDeleteEvent = (event: Event) => {
+        if (!confirm(`¿Estás seguro de querer eliminar el evento "${event.name}"?`)) {
+            return;
+        }
+
+        router.delete(route('admin.events.destroy', event.id), {
+            onSuccess: () => {
+                if (selectedEvent?.id === event.id) {
+                    setSelectedEvent(null);
+                }
+                Toast.success('Evento eliminado correctamente');
+            },
+            onError: () => {
+                Toast.error('Error al eliminar el evento');
+            },
+        });
+    };
 
     const handleSearch = useCallback(() => {
         router.visit(route('events'), {
@@ -248,7 +270,7 @@ export default function Events({ events }: Props) {
 
                                                                 case 'admin':
                                                                     return (
-                                                                        <>
+                                                                        <div onClick={(e) => e.stopPropagation()}>
                                                                             <DropdownMenu>
                                                                                 <DropdownMenuTrigger asChild>
                                                                                     <Button variant="outline" className="cursor-pointer">
@@ -270,13 +292,19 @@ export default function Events({ events }: Props) {
                                                                                                 <Users />
                                                                                             </DropdownMenuShortcut>
                                                                                         </DropdownMenuItem>
-                                                                                        <DropdownMenuItem>
+                                                                                        <DropdownMenuItem
+                                                                                            className="cursor-pointer"
+                                                                                            onClick={() => handleEditEvent(event)}
+                                                                                        >
                                                                                             Editar
                                                                                             <DropdownMenuShortcut>
                                                                                                 <Pencil />
                                                                                             </DropdownMenuShortcut>
                                                                                         </DropdownMenuItem>
-                                                                                        <DropdownMenuItem>
+                                                                                        <DropdownMenuItem
+                                                                                            className="cursor-pointer text-red-600 focus:text-red-600"
+                                                                                            onClick={() => handleDeleteEvent(event)}
+                                                                                        >
                                                                                             Eliminar
                                                                                             <DropdownMenuShortcut>
                                                                                                 <Trash />
@@ -285,7 +313,7 @@ export default function Events({ events }: Props) {
                                                                                     </DropdownMenuGroup>
                                                                                 </DropdownMenuContent>
                                                                             </DropdownMenu>
-                                                                        </>
+                                                                        </div>
                                                                     );
 
                                                                 default:

@@ -188,7 +188,7 @@ class Event extends Model
             'description' => !empty($this->detailed_description),
             'prize_description' => !empty($this->prize_description),
             'sponsors' => $this->sponsors()->exists(),
-            'distances' => $this->eventDistances()->exists(),
+            'categories' => $this->eventDistances()->exists(),
             'routes' => $this->routes()->exists(),
         ];
 

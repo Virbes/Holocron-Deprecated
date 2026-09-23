@@ -54,6 +54,11 @@ class HandleInertiaRequests extends Middleware
                 'roles' => $user?->getRoleNames() ?? [],
                 'currentRole' => $user?->getCurrentRole(),
             ],
+            'flash' => [
+                'success' => fn () => $request->session()->get('success'),
+                'error' => fn () => $request->session()->get('error'),
+                'tab' => fn () => $request->session()->get('tab'),
+            ],
             'ziggy' => fn (): array => [
                 // ...(new Ziggy)->toArray(),
                 'location' => $request->url(),

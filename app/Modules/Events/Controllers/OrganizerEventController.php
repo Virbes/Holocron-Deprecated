@@ -39,6 +39,7 @@ class OrganizerEventController extends Controller
     public function edit(Event $event): Response
     {
         $event->load(['eventType', 'eventDistances', 'sponsors', 'routes', 'files', 'prizes']);
+        $event->updateCompletionStatus();
 
         return Inertia::render('events/admin/create/CreateEvent', [
             'event' => $event,
@@ -123,7 +124,7 @@ class OrganizerEventController extends Controller
 
         return back()
             ->with('success', 'Distancias guardadas correctamente.')
-            ->with('tab', 'routes');
+            ->with('tab', 'categories');
     }
 
     public function updateDistance(Request $request, Event $event, $distanceId): RedirectResponse
@@ -157,9 +158,11 @@ class OrganizerEventController extends Controller
             'description' => $request->description,
         ]);
 
+        $event->updateCompletionStatus();
+
         return back()
             ->with('success', 'Distancia actualizada correctamente.')
-            ->with('tab', 'distances');
+            ->with('tab', 'categories');
     }
 
     public function destroyDistance(Event $event, $distanceId): RedirectResponse
@@ -167,9 +170,11 @@ class OrganizerEventController extends Controller
         $distance = $event->eventDistances()->findOrFail($distanceId);
         $distance->delete();
 
+        $event->updateCompletionStatus();
+
         return back()
             ->with('success', 'Distancia eliminada correctamente.')
-            ->with('tab', 'distances');
+            ->with('tab', 'categories');
     }
 
     public function storeRoutes(Request $request, Event $event): RedirectResponse

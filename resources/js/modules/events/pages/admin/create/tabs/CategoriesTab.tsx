@@ -106,11 +106,11 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
 
         const formData = new FormData();
         validCategories.forEach((category, index) => {
-            formData.append(`categories[${index}][name]`, category.name);
-            formData.append(`categories[${index}][category]`, category.category);
-            formData.append(`categories[${index}][branch]`, category.branch);
-            formData.append(`categories[${index}][distance]`, category.distance);
-            formData.append(`categories[${index}][description]`, category.description);
+            formData.append(`distances[${index}][name]`, category.name);
+            formData.append(`distances[${index}][category]`, category.category);
+            formData.append(`distances[${index}][branch]`, category.branch);
+            formData.append(`distances[${index}][distance]`, category.distance);
+            formData.append(`distances[${index}][description]`, category.description);
         });
 
         setProcessing(true);
@@ -523,11 +523,11 @@ export const CategoriesTab = ({ event, categories, branches }: Props) => {
                                             {/* Categoría predefinida */}
                                             <div className="grid space-y-2">
                                                 <Label htmlFor={`category-type-${index}`}>
-                                                    Distancia *
+                                                    Categoría *
                                                 </Label>
                                                 <Select
-                                                    value={distance.category}
-                                                    onValueChange={(value) => updateDistance(index, 'category', value)}
+                                                    value={category.category}
+                                                    onValueChange={(value) => updateCategory(index, 'category', value)}
                                                 >
                                                     <SelectTrigger>
                                                         <SelectValue placeholder="Seleccionar categoría" />
